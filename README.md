@@ -28,7 +28,7 @@ Die Wahl von Sprache und externen Engines ist ein begründeter Vorschlag. Eine b
 | [Umsetzungsfolge](docs/ROADMAP.md) | Kleine, überprüfbare Meilensteine |
 | [Quellen](docs/SOURCES.md) | Primärquellen und geprüfte Revisionen |
 | [Entscheidungsprotokoll](docs/adr/0001-kernel-and-distribution.md) | Anforderungen, Vorschläge und Entscheidungsschwellen |
-| [PDF-Gesamtdokument](docs/SimCell_Architektur_Performance.pdf) | Zusammenhängende Lesefassung der Dokumentation |
+| [PDF-Erzeugung](tools/build_pdf.py) | Zusammenhängende Lesefassung aus den versionierten Markdown-Dateien |
 
 ## Orientierungsbenchmark ausführen
 

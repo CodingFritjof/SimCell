@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-26",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "architecture": "x86_64",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "compile_flags": [
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++20",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic"
+  ],
+  "threads": 1,
+  "environment": "shared hosted workspace; no CPU pinning or frequency control",
+  "measurements": "evolution loop only; initialization, final canonicalization and state comparisons excluded",
+  "external_library_benchmarks": false,
+  "rabbitmq_benchmark": false
+}
