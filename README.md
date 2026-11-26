@@ -1,0 +1,45 @@
+# SimCell
+
+SimCell untersucht die Wechselwirkung zwischen intrazellulären Reaktionsnetzen und räumlicher Entwicklung. Petri-Netze steuern lokale Prozesse; ein parametrisches Lindenmayer-System beschreibt veränderliche Strukturen und deren Verhalten. Beide beeinflussen sich während derselben Simulation.
+
+**Priorität: Simulationsleistung und überprüfbare Semantik. Die Weboberfläche ist eine optionale Anzeige.**
+
+Stand: 26.11.2026. Dieses Repository enthält die initiale Architektur, eine Recherche in zwei Prüfrunden und einen ausführbaren Orientierungsbenchmark. Ein vollständiger Simulationskern, RabbitMQ-Worker und Webviewer sind noch nicht implementiert.
+
+## Architekturvorschlag
+
+- Dauerhaft laufender, ohne Web ausführbarer Kern; bevorzugter erster Kandidat: C++20.
+- Petri-Netze, L-System, räumlicher Transport und Kopplung arbeiten innerhalb eines Workers im gemeinsamen Speicher.
+- RabbitMQ verteilt Simulationsaufträge, Steuerbefehle und Ergebnisbenachrichtigungen an unabhängige Worker und Abonnenten.
+- Zunächst werden unabhängige Läufe auf mehrere Rechner verteilt. Eine einzelne eng gekoppelte Zelle wird erst nach Messungen partitioniert.
+- Numerische Standardverfahren werden aus bewährten Bibliotheken eingebunden. Ein eigener Kern beschränkt sich auf die benötigte Modellsemantik und Kopplung.
+
+Die Wahl von Sprache und externen Engines ist ein begründeter Vorschlag. Eine belastbare Rangfolge der Laufzeitgeschwindigkeit erfordert vergleichbare Messungen der vollständigen Modelle.
+
+## Dokumentation
+
+| Dokument | Inhalt |
+| --- | --- |
+| [Architektur](docs/ARCHITECTURE.md) | Komponenten, Prozessgrenzen und Ausbau |
+| [Semantik und Wechselwirkung](docs/COUPLING.md) | Zeit, Zustände, Stoffbilanz und L-System-Regeln |
+| [Bibliotheksprüfung](docs/LIBRARY_EVALUATION.md) | Eigenbau, vorhandene Engines und zweite Prüfrunde |
+| [RabbitMQ](docs/RABBITMQ.md) | Routing, Verteilung, Reihenfolge und Wiederholung |
+| [Leistung und Messungen](docs/PERFORMANCE.md) | Lokale Ergebnisse und offener Vergleichsplan |
+| [Umsetzungsfolge](docs/ROADMAP.md) | Kleine, überprüfbare Meilensteine |
+| [Quellen](docs/SOURCES.md) | Primärquellen und geprüfte Revisionen |
+| [Entscheidungsprotokoll](docs/adr/0001-kernel-and-distribution.md) | Anforderungen, Vorschläge und Entscheidungsschwellen |
+| [PDF-Gesamtdokument](docs/SimCell_Architektur_Performance.pdf) | Zusammenhängende Lesefassung der Dokumentation |
+
+## Orientierungsbenchmark ausführen
+
+```sh
+mkdir -p build
+c++ -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic benchmarks/coupled_microbench.cpp -o build/coupled_microbench
+./build/coupled_microbench
+```
+
+Der Benchmark prüft zwei Implementierungen eines kleinen gekoppelten Ringnetz-/L-Modul-Modells auf identische Endzustände. Er vergleicht Datenrepräsentationen, keine externen Engines. Grenzen und Ergebnisse stehen in [PERFORMANCE.md](docs/PERFORMANCE.md).
+
+## Dokumentation pflegen
+
+Fachliche Änderungen zuerst in den Markdown-Dateien dokumentieren und das Entscheidungsprotokoll aktualisieren. Anschließend mit `python3 tools/build_pdf.py` die PDF neu erzeugen; benötigt werden Python, ReportLab und DejaVu-Schriftarten (Standardpfad unter Linux; alternativ `SIMCELL_FONT_DIR`). Quellen, Messumgebung und Rohdaten bleiben versioniert. Planwerte werden ausdrücklich von Messwerten getrennt.
