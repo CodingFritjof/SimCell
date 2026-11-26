@@ -225,7 +225,8 @@ def markdown_blocks(text, st):
                     raw.append(row)
                 i += 1
             n = len(raw[0])
-            ratios = {2: [.28, .72], 3: [.22, .38, .40], 4: [.22, .26, .27, .25]}[n]
+            ratios = {2: [.28, .72], 3: [.22, .38, .40], 4: [.22, .26, .27, .25],
+                      5: [.14, .215, .215, .215, .215]}[n]
             data = [[Paragraph(inline(c), st["headcell"] if row_id == 0 else st["cell"])
                      for c in row] for row_id, row in enumerate(raw)]
             table = LongTable(data, colWidths=[WIDTH * r for r in ratios], repeatRows=1, hAlign="LEFT")

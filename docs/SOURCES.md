@@ -32,6 +32,7 @@ Abruf- und Pr체fdatum: 26.11.2026. Externe Eigenschaften wurden anhand von Prim�
 ## Eigene Messungen
 
 - **E01:** `benchmarks/coupled_microbench.cpp`, Rohdaten und Umgebungsdatei unter `benchmarks/results/`. Vollst채ndiger Zustandsvergleich zweier Darstellungen eines kleinen gekoppelten Modells. Keine externen Engine- oder Broker-Messungen.
+- **E02:** `prototypes/csharp-basic/Program.cs` und Vergleichsdaten `benchmarks/results/csharp-basic-2026-11-26.csv`, `cpp-for-csharp-2026-11-26.csv` samt Umgebungsdatei. Erfolgreicher Release-Build, interne Zustandspr체fungen und drei 체bereinstimmende C++-/C#-Pr체fsummen. Eigene einfache Portierung, keine externe Engine.
 
 ## Pflege
 

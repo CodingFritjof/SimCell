@@ -2,3 +2,5 @@ build/
 __pycache__/
 *.pyc
 docs/SimCell_Architektur_Performance.pdf
+**/bin/
+**/obj/

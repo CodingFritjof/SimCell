@@ -4,7 +4,7 @@ SimCell untersucht die Wechselwirkung zwischen intrazellulären Reaktionsnetzen 
 
 **Priorität: Simulationsleistung und überprüfbare Semantik. Die Weboberfläche ist eine optionale Anzeige.**
 
-Stand: 26.11.2026. Dieses Repository enthält die initiale Architektur, eine Recherche in zwei Prüfrunden und einen ausführbaren Orientierungsbenchmark. Ein vollständiger Simulationskern, RabbitMQ-Worker und Webviewer sind noch nicht implementiert.
+Stand: 26.11.2026. Dieses Repository enthält die initiale Architektur, eine Recherche in zwei Prüfrunden sowie kleine ausführbare Vergleichsmodelle in C++ und C#. Ein vollständiger Simulationskern, RabbitMQ-Worker und Webviewer sind noch nicht implementiert.
 
 ## Architekturvorschlag
 
@@ -31,6 +31,14 @@ Die Wahl von Sprache und externen Engines ist ein begründeter Vorschlag. Eine b
 | [PDF-Erzeugung](tools/build_pdf.py) | Zusammenhängende Lesefassung aus den versionierten Markdown-Dateien |
 
 ## Orientierungsbenchmark ausführen
+
+Der [kleine C#-Prototyp](prototypes/csharp-basic/README.md) verwendet dasselbe Modell wie der C++-Benchmark:
+
+```sh
+dotnet run --project prototypes/csharp-basic/SimCell.Basic.csproj -c Release
+```
+
+Die C++-Variante:
 
 ```sh
 mkdir -p build

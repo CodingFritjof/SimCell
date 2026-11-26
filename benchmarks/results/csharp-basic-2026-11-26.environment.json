@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-26",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "architecture": "x86_64",
+  "environment": "same shared hosted workspace; sequential C++ and C# processes; no CPU pinning or frequency control",
+  "sdk": "10.0.404",
+  "runtimes": [
+    "Microsoft.AspNetCore.App 10.0.15",
+    "Microsoft.NETCore.App 10.0.15"
+  ],
+  "csharp_configuration": "Release, JIT, TieredCompilation=false, warmup; no NativeAOT",
+  "cpp_compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "cpp_flags": [
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++20"
+  ],
+  "threads": 1,
+  "entities": 512,
+  "steps": 2048,
+  "repeats": 7,
+  "measured_region": "evolution loop only; excludes initialization, compilation, CLI startup, output and final canonicalization/checks",
+  "checks": "20 boundary cases, one hand-calculated case, complete C# state equality for full-scan/indexed, C++/C# checksums equal for all three benchmark cases",
+  "sources": {
+    "benchmarks/coupled_microbench.cpp": "9dd6e76f9446f849e84991d3a5fc09c0137467e42ef070f67a0ec816afe596bd",
+    "prototypes/csharp-basic/Program.cs": "2115ceb0e7b7ae25bd530572131d8db013df75cb5088933c02a5a6bb6a0bf33b",
+    "prototypes/csharp-basic/SimCell.Basic.csproj": "4c0bebab26828a3888222b6a3df37d0715c21a3325ccb7dbcec72521bfb4d024"
+  }
+}

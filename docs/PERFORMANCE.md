@@ -22,7 +22,7 @@ CPU: Intel Xeon Platinum 8573C, x86_64. Compiler: GCC 14.2.0. Optionen: `-O3 -DN
 
 Rohdaten: `benchmarks/results/local-2026-11-26.csv`. Umgebung: die benachbarte JSON-Datei. Quellcode: `benchmarks/coupled_microbench.cpp`. Die Ergebnisse stammen aus einer geteilten Ausführungsumgebung ohne CPU-Pinning oder Frequenzkontrolle; sie sind Orientierungswerte.
 
-Die Beobachtung unterstützt den Versuch, Strukturwissen und vorbereitete aktive Mengen zu nutzen. Sie entscheidet weder die Programmiersprache noch die Wahl einer externen Engine. Es wurden weder RabbitMQ noch lpfg, L-Py, PNlib, COSMOS, GreatSPN, libRoadRunner, C#, Rust oder GPU-Kernel vergleichend gemessen. Wachstum, räumliche Diffusion, Ressourcenwettbewerb und echte Hybridnumerik sind im Mikrobenchmark nicht enthalten.
+Die Beobachtung unterstützt den Versuch, Strukturwissen und vorbereitete aktive Mengen zu nutzen. Sie entscheidet weder die Programmiersprache noch die Wahl einer externen Engine. Beim ersten Versuch wurden weder RabbitMQ noch lpfg, L-Py, PNlib, COSMOS, GreatSPN, libRoadRunner, C#, Rust oder GPU-Kernel vergleichend gemessen. Der spätere C#-Vergleich steht in Abschnitt 6. Wachstum, räumliche Diffusion, Ressourcenwettbewerb und echte Hybridnumerik sind im Mikrobenchmark nicht enthalten.
 
 ## 3. Priorität der Optimierungen
 
@@ -58,3 +58,23 @@ Bei gleicher deterministischer Semantik Zustände und Ereignisse vergleichen. Be
 RabbitMQ-Messungen variieren Nachrichtengröße, Batching, Bestätigungen, Queue-Typ, Replikation und Zahl der Abonnenten. Für Rückkopplungen zählt die Ende-zu-Ende-Verzögerung einschließlich Wartezeit. Eine hohe Nachrichtenrate allein entscheidet nicht über den schnellsten Simulator.
 
 Ein Kandidat wird bevorzugt, wenn er die Modellsemantik erfüllt und auf den vereinbarten repräsentativen Fällen einen reproduzierbaren Gesamtvorteil bei vertretbarer Einbettung zeigt. Eine feste Prozenthürde wird erst mit den Zielmodellen festgelegt.
+
+## 6. Nachtrag: kleinster C#-Vergleichsprototyp
+
+Am 26.11.2026 wurde ein direkter C#-Port des eingeschränkten Testmodells ergänzt: `prototypes/csharp-basic/Program.cs` und eine .NET-10-Projektdatei, ohne zusätzliche Pakete. Beide Suchvarianten sind enthalten. Ein allgemeiner Petri-Netz-/L-System-Kern wird damit nicht beansprucht.
+
+Release-Build: erfolgreich, keine Warnungen oder Fehler. Die 20 kleinen Grenzfälle, der von Hand berechnete Prüffall und vollständige Zustandsvergleiche zwischen den C#-Varianten liefen durch. Die drei großen Prüfsummen stimmen mit den C++-Ausgaben überein.
+
+Die C++-Variante wurde für diesen Vergleich neu gebaut und unmittelbar vor C# auf derselben Maschine ausgeführt. Je Größe gelten wieder 512 Instanzen, 2.048 Schritte, sieben Wiederholungen und Medianzeiten der Entwicklungsschleife. CPU: Intel Xeon Platinum 8573C. C++: GCC 14.2.0, `-O3 -DNDEBUG -std=c++20`. C#: SDK 10.0.404, Runtime 10.0.15, Release-JIT mit abgeschalteter TieredCompilation und Aufwärmläufen.
+
+| Stellen je Netz | C++ vollständige Suche | C# vollständige Suche | C++ aktive Stelle | C# aktive Stelle |
+| --- | --- | --- | --- | --- |
+| 2 | 9,005 ms | 5,936 ms | 2,012 ms | 4,438 ms |
+| 32 | 21,116 ms | 61,278 ms | 3,202 ms | 6,148 ms |
+| 128 | 61,932 ms | 277,268 ms | 3,651 ms | 6,737 ms |
+
+Bei direkt gespeicherter aktiver Stelle liegt C# in diesem Versuch etwa um Faktor 1,85 bis 2,21 hinter C++. Bei der vollständigen Suche ist C# im kleinsten Fall schneller und in den größeren Fällen langsamer. Das Ergebnis beschreibt die konkrete einfache Portierung und dieses Modell, keine allgemeine Sprachrangfolge. C# wurde nicht durch NativeAOT, gezieltes SIMD oder weitere Datenoptimierungen angepasst.
+
+Beide Programme wurden als getrennte Prozesse nacheinander in einer geteilten Umgebung gemessen. CPU-Pinning und Frequenzkontrolle fehlen. Start, Kompilierung, Vorbereitung und abschließende Vergleiche sind nicht Teil der Zeitmessung. Die Daten ergänzen den ersten C++-Versuch; sie ersetzen dessen Rohdaten nicht.
+
+Rohdaten: `benchmarks/results/cpp-for-csharp-2026-11-26.csv`, `benchmarks/results/csharp-basic-2026-11-26.csv`. SDK, Runtime, Quellhashes und Messbedingungen: `benchmarks/results/csharp-basic-2026-11-26.environment.json`. Die bisherigen Aussagen über noch nicht gemessene externe Engines bleiben bestehen.
