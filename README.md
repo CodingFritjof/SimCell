@@ -48,6 +48,17 @@ c++ -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic benchmarks/coupled_microben
 
 Der Benchmark prüft zwei Implementierungen eines kleinen gekoppelten Ringnetz-/L-Modul-Modells auf identische Endzustände. Er vergleicht Datenrepräsentationen, keine externen Engines. Grenzen und Ergebnisse stehen in [PERFORMANCE.md](docs/PERFORMANCE.md).
 
+## Reproduzierbarkeit prüfen
+
+Die [Testgrundform](tests/README.md) verwendet dieselbe Berechnung wie der C#-Prototyp und feste vollständige Referenzzustände. SDK und Pakete sind nachvollziehbar festgelegt:
+
+```sh
+dotnet restore SimCell.slnx --locked-mode -m:1
+dotnet test SimCell.slnx -c Release --no-restore -m:1
+```
+
+Testanforderungen und Implementierungsaufgaben sind im [Epic #1](https://github.com/CodingFritjof/SimCell/issues/1) verknüpft. Scheduler, Stochastik, Checkpoints und RabbitMQ bleiben als spätere Testumfänge ausdrücklich offen.
+
 ## Dokumentation pflegen
 
 Fachliche Änderungen zuerst in den Markdown-Dateien dokumentieren und das Entscheidungsprotokoll aktualisieren. Anschließend mit `python3 tools/build_pdf.py` die PDF neu erzeugen; benötigt werden Python, ReportLab und DejaVu-Schriftarten (Standardpfad unter Linux; alternativ `SIMCELL_FONT_DIR`). Quellen, Messumgebung und Rohdaten bleiben versioniert. Planwerte werden ausdrücklich von Messwerten getrennt.
