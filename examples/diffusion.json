@@ -1,0 +1,25 @@
+{
+  "schema": "simcell.model.v1",
+  "name": "Brownsche Bewegung zwischen zwei Kompartimenten",
+  "units": {"time": "s", "length": "um", "amount": "molecule"},
+  "tick_seconds": 0.1,
+  "space": {"min": [-10, -10, -10], "max": [10, 10, 10]},
+  "species": ["signal"],
+  "symbols": [],
+  "compartments": [
+    {"id": "A", "position": [0, 0, 0], "volume_um3": 1},
+    {"id": "B", "position": [4, 0, 0], "volume_um3": 1}
+  ],
+  "places": [
+    {"id": "A.signal", "compartment": "A", "species": "signal", "initial": 64},
+    {"id": "B.signal", "compartment": "B", "species": "signal", "initial": 0}
+  ],
+  "routes": [
+    {"id": "ab", "source": "A", "target": "B", "kind": "diffusion", "diffusion_um2_s": 2, "capture_radius_um": 0.8}
+  ],
+  "transitions": [
+    {"id": "A.release", "compartment": "A", "delay_ticks": 1,
+      "inputs": [{"place": "A.signal", "weight": 64}],
+      "outputs": [{"place": "B.signal", "weight": 64, "route": "ab"}]}
+  ]
+}

@@ -16,9 +16,9 @@ class CliContract(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.work = Path(self.temp.name)
 
-    def run_engine(self, *args, success=True):
+    def run_engine(self, *args, success=True, model="feedback.json"):
         result = subprocess.run(
-            [str(ENGINE), "--model", str(ROOT / "examples/feedback.json"), *map(str, args)],
+            [str(ENGINE), "--model", str(ROOT / "examples" / model), *map(str, args)],
             capture_output=True, text=True, timeout=30,
         )
         self.assertEqual(result.returncode, 0 if success else 2, result.stderr)
@@ -31,12 +31,14 @@ class CliContract(unittest.TestCase):
         summaries = []
         for mode, stride in [("indexed", 1), ("reference", 7), ("indexed", 120)]:
             name = f"{mode}-{stride}.json"
-            summaries.append(self.run_engine("--ticks", 120, "--mode", mode,
+            summaries.append(self.run_engine("--ticks", 240, "--mode", mode,
                 "--sample-every", stride, "--output", self.work / name))
         expected = self.load("indexed-1.json")["frames"][-1]
         self.assertEqual(expected, self.load("reference-7.json")["frames"][-1])
         self.assertEqual(expected, self.load("indexed-120.json")["frames"][-1])
-        headless = self.run_engine("--ticks", 120)
+        bundled = json.loads((ROOT / "src/viewer/sample-run.json").read_text(encoding="utf-8"))
+        self.assertEqual(self.load("indexed-1.json")["frames"], bundled["frames"])
+        headless = self.run_engine("--ticks", 240)
         self.assertEqual(headless["metrics"]["final_state_hash"], summaries[0]["metrics"]["final_state_hash"])
 
     def test_checkpoint_survives_a_new_process(self):
@@ -78,6 +80,9 @@ class CliContract(unittest.TestCase):
         for key in ("version", "revision", "compiler", "platform", "build", "pointer_bits"):
             self.assertTrue(manifest["engine"][key])
         self.assertTrue(manifest["model_hash"].startswith("fnv1a64:"))
+        diffusion = self.run_engine("--ticks", 5, model="diffusion.json")["manifest"]
+        self.assertEqual(diffusion["profile"], "brownian-pcg32-v1")
+        self.assertIn("pcg-xsh-rr", diffusion["rng"])
 
 
 if __name__ == "__main__":
