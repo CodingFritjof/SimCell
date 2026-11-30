@@ -1,0 +1,34 @@
+name: Native kernel
+
+on:
+  pull_request:
+    branches: [main, 'integration/**']
+  push:
+    branches: [main, 'integration/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: Native (${{ matrix.os }}, ${{ matrix.configuration }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            configuration: Debug
+          - os: ubuntu-latest
+            configuration: Release
+          - os: windows-latest
+            configuration: Release
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Configure pinned dependencies and execution profile
+        run: cmake -S . -B build/native -DCMAKE_BUILD_TYPE=${{ matrix.configuration }} -DSIMCELL_REVISION=${{ github.sha }}
+      - name: Build
+        run: cmake --build build/native --config ${{ matrix.configuration }} --parallel 2
+      - name: Check causal states, numerics and CLI
+        run: ctest --test-dir build/native -C ${{ matrix.configuration }} --output-on-failure

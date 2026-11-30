@@ -2,7 +2,7 @@ name: Reproducibility
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'integration/**']
   push:
     branches: [main, test/basic-reproducibility]
   workflow_dispatch:
