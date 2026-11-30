@@ -4,3 +4,5 @@ __pycache__/
 docs/SimCell_Architektur_Performance.pdf
 **/bin/
 **/obj/
+**/TestResults/
+test-results/

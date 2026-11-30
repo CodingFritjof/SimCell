@@ -1,6 +1,6 @@
 # Kleinster C#-Vergleichsprototyp
 
-Eine Konsolenanwendung für .NET 10: eine C#-Datei, eine Projektdatei, keine zusätzlichen Pakete.
+Eine kleine Konsolenanwendung für .NET 10, ohne zusätzliche Pakete. Program.cs enthält den Benchmark-Aufruf; BasicSimulation.cs enthält dieselbe Berechnung als direkt testbare Schnittstelle.
 
 ```sh
 dotnet run --project prototypes/csharp-basic/SimCell.Basic.csproj -c Release
@@ -30,3 +30,9 @@ Vor der Messung laufen kleine Grenzfälle und ein von Hand berechneter Prüffall
 Die Zeitmessung umfasst nur die Entwicklungsschleife. Vorbereitung, Ausgabe und abschließende Zustandsvergleiche liegen außerhalb. Release-Build und Aufwärmläufe sind vorgesehen; gestufte JIT-Kompilierung ist für diesen Vergleich im Projekt abgeschaltet. NativeAOT und SIMD wurden nicht gezielt optimiert.
 
 Lokale Messwerte und Grenzen des Sprachvergleichs stehen in [PERFORMANCE.md](../../docs/PERFORMANCE.md). Dieser kleine Versuch legt die spätere Kernarchitektur nicht fest.
+
+## Direkte Prüfung der Berechnung
+
+Die [Testgrundform](../../tests/README.md) ruft BasicSimulation auf und vergleicht vollständige Zustände zusätzlich zu den alten Prüfsummen. AdvanceIndexed kann einen vorhandenen Basic-Zustand in mehreren Schrittblöcken fortsetzen. Das ist noch kein physikalischer Scheduler oder Checkpoint-Dateiformat.
+
+Das in global.json festgelegte SDK gilt für dieses Vergleichsprofil. Zeitmesswerte gehören nicht zum fachlichen Zustand und werden von den Gleichheitstests ausgeschlossen.

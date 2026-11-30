@@ -1,0 +1,43 @@
+name: Reproducibility
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, test/basic-reproducibility]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  basic:
+    name: Basic (${{ matrix.os }}, ${{ matrix.configuration }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            configuration: Debug
+          - os: ubuntu-latest
+            configuration: Release
+          - os: windows-latest
+            configuration: Release
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '10.0.404'
+      - name: Record execution profile
+        run: dotnet --info
+      - name: Restore locked dependencies
+        run: dotnet restore SimCell.slnx --locked-mode -m:1
+      - name: Test complete states and repeatability
+        run: dotnet test SimCell.slnx -c ${{ matrix.configuration }} --no-restore -m:1 --logger "trx;LogFileName=basic.trx" --results-directory test-results
+      - name: Verify the independent C++ reference
+        if: runner.os == 'Linux' && matrix.configuration == 'Release'
+        run: python3 tools/verify_cpp_reference.py
