@@ -46,6 +46,7 @@ class CliContract(unittest.TestCase):
         complete = self.run_engine("--ticks", 120, "--output", self.work / "complete.json")
         self.assertEqual(resumed["metrics"]["final_state_hash"], complete["metrics"]["final_state_hash"])
         self.assertEqual(self.load("resumed.json")["frames"][-1], self.load("complete.json")["frames"][-1])
+        self.run_engine("--resume", self.work / "state.json", "--seed", 99, success=False)
 
     def test_zero_ticks_records_one_boundary(self):
         result = self.run_engine("--ticks", 0, "--output", self.work / "zero.json")

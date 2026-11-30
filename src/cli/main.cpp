@@ -53,6 +53,7 @@ int main(int argc, char** argv) {
             ++i;
         }
         simcell::require(options.contains("--model"), "--model is required (see --help)");
+        simcell::require(!(options.contains("--resume") && options.contains("--seed")), "--resume uses the checkpoint seed; do not also specify --seed");
         auto model = simcell::Model::compile(simcell::parse_document(read_file(options.at("--model"))));
         if (validate) { std::cout << "valid " << model->hash << '\n'; return 0; }
         auto get = [&options](const std::string& key, const std::string& fallback) {

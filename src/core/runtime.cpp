@@ -200,8 +200,8 @@ void Runtime::step() {
 }
 void Runtime::advance(Tick ticks) {
     require(!failed_, "failed run requires reset or checkpoint restore");
-    later(tick_, ticks); // Reject overflow even for an otherwise empty model.
     try {
+        later(tick_, ticks); // Reject overflow even for an otherwise empty model.
         for (Tick i = 0; i < ticks; ++i) step();
     } catch (...) {
         failed_ = true; // Resource limits halt a run; partial steps cannot be continued or checkpointed.
