@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "modelVersion": "basic-ring-v1",
+  "reference": {
+    "repositoryCommit": "253da3b5b4720362feae9ff35d2492aa97cac78f",
+    "source": "benchmarks/coupled_microbench.cpp",
+    "sourceSha256": "9dd6e76f9446f849e84991d3a5fc09c0137467e42ef070f67a0ec816afe596bd"
+  },
+  "cases": [
+    {
+      "id": "empty",
+      "entities": 0,
+      "places": 5,
+      "steps": 7,
+      "expected": {
+        "position": [],
+        "modules": []
+      }
+    },
+    {
+      "id": "initial-three",
+      "entities": 3,
+      "places": 5,
+      "steps": 0,
+      "expected": {
+        "position": [
+          3,
+          0,
+          2
+        ],
+        "modules": [
+          {
+            "kind": 0,
+            "age": 0
+          },
+          {
+            "kind": 1,
+            "age": 1
+          },
+          {
+            "kind": 0,
+            "age": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "three-one-step",
+      "entities": 3,
+      "places": 5,
+      "steps": 1,
+      "expected": {
+        "position": [
+          3,
+          1,
+          3
+        ],
+        "modules": [
+          {
+            "kind": 1,
+            "age": 2
+          },
+          {
+            "kind": 0,
+            "age": 2
+          },
+          {
+            "kind": 0,
+            "age": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "three-seven-steps",
+      "entities": 3,
+      "places": 5,
+      "steps": 7,
+      "expected": {
+        "position": [
+          2,
+          1,
+          4
+        ],
+        "modules": [
+          {
+            "kind": 1,
+            "age": 11
+          },
+          {
+            "kind": 0,
+            "age": 10
+          },
+          {
+            "kind": 1,
+            "age": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring-wrap",
+      "entities": 2,
+      "places": 3,
+      "steps": 129,
+      "expected": {
+        "position": [
+          2,
+          2
+        ],
+        "modules": [
+          {
+            "kind": 0,
+            "age": 172
+          },
+          {
+            "kind": 0,
+            "age": 173
+          }
+        ]
+      }
+    },
+    {
+      "id": "larger-ring",
+      "entities": 7,
+      "places": 32,
+      "steps": 255,
+      "expected": {
+        "position": [
+          12,
+          30,
+          15,
+          31,
+          17,
+          2,
+          19
+        ],
+        "modules": [
+          {
+            "kind": 1,
+            "age": 341
+          },
+          {
+            "kind": 1,
+            "age": 341
+          },
+          {
+            "kind": 0,
+            "age": 342
+          },
+          {
+            "kind": 0,
+            "age": 342
+          },
+          {
+            "kind": 1,
+            "age": 345
+          },
+          {
+            "kind": 0,
+            "age": 345
+          },
+          {
+            "kind": 0,
+            "age": 346
+          }
+        ]
+      }
+    },
+    {
+      "id": "large-ring-small-state",
+      "entities": 3,
+      "places": 128,
+      "steps": 257,
+      "expected": {
+        "position": [
+          46,
+          64,
+          80
+        ],
+        "modules": [
+          {
+            "kind": 1,
+            "age": 344
+          },
+          {
+            "kind": 1,
+            "age": 344
+          },
+          {
+            "kind": 0,
+            "age": 345
+          }
+        ]
+      }
+    },
+    {
+      "id": "hand-step-0",
+      "entities": 1,
+      "places": 2,
+      "steps": 0,
+      "expected": {
+        "position": [
+          1
+        ],
+        "modules": [
+          {
+            "kind": 0,
+            "age": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "hand-step-1",
+      "entities": 1,
+      "places": 2,
+      "steps": 1,
+      "expected": {
+        "position": [
+          1
+        ],
+        "modules": [
+          {
+            "kind": 0,
+            "age": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "hand-step-2",
+      "entities": 1,
+      "places": 2,
+      "steps": 2,
+      "expected": {
+        "position": [
+          0
+        ],
+        "modules": [
+          {
+            "kind": 0,
+            "age": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "hand-step-3",
+      "entities": 1,
+      "places": 2,
+      "steps": 3,
+      "expected": {
+        "position": [
+          0
+        ],
+        "modules": [
+          {
+            "kind": 1,
+            "age": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "hand-step-4",
+      "entities": 1,
+      "places": 2,
+      "steps": 4,
+      "expected": {
+        "position": [
+          1
+        ],
+        "modules": [
+          {
+            "kind": 0,
+            "age": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "hand-step-5",
+      "entities": 1,
+      "places": 2,
+      "steps": 5,
+      "expected": {
+        "position": [
+          0
+        ],
+        "modules": [
+          {
+            "kind": 0,
+            "age": 8
+          }
+        ]
+      }
+    }
+  ]
+}
