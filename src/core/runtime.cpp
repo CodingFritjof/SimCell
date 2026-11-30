@@ -59,6 +59,7 @@ Runtime::Runtime(std::shared_ptr<const Model> model, std::uint64_t seed, Executi
 }
 void Runtime::reset() {
     tick_ = 0;
+    failed_ = false;
     next_module_ = model_->initial_modules.empty() ? 1 : model_->initial_modules.back().id + 1;
     next_particle_ = next_event_ = 1;
     marking_.clear();
@@ -183,7 +184,11 @@ void Runtime::step() {
         complete(event);
     }
     if (rewrite) {
-        if (modules_ != module_buffer_) {
+        const bool same_topology = modules_.size() == module_buffer_.size() &&
+            std::equal(modules_.begin(), modules_.end(), module_buffer_.begin(), [](const Module& a, const Module& b) {
+                return a.id == b.id && a.compartment == b.compartment && a.symbol == b.symbol;
+            });
+        if (!same_topology) {
             // Topology is committed at the barrier; dependent guards are reevaluated next tick.
             for (const auto& m : modules_) dirty_compartment(m.compartment);
             for (const auto& m : module_buffer_) dirty_compartment(m.compartment);
@@ -194,8 +199,14 @@ void Runtime::step() {
     tick_ = end;
 }
 void Runtime::advance(Tick ticks) {
+    require(!failed_, "failed run requires reset or checkpoint restore");
     later(tick_, ticks); // Reject overflow even for an otherwise empty model.
-    for (Tick i = 0; i < ticks; ++i) step();
+    try {
+        for (Tick i = 0; i < ticks; ++i) step();
+    } catch (...) {
+        failed_ = true; // Resource limits halt a run; partial steps cannot be continued or checkpointed.
+        throw;
+    }
 }
 void Runtime::complete(const ReactionEvent& event) {
     const auto& transition = model_->transitions[event.transition];
@@ -258,6 +269,7 @@ void Runtime::move_particles(Tick end) {
     particles_.resize(kept);
 }
 void Runtime::apply_inputs(const std::vector<Input>& batch) {
+    require(!failed_, "failed run requires reset or checkpoint restore");
     auto next_marking = marking_;
     auto next_in = external_in_;
     auto next_out = external_out_;

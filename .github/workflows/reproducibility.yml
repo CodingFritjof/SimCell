@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, 'integration/**']
   push:
-    branches: [main, test/basic-reproducibility]
+    branches: [main, test/basic-reproducibility, feature/native-simulation-kernel]
   workflow_dispatch:
 
 permissions:

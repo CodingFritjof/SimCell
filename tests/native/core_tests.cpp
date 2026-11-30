@@ -213,6 +213,8 @@ int main() {
         Runtime run(Model::compile(doc)); run.advance(1); CHECK(run.modules().size() == 1);
         run.advance(1); CHECK(run.modules().size() == 2);
         run.advance(1); auto before = run.state(); rejects([&] { run.advance(1); }); CHECK(run.state() == before);
+        CHECK(run.failed()); rejects([&] { run.advance(0); }); rejects([&] { run.checkpoint(); });
+        run.reset(); CHECK(!run.failed()); CHECK(run.tick() == 0);
     });
     test("directed transit has analytic arrival and no double counting", [] {
         Runtime run(Model::compile(transport()));

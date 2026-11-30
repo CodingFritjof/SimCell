@@ -8,8 +8,8 @@
 #include <stdexcept>
 
 namespace simcell {
-void require(bool condition, const std::string& message) {
-    if (!condition) throw std::invalid_argument(message);
+void require(bool condition, std::string_view message) {
+    if (!condition) throw std::invalid_argument(std::string(message));
 }
 std::uint64_t natural(const Json& value, const std::string& context, bool positive) {
     require(value.is_number_integer(), context + ": expected an integer");

@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace simcell {
@@ -22,7 +23,7 @@ std::string fingerprint(const Json& value); // FNV-1a64, deterministic, not cryp
 std::uint64_t natural(const Json& value, const std::string& context, bool positive = false);
 std::int64_t integer(const Json& value, const std::string& context);
 double finite_number(const Json& value, const std::string& context);
-void require(bool condition, const std::string& message);
+void require(bool condition, std::string_view message);
 
 struct Compartment { std::string id; Vec3 position{}; double volume{}; };
 struct Place { std::string id; std::size_t compartment{}, species{}; Count initial{}; };

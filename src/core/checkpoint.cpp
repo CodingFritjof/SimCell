@@ -4,6 +4,9 @@
 #include <iomanip>
 #include <set>
 #include <sstream>
+#if defined(__GLIBC__)
+#include <gnu/libc-version.h>
+#endif
 
 #ifndef SIMCELL_REVISION
 #define SIMCELL_REVISION "unversioned"
@@ -68,6 +71,20 @@ Json Runtime::manifest() const {
 #else
     const std::string compiler = __VERSION__;
 #endif
+#if defined(__x86_64__) || defined(_M_X64)
+    const std::string architecture = "x86_64";
+#elif defined(__aarch64__) || defined(_M_ARM64)
+    const std::string architecture = "aarch64";
+#else
+    const std::string architecture = "other";
+#endif
+#if defined(__GLIBC__)
+    const std::string math_runtime = std::string("glibc-") + gnu_get_libc_version();
+#elif defined(_MSC_VER)
+    const std::string math_runtime = "MSVC-CRT";
+#else
+    const std::string math_runtime = "system-libm";
+#endif
 #ifdef _WIN32
     const std::string platform = "windows";
 #elif defined(__APPLE__)
@@ -83,7 +100,8 @@ Json Runtime::manifest() const {
     Json transition_ids = Json::array();
     for (const auto& t : model_->transitions) transition_ids.push_back(t.id);
     return {{"engine", {{"version", engine_version}, {"revision", SIMCELL_REVISION}, {"compiler", compiler},
-                        {"platform", platform}, {"build", build}, {"pointer_bits", sizeof(void*) * 8}}},
+                        {"platform", platform}, {"architecture", architecture}, {"math_runtime", math_runtime},
+                        {"build", build}, {"pointer_bits", sizeof(void*) * 8}}},
         {"profile", model_->has_diffusion() ? "brownian-pcg32-v1" : "discrete-ticks-v1"},
         {"model_hash", model_->hash}, {"tick_seconds", model_->tick_seconds}, {"seed", seed_},
         {"mode", mode_ == ExecutionMode::indexed ? "indexed" : "reference"},
@@ -92,6 +110,7 @@ Json Runtime::manifest() const {
         {"equality", model_->has_diffusion() ? "exact within recorded engine profile" : "exact integer causal state; spatial doubles within recorded profile"}};
 }
 Json Runtime::checkpoint() const {
+    require(!failed_, "cannot checkpoint a failed run; reset or restore first");
     check_invariants();
     auto info = manifest();
     Json result{{"format", "simcell.checkpoint.v1"}, {"engine", info["engine"]},

@@ -33,6 +33,7 @@ public:
     void reset();
     void apply_inputs(const std::vector<Input>& batch); // Atomic at the current boundary.
     Tick tick() const { return tick_; }
+    bool failed() const { return failed_; }
     Count amount(const std::string& place) const { return marking_.at(model_->place_index(place)); }
     const std::vector<Module>& modules() const { return modules_; }
     const std::vector<Particle>& particles() const { return particles_; }
@@ -49,6 +50,7 @@ private:
     std::uint64_t seed_{};
     ExecutionMode mode_{};
     Tick tick_{};
+    bool failed_{};
     Id next_module_{1}, next_particle_{1}, next_event_{1};
     std::vector<Count> marking_, reacting_, produced_, consumed_, external_in_, external_out_;
     std::vector<Tick> next_ready_;
