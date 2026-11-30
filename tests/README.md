@@ -1,4 +1,26 @@
-# Testgrundform für reproduzierbare Basic-Ergebnisse
+# Tests für SimCell
+
+## Native Kern- und Observerprüfungen
+
+Die bestehende Basic-Testgrundlage unten bleibt erhalten. Der neue C++20-Kern besitzt
+zusätzliche Tests für seine eigene Zeit-/Kopplungssemantik:
+
+```sh
+cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
+cmake --build build/native --config Release --parallel 2
+ctest --test-dir build/native -C Release --output-on-failure
+node --test tests/viewer/run-data.test.mjs
+```
+
+29 native Prüfgruppen, 6 CLI-Vertragstests, 5 Observer-Datenfälle und 6 echte
+Browserprüfungen sind in [KERNEL_TICKET_COVERAGE.md](../docs/KERNEL_TICKET_COVERAGE.md)
+den Tickets #6–#13 zugeordnet. Browseranleitung: [Viewer](../src/viewer/README.md).
+Die vollständigen handgerechneten nativen Zustände stehen unter
+`native/fixtures/delayed-transfer-v1.json`; Änderungen werden im PR geprüft und nicht
+automatisch aus einem neuen Lauf übernommen.
+
+
+## Bestehende Basic-Testgrundlage
 
 Epic: [#1](https://github.com/CodingFritjof/SimCell/issues/1). Die Testanforderungen wurden vor diesem Projekt angelegt; die vollständige Strategie steht im [Dokumentations-PR #25](https://github.com/CodingFritjof/SimCell/pull/25).
 

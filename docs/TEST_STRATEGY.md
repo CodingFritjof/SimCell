@@ -1,5 +1,19 @@
 # Teststrategie und Reproduzierbarkeitsvertrag
 
+## Nativer Kern v1
+
+Stand 30.11.2026: Die ausführbaren nativen Tests und Observerprüfungen ergänzen die
+nachfolgende Basic-Strategie. Verbindliche Zeit-/Zustandssemantik:
+[NATIVE_KERNEL.md](NATIVE_KERNEL.md). Konkrete Testfälle, Ticketzuordnung und offene
+Anforderungen: [KERNEL_TICKET_COVERAGE.md](KERNEL_TICKET_COVERAGE.md).
+
+Die native vollständige Handreferenz wird unabhängig aus zwei Tokens, einem
+gewichteten Übergang und Verzögerung 2 hergeleitet. Referenz- und Indexpfad werden
+präfixweise verglichen. Browserausgabe, Abtastrate und Checkpointfortsetzung dürfen
+den kausalen Zustand nicht ändern. Stochastische Referenzen ergänzen identische
+Wiederholungen durch analytische Verteilungsprüfungen.
+
+
 Stand: 30.11.2026. Epic: [#1](https://github.com/CodingFritjof/SimCell/issues/1).
 
 Die Testanforderungen wurden vor der Hauptimplementierung als eigene Tickets angelegt. Grundlage sind ARCHITECTURE.md, COUPLING.md und ROADMAP.md. Der vorhandene C#-Prototyp ist zunächst das prüfbare Vergleichsmodell, kein fertiger biologischer Simulator.

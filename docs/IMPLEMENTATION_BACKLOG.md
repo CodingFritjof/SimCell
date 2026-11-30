@@ -2,6 +2,11 @@
 
 Stand: 30.11.2026. Epic: [#1](https://github.com/CodingFritjof/SimCell/issues/1). Die Ticketbeschreibungen enthalten konkrete Fälle, Abnahmebedingungen und Abhängigkeiten. Die Testanforderungen wurden zuerst angelegt.
 
+Die erste native Implementierung und Anzeige liegen in [PR #27](https://github.com/CodingFritjof/SimCell/pull/27)
+gegen den neu von main angelegten Branch `integration/simulation-kernel-v1`.
+[KERNEL_TICKET_COVERAGE.md](KERNEL_TICKET_COVERAGE.md) dokumentiert für jedes Kern-/Testticket
+den tatsächlich gelieferten Umfang und die verbleibenden Erweiterungen.
+
 ## 1. Qualitätssicherung vor Implementierung
 
 | Kennung | Ticket | Priorität |

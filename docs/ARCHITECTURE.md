@@ -2,6 +2,10 @@
 
 Version 1.0 | 26.11.2026 | Status: Architekturvorschlag
 
+Implementierungsstand 30.11.2026: Der lokale C++20-Kern und ein kleiner Observer sind
+in v1 umgesetzt. Verbindliche konkrete Semantik steht in [NATIVE_KERNEL.md](NATIVE_KERNEL.md),
+Abdeckung und verbleibendes Zielbild in [KERNEL_TICKET_COVERAGE.md](KERNEL_TICKET_COVERAGE.md).
+
 ## 1. Ziel und Ausgangspunkt
 
 SimCell setzt die Idee der Arbeit „Modelling spatial and regulatory aspects of intracellular processes - a hybrid approach“ fort. Lokale regulatorische Prozesse und räumliches Verhalten müssen sich gegenseitig beeinflussen. Eine erste Anwendung ist ein Regelkreis aus drei Kompartimenten mit Signalproduktion, Transport, Aufnahme und Rückkopplung.

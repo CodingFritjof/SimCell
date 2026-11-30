@@ -4,7 +4,30 @@ SimCell untersucht die Wechselwirkung zwischen intrazellulären Reaktionsnetzen 
 
 **Priorität: Simulationsleistung und überprüfbare Semantik. Die Weboberfläche ist eine optionale Anzeige.**
 
-Stand: 26.11.2026. Dieses Repository enthält die initiale Architektur, eine Recherche in zwei Prüfrunden sowie kleine ausführbare Vergleichsmodelle in C++ und C#. Ein vollständiger Simulationskern, RabbitMQ-Worker und Webviewer sind noch nicht implementiert.
+Stand: 30.11.2026. Der erste eigenständige **C++20-Simulationskern** führt zeitbehaftete diskrete Petri-Netze, parametrische L-Systeme und räumlichen Transport aus. Das Drei-Kompartimente-Beispiel zeigt die negative Rückkopplung A → B → C → A. Eine kleine grafische Anzeige spielt die vom Kern berechneten Zustände ab. Die C#-Vergleichsgrundlage bleibt erhalten. RabbitMQ und ein Live-Gateway sind weitere Ausbauschritte.
+
+## Kern und Anzeige starten
+
+Voraussetzungen: CMake ≥ 3.24, C++20-Compiler und Python 3. Beim ersten Build wird nlohmann/json 3.12.0 mit festgelegter SHA-256 geladen.
+
+```sh
+python3 tools/run_demo.py
+```
+
+Das baut den Kern, simuliert 240 Ticks und öffnet die lokale Anzeige unter `http://127.0.0.1:8080`. Abspielen, Einzelschritt, Tempo und Zeitleiste steuern ausschließlich die Wiedergabe. Eigene native JSON-Aufzeichnungen lassen sich importieren. Unter Windows lautet der Python-Aufruf gegebenenfalls `python`.
+
+![Native Aufzeichnung des Regelkreises bei Tick 38](docs/images/native-viewer-desktop.png)
+
+Ohne Anzeige bauen und prüfen:
+
+```sh
+cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release
+cmake --build build/native --config Release --parallel 2
+ctest --test-dir build/native -C Release --output-on-failure
+./build/native/simcell --model examples/feedback.json --ticks 100000
+```
+
+Bei Visual Studio liegt die Executable unter `build/native/Release/simcell.exe`. [Kernvertrag, Modellformat und CLI](docs/NATIVE_KERNEL.md), [Anzeige](src/viewer/README.md) und [Ticketabdeckung](docs/KERNEL_TICKET_COVERAGE.md) beschreiben den konkreten Umfang. Die Kompartimente sind in v1 statisch; neue L-Module erzeugen noch keine neuen Netzinstanzen.
 
 ## Architekturvorschlag
 
@@ -20,6 +43,8 @@ Die Wahl von Sprache und externen Engines ist ein begründeter Vorschlag. Eine b
 
 | Dokument | Inhalt |
 | --- | --- |
+| [Nativer Kern v1](docs/NATIVE_KERNEL.md) | Implementierte Zeitsemantik, Build, API, Modellformat und Checkpoints |
+| [Ticketabdeckung](docs/KERNEL_TICKET_COVERAGE.md) | Tests, gelieferte Teilumfänge und offene Erweiterungen |
 | [Architektur](docs/ARCHITECTURE.md) | Komponenten, Prozessgrenzen und Ausbau |
 | [Semantik und Wechselwirkung](docs/COUPLING.md) | Zeit, Zustände, Stoffbilanz und L-System-Regeln |
 | [Bibliotheksprüfung](docs/LIBRARY_EVALUATION.md) | Eigenbau, vorhandene Engines und zweite Prüfrunde |
@@ -57,7 +82,7 @@ dotnet restore SimCell.slnx --locked-mode -m:1
 dotnet test SimCell.slnx -c Release --no-restore -m:1
 ```
 
-Testanforderungen und Implementierungsaufgaben sind im [Epic #1](https://github.com/CodingFritjof/SimCell/issues/1) verknüpft. Scheduler, Stochastik, Checkpoints und RabbitMQ bleiben als spätere Testumfänge ausdrücklich offen.
+Testanforderungen und Implementierungsaufgaben sind im [Epic #1](https://github.com/CodingFritjof/SimCell/issues/1) verknüpft. Die nativen Prüfungen sichern zusätzlich Schedulergrenzen, Kopplung, Zufallsströme, Checkpoints und Stoffbilanzen; Browsertests prüfen die reine Wiedergabe. RabbitMQ-Replays und parallele Topologieänderungen bleiben offen.
 
 ## Dokumentation pflegen
 

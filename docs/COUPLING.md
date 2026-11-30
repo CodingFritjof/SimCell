@@ -2,6 +2,10 @@
 
 Stand: 26.11.2026 | Vorschlag für den ersten Kern
 
+Die ausführbare diskrete v1-Semantik (30.11.2026) konkretisiert diesen Entwurf in
+[NATIVE_KERNEL.md](NATIVE_KERNEL.md): ganzzahlige Zeitgrenzen, eingefrorene Freigaben,
+reservierte Reaktionsmengen und explizite Transportankünfte.
+
 ## 1. Verbindliche Begriffe
 
 Eine Modellklasse und ihre Ausführungssemantik müssen vor jeder Leistungsmessung feststehen. Ein qualitatives Petri-Netz, ein zeitbehaftetes Netz, eine exakte stochastische Simulation und ein kontinuierliches Reaktionsmodell können nicht allein anhand von „Schritten pro Sekunde“ verglichen werden.
