@@ -32,3 +32,24 @@ jobs:
         run: cmake --build build/native --config ${{ matrix.configuration }} --parallel 2
       - name: Check causal states, numerics and CLI
         run: ctest --test-dir build/native -C ${{ matrix.configuration }} --output-on-failure
+
+  viewer:
+    name: Observer contracts and browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check native export and observer data contract
+        run: node --test tests/viewer/run-data.test.mjs
+      - name: Install pinned browser test dependency
+        run: python3 -m pip install playwright==1.62.0
+      - name: Install test browser
+        run: python3 -m playwright install --with-deps chromium
+      - name: Check playback, imports and desktop/mobile layout
+        run: python3 tests/viewer/test_browser.py --screenshots test-results/viewer
+      - name: Save reviewed browser states
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: native-viewer-screenshots
+          path: test-results/viewer
+          if-no-files-found: ignore
