@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: Check native export and observer data contract
-        run: node --test tests/viewer/run-data.test.mjs
+        run: node --test tests/viewer/*.test.mjs
       - name: Build native engine for live browser controls
         run: |
           cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release -DSIMCELL_REVISION=${{ github.sha }}
