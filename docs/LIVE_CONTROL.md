@@ -19,7 +19,8 @@ ausdrücklich nicht mehr anwählbar. Exporte und Langzeit-Recording bleiben getr
 Mengen lassen sich im pausierten Zustand ändern. Das ist eine bilanzierte externe
 Ein-/Ausgabe, keine unprotokollierte Manipulation. Der Modell-JSON-Editor nimmt ein
 validiertes Modell an und setzt den Lauf zurück. Ungültige Eingaben verändern weder
-Modell noch vorhandene Zukunft. Ein grafischer Petri-Netz-Editor ist ein weiterer Ausbau.
+Modell noch vorhandene Zukunft. Ein Kompartiment-Dialog ergänzt die Eingabemöglichkeiten;
+ein grafischer Petri-Netz-Struktureditor ist ein weiterer Ausbau.
 
 Beobachtungsbilder besitzen einen einzelnen überschreibbaren Ausgabeplatz; langsame
 Leser erhalten aktuelle Bilder. Verlässliche Befehlsantworten laufen separat. Eine
@@ -71,6 +72,12 @@ zu ihm zurückkehren.
 
 ## Beispiel: Inhibitor zugeben
 
+Der direkte Weg: **Kompartiment A anklicken**. Ein laufender Kern pausiert automatisch.
+Unter **Aktuelle freie Mengen** beispielsweise `A.inhibitor` auf `5` setzen und
+übernehmen. Das ist die absolute freie Menge, keine Zugabe von fünf Molekülen.
+Dialog schließen und **Fortsetzen** wählen. Über die folgenden bisherigen Felder
+lassen sich alternativ relative Mengenänderungen eingeben:
+
 1. **Pause** drücken und **Simulation bearbeiten** aufklappen.
 2. Mengenpool **A.inhibitor**, Änderung **5**, **Menge übernehmen** wählen.
 3. **Einzelschritt** oder **Fortsetzen** drücken.
@@ -86,6 +93,13 @@ einschließlich früherer Dosen wiederholt. Mit einer neuen Dosis wird die früh
 verworfen. Eine ungültige Dosis lässt die bisherige Zukunft vollständig erhalten.
 
 ## Komponenten bearbeiten
+
+Der neue [Kompartiment-Dialog](EXPERIMENTS.md) bearbeitet bestehende Anfangsmengen,
+Reaktionsverzögerungen/-abstände, PN-/L-Aktivierungs- und Hemmschwellen, Positionen,
+Volumenmetadaten und ausgehende Geschwindigkeiten/Diffusionsparameter.
+**Parameter übernehmen · Lauf zurücksetzen** startet mit den geänderten Anfangsmengen
+bei Tick 0. Die bisherigen aktuellen Mengen werden dabei nicht als Anfangsmengen
+übernommen. Die Dropdown-Auswahl stellt die ursprünglichen Beispiele wieder her.
 
 Die Ausgangsdefinition liegt weiterhin in [examples/feedback.json](../examples/feedback.json).
 Unter **Simulation bearbeiten → Netze und L-Regeln bearbeiten (JSON)** kann sie nun
@@ -190,13 +204,20 @@ sind auf 2 MiB begrenzt und werden für fremde Origins/Hosts abgelehnt. Anbindun
 Bei einem Timeout werden Befehle nicht automatisch erneut gesendet, da sie bereits
 ausgeführt worden sein können. Der aktuelle Zustand bleibt über die Statusanzeige prüfbar.
 
+`GET /api/examples` liefert den versionierten Katalog mit Definitionsgrößen;
+`GET /api/examples/simple`, `/medium`, `/complex` liefern ausschließlich bekannte
+Modelldefinitionen. Diese GET-Abfragen verändern den nativen Lauf nicht. Ein Modell
+wird erst durch den bestehenden nativen `model`-Befehl übernommen und validiert.
+
 ## Verifikation und weitere Arbeit
 
 `tests/native/test_live.py`: 16 Prozess-/Gatewayfälle, einschließlich echter blockierter
 stdout-Ausgabe, Eingabe-Replay, fehlerhafter Eingaben, Speicherdruck und freier Diffusion.
-`tests/viewer/test_live_browser.py`: sieben End-to-End-Fälle für native Steuerung,
+`tests/viewer/test_live_browser.py`: zwölf End-to-End-Fälle für native Steuerung,
 Rückspulung, Inhibitor-Zugabe, Editor/Downloads, Browserneuverbindung, Offlineansicht
-und Mobilansicht. Die bisherigen Native-/C#-/Wiedergabetests bleiben erhalten.
+und Mobilansicht sowie Beispielauswahl und Kompartiment-Bearbeitung. Sechs weitere
+native Beispielprüfungen decken komplexe Wiederholung, Referenzpfad, Stoffbilanz,
+Checkpoint-Fortsetzung, Zurückspulen und den Katalog ab. Die bisherigen Native-/C#-/Wiedergabetests bleiben erhalten.
 
 Offen bleiben insbesondere dauerhaftes Sitzungsarchiv/Crash-Recovery, RabbitMQ,
 WebSocket-Abonnements für entfernte Clients, ein grafischer Petri-Netz-Editor und

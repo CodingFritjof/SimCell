@@ -1,0 +1,949 @@
+{
+  "format": "simcell.example-benchmark.v1",
+  "measured_at_utc": "2026-12-01T18:17:50.515207+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus": 9,
+  "python": "3.12.16",
+  "ticks": 5000,
+  "repetitions": 5,
+  "seed": 42,
+  "scope": "serial native indexed core; one warmup, then headless timings without snapshots; preparation, final hashing and JSON excluded from core_seconds; sampled export measured separately; not a hardware capacity limit or cross-language comparison",
+  "benchmark_source_sha256": "d3554530bdab22e7c5e94cd24fb9e405c2b47f2302b806c4c64ab8d9f25df97a",
+  "engine_binary_sha256": "eaa2c4eff37cc6a75983cee6961df13246dcfc0bab5bd7b3a0f76d1575237b10",
+  "cases": {
+    "simple": {
+      "model_file_sha256": "ce0406bd86589e00237035ff406dc4f449e3259a0c140b448533598fb19d533a",
+      "counts": {
+        "compartments": 3,
+        "places": 3,
+        "transitions": 4,
+        "routes": 3,
+        "modules": 3,
+        "rules": 6,
+        "initial_molecules": 0,
+        "diffusion_routes": 0
+      },
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "24359580d1a7eb4d3597b7072cc7d1ef7113487f",
+          "version": "simcell-native-0.1.0"
+        },
+        "equality": "exact integer causal state; spatial doubles within recorded profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:d75f94505153df9d",
+        "profile": "discrete-ticks-v1",
+        "rng": "unused",
+        "seed": 42,
+        "tick_seconds": 0.25,
+        "transition_ids": [
+          "A.decay",
+          "A.emit",
+          "B.process",
+          "C.feedback"
+        ],
+        "units": {
+          "amount": "molecule",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "median_core_seconds": 0.000286358,
+      "median_process_seconds": 0.0017414740000276652,
+      "median_ticks_per_second": 17460661.130473044,
+      "measurements": [
+        {
+          "core_seconds": 0.000281862,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:fcbda18845ab254a",
+          "firings": 2200,
+          "guard_evaluations": 7101,
+          "particle_steps": 11550,
+          "start_tick": 0,
+          "process_seconds": 0.002072278000014194
+        },
+        {
+          "core_seconds": 0.000286358,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:fcbda18845ab254a",
+          "firings": 2200,
+          "guard_evaluations": 7101,
+          "particle_steps": 11550,
+          "start_tick": 0,
+          "process_seconds": 0.0017414740000276652
+        },
+        {
+          "core_seconds": 0.000300128,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:fcbda18845ab254a",
+          "firings": 2200,
+          "guard_evaluations": 7101,
+          "particle_steps": 11550,
+          "start_tick": 0,
+          "process_seconds": 0.0016424159998678078
+        },
+        {
+          "core_seconds": 0.000307139,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:fcbda18845ab254a",
+          "firings": 2200,
+          "guard_evaluations": 7101,
+          "particle_steps": 11550,
+          "start_tick": 0,
+          "process_seconds": 0.0017965660001664219
+        },
+        {
+          "core_seconds": 0.000280479,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:fcbda18845ab254a",
+          "firings": 2200,
+          "guard_evaluations": 7101,
+          "particle_steps": 11550,
+          "start_tick": 0,
+          "process_seconds": 0.0016193309998016048
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 21,
+        "file_bytes": 40141,
+        "process_seconds": 0.0024087120000331197,
+        "sampled_peak_particles": 2,
+        "sampled_peak_modules": 3,
+        "populations": [
+          {
+            "tick": 0,
+            "particles": 0,
+            "modules": 3,
+            "molecules": 0
+          },
+          {
+            "tick": 250,
+            "particles": 2,
+            "modules": 3,
+            "molecules": 7
+          },
+          {
+            "tick": 500,
+            "particles": 0,
+            "modules": 3,
+            "molecules": 0
+          },
+          {
+            "tick": 750,
+            "particles": 2,
+            "modules": 3,
+            "molecules": 7
+          },
+          {
+            "tick": 1000,
+            "particles": 0,
+            "modules": 3,
+            "molecules": 0
+          },
+          {
+            "tick": 1250,
+            "particles": 2,
+            "modules": 3,
+            "molecules": 7
+          },
+          {
+            "tick": 1500,
+            "particles": 0,
+            "modules": 3,
+            "molecules": 0
+          },
+          {
+            "tick": 1750,
+            "particles": 2,
+            "modules": 3,
+            "molecules": 7
+          },
+          {
+            "tick": 2000,
+            "particles": 0,
+            "modules": 3,
+            "molecules": 0
+          },
+          {
+            "tick": 2250,
+            "particles": 2,
+            "modules": 3,
+            "molecules": 7
+          },
+          {
+            "tick": 2500,
+            "particles": 0,
+            "modules": 3,
+            "molecules": 0
+          },
+          {
+            "tick": 2750,
+            "particles": 2,
+            "modules": 3,
+            "molecules": 7
+          },
+          {
+            "tick": 3000,
+            "particles": 0,
+            "modules": 3,
+            "molecules": 0
+          },
+          {
+            "tick": 3250,
+            "particles": 2,
+            "modules": 3,
+            "molecules": 7
+          },
+          {
+            "tick": 3500,
+            "particles": 0,
+            "modules": 3,
+            "molecules": 0
+          },
+          {
+            "tick": 3750,
+            "particles": 2,
+            "modules": 3,
+            "molecules": 7
+          },
+          {
+            "tick": 4000,
+            "particles": 0,
+            "modules": 3,
+            "molecules": 0
+          },
+          {
+            "tick": 4250,
+            "particles": 2,
+            "modules": 3,
+            "molecules": 7
+          },
+          {
+            "tick": 4500,
+            "particles": 0,
+            "modules": 3,
+            "molecules": 0
+          },
+          {
+            "tick": 4750,
+            "particles": 2,
+            "modules": 3,
+            "molecules": 7
+          },
+          {
+            "tick": 5000,
+            "particles": 0,
+            "modules": 3,
+            "molecules": 0
+          }
+        ]
+      }
+    },
+    "medium": {
+      "model_file_sha256": "31162d3c0a2a5132bde6952683b0308488d9cbe8a14974931b12d5ba5d464daa",
+      "counts": {
+        "compartments": 8,
+        "places": 32,
+        "transitions": 48,
+        "routes": 24,
+        "modules": 16,
+        "rules": 32,
+        "initial_molecules": 814,
+        "diffusion_routes": 4
+      },
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "24359580d1a7eb4d3597b7072cc7d1ef7113487f",
+          "version": "simcell-native-0.1.0"
+        },
+        "equality": "exact within recorded engine profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:e756f6b349321fc9",
+        "profile": "brownian-pcg32-v1",
+        "rng": "pcg-xsh-rr-64-32/box-muller-no-cache-v1",
+        "seed": 42,
+        "tick_seconds": 0.1,
+        "transition_ids": [
+          "N01.decay",
+          "N02.decay",
+          "N03.decay",
+          "N04.decay",
+          "N05.decay",
+          "N06.decay",
+          "N07.decay",
+          "N08.decay",
+          "N01.recycle",
+          "N02.recycle",
+          "N03.recycle",
+          "N04.recycle",
+          "N05.recycle",
+          "N06.recycle",
+          "N07.recycle",
+          "N08.recycle",
+          "N01.respond",
+          "N02.respond",
+          "N03.respond",
+          "N04.respond",
+          "N05.respond",
+          "N06.respond",
+          "N07.respond",
+          "N08.respond",
+          "N01.relay",
+          "N02.relay",
+          "N03.relay",
+          "N04.relay",
+          "N05.relay",
+          "N06.relay",
+          "N07.relay",
+          "N08.relay",
+          "N01.emit",
+          "N02.emit",
+          "N03.emit",
+          "N04.emit",
+          "N05.emit",
+          "N06.emit",
+          "N07.emit",
+          "N08.emit",
+          "N01.salvage",
+          "N02.salvage",
+          "N03.salvage",
+          "N04.salvage",
+          "N05.salvage",
+          "N06.salvage",
+          "N07.salvage",
+          "N08.salvage"
+        ],
+        "units": {
+          "amount": "molecule",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "median_core_seconds": 0.011051159,
+      "median_process_seconds": 0.013568672000019433,
+      "median_ticks_per_second": 452441.23263451376,
+      "measurements": [
+        {
+          "core_seconds": 0.011051159,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:22fd1a5667bc0144",
+          "firings": 32496,
+          "guard_evaluations": 106832,
+          "particle_steps": 325384,
+          "start_tick": 0,
+          "process_seconds": 0.013568672000019433
+        },
+        {
+          "core_seconds": 0.008297256,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:22fd1a5667bc0144",
+          "firings": 32496,
+          "guard_evaluations": 106832,
+          "particle_steps": 325384,
+          "start_tick": 0,
+          "process_seconds": 0.010987660000182586
+        },
+        {
+          "core_seconds": 0.008521282,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:22fd1a5667bc0144",
+          "firings": 32496,
+          "guard_evaluations": 106832,
+          "particle_steps": 325384,
+          "start_tick": 0,
+          "process_seconds": 0.010890563999964797
+        },
+        {
+          "core_seconds": 0.012104113,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:22fd1a5667bc0144",
+          "firings": 32496,
+          "guard_evaluations": 106832,
+          "particle_steps": 325384,
+          "start_tick": 0,
+          "process_seconds": 0.021140555000101813
+        },
+        {
+          "core_seconds": 0.012558098,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:22fd1a5667bc0144",
+          "firings": 32496,
+          "guard_evaluations": 106832,
+          "particle_steps": 325384,
+          "start_tick": 0,
+          "process_seconds": 0.018935733000034816
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 21,
+        "file_bytes": 641596,
+        "process_seconds": 0.02152559600017412,
+        "sampled_peak_particles": 125,
+        "sampled_peak_modules": 16,
+        "populations": [
+          {
+            "tick": 0,
+            "particles": 0,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 250,
+            "particles": 125,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 500,
+            "particles": 64,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 750,
+            "particles": 100,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 1000,
+            "particles": 122,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 1250,
+            "particles": 69,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 1500,
+            "particles": 74,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 1750,
+            "particles": 70,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 2000,
+            "particles": 61,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 2250,
+            "particles": 75,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 2500,
+            "particles": 82,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 2750,
+            "particles": 83,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 3000,
+            "particles": 59,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 3250,
+            "particles": 51,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 3500,
+            "particles": 55,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 3750,
+            "particles": 39,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 4000,
+            "particles": 35,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 4250,
+            "particles": 42,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 4500,
+            "particles": 61,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 4750,
+            "particles": 22,
+            "modules": 16,
+            "molecules": 814
+          },
+          {
+            "tick": 5000,
+            "particles": 68,
+            "modules": 16,
+            "molecules": 814
+          }
+        ]
+      }
+    },
+    "complex": {
+      "model_file_sha256": "fb8cb96d69207b3a6d2a66defd66f0da9a4671753065916bcc0e32849982486d",
+      "counts": {
+        "compartments": 16,
+        "places": 96,
+        "transitions": 192,
+        "routes": 48,
+        "modules": 48,
+        "rules": 128,
+        "initial_molecules": 8912,
+        "diffusion_routes": 10
+      },
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "24359580d1a7eb4d3597b7072cc7d1ef7113487f",
+          "version": "simcell-native-0.1.0"
+        },
+        "equality": "exact within recorded engine profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:01622b6c4a4a0b28",
+        "profile": "brownian-pcg32-v1",
+        "rng": "pcg-xsh-rr-64-32/box-muller-no-cache-v1",
+        "seed": 42,
+        "tick_seconds": 0.1,
+        "transition_ids": [
+          "N01.inhibitor_export",
+          "N02.inhibitor_export",
+          "N03.inhibitor_export",
+          "N04.inhibitor_export",
+          "N05.inhibitor_export",
+          "N06.inhibitor_export",
+          "N07.inhibitor_export",
+          "N08.inhibitor_export",
+          "N09.inhibitor_export",
+          "N10.inhibitor_export",
+          "N11.inhibitor_export",
+          "N12.inhibitor_export",
+          "N13.inhibitor_export",
+          "N14.inhibitor_export",
+          "N15.inhibitor_export",
+          "N16.inhibitor_export",
+          "N01.decay",
+          "N01.protein_decay",
+          "N02.decay",
+          "N02.protein_decay",
+          "N03.decay",
+          "N03.protein_decay",
+          "N04.decay",
+          "N04.protein_decay",
+          "N05.decay",
+          "N05.protein_decay",
+          "N06.decay",
+          "N06.protein_decay",
+          "N07.decay",
+          "N07.protein_decay",
+          "N08.decay",
+          "N08.protein_decay",
+          "N09.decay",
+          "N09.protein_decay",
+          "N10.decay",
+          "N10.protein_decay",
+          "N11.decay",
+          "N11.protein_decay",
+          "N12.decay",
+          "N12.protein_decay",
+          "N13.decay",
+          "N13.protein_decay",
+          "N14.decay",
+          "N14.protein_decay",
+          "N15.decay",
+          "N15.protein_decay",
+          "N16.decay",
+          "N16.protein_decay",
+          "N01.energy_recovery",
+          "N01.recycle",
+          "N02.energy_recovery",
+          "N02.recycle",
+          "N03.energy_recovery",
+          "N03.recycle",
+          "N04.energy_recovery",
+          "N04.recycle",
+          "N05.energy_recovery",
+          "N05.recycle",
+          "N06.energy_recovery",
+          "N06.recycle",
+          "N07.energy_recovery",
+          "N07.recycle",
+          "N08.energy_recovery",
+          "N08.recycle",
+          "N09.energy_recovery",
+          "N09.recycle",
+          "N10.energy_recovery",
+          "N10.recycle",
+          "N11.energy_recovery",
+          "N11.recycle",
+          "N12.energy_recovery",
+          "N12.recycle",
+          "N13.energy_recovery",
+          "N13.recycle",
+          "N14.energy_recovery",
+          "N14.recycle",
+          "N15.energy_recovery",
+          "N15.recycle",
+          "N16.energy_recovery",
+          "N16.recycle",
+          "N01.respond",
+          "N02.respond",
+          "N03.respond",
+          "N04.respond",
+          "N05.respond",
+          "N06.respond",
+          "N07.respond",
+          "N08.respond",
+          "N09.respond",
+          "N10.respond",
+          "N11.respond",
+          "N12.respond",
+          "N13.respond",
+          "N14.respond",
+          "N15.respond",
+          "N16.respond",
+          "N01.protein_synthesis",
+          "N02.protein_synthesis",
+          "N03.protein_synthesis",
+          "N04.protein_synthesis",
+          "N05.protein_synthesis",
+          "N06.protein_synthesis",
+          "N07.protein_synthesis",
+          "N08.protein_synthesis",
+          "N09.protein_synthesis",
+          "N10.protein_synthesis",
+          "N11.protein_synthesis",
+          "N12.protein_synthesis",
+          "N13.protein_synthesis",
+          "N14.protein_synthesis",
+          "N15.protein_synthesis",
+          "N16.protein_synthesis",
+          "N01.protein_export",
+          "N01.relay",
+          "N02.protein_export",
+          "N02.relay",
+          "N03.protein_export",
+          "N03.relay",
+          "N04.protein_export",
+          "N04.relay",
+          "N05.protein_export",
+          "N05.relay",
+          "N06.protein_export",
+          "N06.relay",
+          "N07.protein_export",
+          "N07.relay",
+          "N08.protein_export",
+          "N08.relay",
+          "N09.protein_export",
+          "N09.relay",
+          "N10.protein_export",
+          "N10.relay",
+          "N11.protein_export",
+          "N11.relay",
+          "N12.protein_export",
+          "N12.relay",
+          "N13.protein_export",
+          "N13.relay",
+          "N14.protein_export",
+          "N14.relay",
+          "N15.protein_export",
+          "N15.relay",
+          "N16.protein_export",
+          "N16.relay",
+          "N01.emit",
+          "N02.emit",
+          "N03.emit",
+          "N04.emit",
+          "N05.emit",
+          "N06.emit",
+          "N07.emit",
+          "N08.emit",
+          "N09.emit",
+          "N10.emit",
+          "N11.emit",
+          "N12.emit",
+          "N13.emit",
+          "N14.emit",
+          "N15.emit",
+          "N16.emit",
+          "N01.energy_activation",
+          "N02.energy_activation",
+          "N03.energy_activation",
+          "N04.energy_activation",
+          "N05.energy_activation",
+          "N06.energy_activation",
+          "N07.energy_activation",
+          "N08.energy_activation",
+          "N09.energy_activation",
+          "N10.energy_activation",
+          "N11.energy_activation",
+          "N12.energy_activation",
+          "N13.energy_activation",
+          "N14.energy_activation",
+          "N15.energy_activation",
+          "N16.energy_activation",
+          "N01.salvage",
+          "N02.salvage",
+          "N03.salvage",
+          "N04.salvage",
+          "N05.salvage",
+          "N06.salvage",
+          "N07.salvage",
+          "N08.salvage",
+          "N09.salvage",
+          "N10.salvage",
+          "N11.salvage",
+          "N12.salvage",
+          "N13.salvage",
+          "N14.salvage",
+          "N15.salvage",
+          "N16.salvage"
+        ],
+        "units": {
+          "amount": "molecule",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "median_core_seconds": 2.524789396,
+      "median_process_seconds": 2.561543894000124,
+      "median_ticks_per_second": 1980.3631969943524,
+      "measurements": [
+        {
+          "core_seconds": 2.524789396,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:f7d53157c1346750",
+          "firings": 147522,
+          "guard_evaluations": 600346,
+          "particle_steps": 32827326,
+          "start_tick": 0,
+          "process_seconds": 2.561543894000124
+        },
+        {
+          "core_seconds": 2.481961859,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:f7d53157c1346750",
+          "firings": 147522,
+          "guard_evaluations": 600346,
+          "particle_steps": 32827326,
+          "start_tick": 0,
+          "process_seconds": 2.529488252000192
+        },
+        {
+          "core_seconds": 2.561637977,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:f7d53157c1346750",
+          "firings": 147522,
+          "guard_evaluations": 600346,
+          "particle_steps": 32827326,
+          "start_tick": 0,
+          "process_seconds": 2.6242495380001856
+        },
+        {
+          "core_seconds": 2.550350694,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:f7d53157c1346750",
+          "firings": 147522,
+          "guard_evaluations": 600346,
+          "particle_steps": 32827326,
+          "start_tick": 0,
+          "process_seconds": 2.6053521510000337
+        },
+        {
+          "core_seconds": 2.518311352,
+          "end_tick": 5000,
+          "final_state_hash": "fnv1a64:f7d53157c1346750",
+          "firings": 147522,
+          "guard_evaluations": 600346,
+          "particle_steps": 32827326,
+          "start_tick": 0,
+          "process_seconds": 2.555413569999928
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 21,
+        "file_bytes": 52004144,
+        "process_seconds": 4.058880325000018,
+        "sampled_peak_particles": 8029,
+        "sampled_peak_modules": 57,
+        "populations": [
+          {
+            "tick": 0,
+            "particles": 0,
+            "modules": 48,
+            "molecules": 8912
+          },
+          {
+            "tick": 250,
+            "particles": 3188,
+            "modules": 48,
+            "molecules": 8912
+          },
+          {
+            "tick": 500,
+            "particles": 4243,
+            "modules": 48,
+            "molecules": 8912
+          },
+          {
+            "tick": 750,
+            "particles": 5176,
+            "modules": 48,
+            "molecules": 8912
+          },
+          {
+            "tick": 1000,
+            "particles": 5773,
+            "modules": 48,
+            "molecules": 8912
+          },
+          {
+            "tick": 1250,
+            "particles": 5987,
+            "modules": 48,
+            "molecules": 8912
+          },
+          {
+            "tick": 1500,
+            "particles": 6399,
+            "modules": 48,
+            "molecules": 8912
+          },
+          {
+            "tick": 1750,
+            "particles": 6590,
+            "modules": 49,
+            "molecules": 8912
+          },
+          {
+            "tick": 2000,
+            "particles": 6748,
+            "modules": 49,
+            "molecules": 8912
+          },
+          {
+            "tick": 2250,
+            "particles": 6944,
+            "modules": 48,
+            "molecules": 8912
+          },
+          {
+            "tick": 2500,
+            "particles": 7124,
+            "modules": 53,
+            "molecules": 8912
+          },
+          {
+            "tick": 2750,
+            "particles": 7202,
+            "modules": 51,
+            "molecules": 8912
+          },
+          {
+            "tick": 3000,
+            "particles": 7325,
+            "modules": 48,
+            "molecules": 8912
+          },
+          {
+            "tick": 3250,
+            "particles": 7439,
+            "modules": 50,
+            "molecules": 8912
+          },
+          {
+            "tick": 3500,
+            "particles": 7546,
+            "modules": 57,
+            "molecules": 8912
+          },
+          {
+            "tick": 3750,
+            "particles": 7613,
+            "modules": 48,
+            "molecules": 8912
+          },
+          {
+            "tick": 4000,
+            "particles": 7716,
+            "modules": 50,
+            "molecules": 8912
+          },
+          {
+            "tick": 4250,
+            "particles": 7816,
+            "modules": 55,
+            "molecules": 8912
+          },
+          {
+            "tick": 4500,
+            "particles": 7867,
+            "modules": 50,
+            "molecules": 8912
+          },
+          {
+            "tick": 4750,
+            "particles": 7952,
+            "modules": 50,
+            "molecules": 8912
+          },
+          {
+            "tick": 5000,
+            "particles": 8029,
+            "modules": 54,
+            "molecules": 8912
+          }
+        ]
+      }
+    }
+  }
+}

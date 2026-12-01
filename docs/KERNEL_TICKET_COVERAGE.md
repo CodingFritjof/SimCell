@@ -18,6 +18,17 @@ den ursprünglichen Umfang von #27; der aktuelle Live-Vertrag steht in [LIVE_CON
 Offen bleiben unter anderem dauerhaftes Sitzungsarchiv, RabbitMQ, entfernte
 WebSocket-Abonnements, grafischer Netzeditor und dynamische ganze Netzinstanzen.
 
+## Beispielmodelle und Bearbeitung am 01.12.2026
+
+[PR #29](https://github.com/CodingFritjof/SimCell/pull/29) ergänzt #23/#24 um eine
+Beispielauswahl, einen Kompartiment-Dialog und zwei begrenzte gemischte Belastungsmodelle.
+Sechs neue native Prozess-/Gatewayfälle vergleichen vollständige Zustände und Bilanzen;
+vier zusätzliche Node-Fälle prüfen die Parameterbearbeitung und fünf zusätzliche
+Live-Browserfälle die tatsächliche native Übernahme auf Desktop/Mobilgeräten.
+Messwerte und Grenzen stehen in [EXPERIMENTS.md](EXPERIMENTS.md). Die Lieferung
+erweitert den Bedienumfang und die Messgrundlage, ohne die weiteren Ticketziele
+pauschal als abgeschlossen zu bewerten.
+
 ## Hauptimplementierung
 
 | Ticket | In diesem PR geliefert | Weiterer Umfang |
