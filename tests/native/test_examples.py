@@ -94,6 +94,18 @@ class ExampleWorkloads(unittest.TestCase):
                 self.assertTrue(replay["ok"])
                 self.assertEqual(replay["state"], expected["state"])
 
+    def test_runner_exports_the_selected_example_with_all_viewer_modules(self):
+        result = subprocess.run([sys.executable, str(ROOT / "tools/run_demo.py"), "--skip-build",
+            "--build-dir", str(ENGINE.parent), "--example", "medium", "--export-only", "--ticks", "20", "--sample-every", "10"],
+            capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        directory = ROOT / "build/demo"
+        run = json.loads((directory / "sample-run.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(run["model"]["compartments"]), 8)
+        self.assertEqual([frame["tick"] for frame in run["frames"]], [0, 10, 20])
+        for module in ["viewer.mjs", "run-data.mjs", "model-editor.mjs"]:
+            self.assertEqual((directory / module).read_bytes(), (ROOT / "src/viewer" / module).read_bytes())
+
     def test_catalog_is_read_only_allowlisted_and_loaded_models_are_native_validated(self):
         with NativeBridge(ENGINE, self.catalog.path("medium")) as bridge:
             with make_server(bridge, ROOT / "src/viewer", 0) as server:

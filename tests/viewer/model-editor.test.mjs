@@ -41,3 +41,13 @@ test('geometry and transport edits enforce finite positive parameters and space 
   assert.throws(() => applyCompartmentEdits(model, 'N03', {[diffusion.key]:0}));
   assert.equal(applyCompartmentEdits(model, 'N03', {[diffusion.key]:'2.25'}).routes[diffusion.path[1]].diffusion_um2_s, 2.25);
 });
+
+test('omitted native defaults can be edited without changing untouched values', () => {
+  const model = load('feedback'); delete model.places[0].initial; delete model.transitions[0].period_ticks;
+  const fields = compartmentFields(model, 'A');
+  assert.equal(fields.find(f => f.key === 'places/0/initial').value, 0);
+  assert.equal(fields.find(f => f.key === 'transitions/0/period_ticks').value, 1);
+  const edited = applyCompartmentEdits(model, 'A', {'places/0/initial':3, 'transitions/0/period_ticks':5});
+  assert.equal(edited.places[0].initial, 3); assert.equal(edited.transitions[0].period_ticks, 5);
+  assert.equal(model.places[0].initial, undefined);
+});

@@ -7,15 +7,15 @@ export function compartmentFields(model, compartmentId) {
   const fields = [];
   const add = (path, label, group, options = {}) => {
     let value = model; for (const key of path) value = value[key];
-    fields.push({key:path.join('/'), path, label, group, value, ...options});
+    fields.push({key:path.join('/'), path, label, group, value:value ?? options.defaultValue, ...options});
   };
   model.places.forEach((place, i) => {
-    if (place.compartment === compartmentId) add(['places', i, 'initial'], place.id, 'initial', {min:0, integer:true, max:MAX});
+    if (place.compartment === compartmentId) add(['places', i, 'initial'], place.id, 'initial', {min:0, integer:true, max:MAX, defaultValue:0});
   });
   model.transitions.forEach((transition, i) => {
     if (transition.compartment !== compartmentId) return;
     add(['transitions', i, 'delay_ticks'], `${transition.id} · Verzögerung (Ticks)`, 'reactions', {min:1, integer:true, max:MAX});
-    if (transition.period_ticks !== undefined) add(['transitions', i, 'period_ticks'], `${transition.id} · Feuerabstand (Ticks)`, 'reactions', {min:1, integer:true, max:MAX});
+    add(['transitions', i, 'period_ticks'], `${transition.id} · Feuerabstand (Ticks)`, 'reactions', {min:1, integer:true, max:MAX, defaultValue:1});
     for (const kind of ['reads', 'inhibitors']) (transition[kind] ?? []).forEach((arc, j) =>
       add(['transitions', i, kind, j, 'weight'], `${transition.id} · ${arc.place} ${kind === 'reads' ? 'mindestens' : 'unter'}`, 'guards', {min:1, integer:true, max:MAX}));
   });
