@@ -142,6 +142,8 @@ class LiveProtocol(unittest.TestCase):
         self.assertEqual(checkpoint["state"], checkpoint["checkpoint"]["state"])
         for invalid in [{"op": "speed", "speed": 0}, {"op": "seek", "tick": -1}, {"op": "step", "ticks": 0}, {"op": "status", "extra": 1}]:
             self.assertFalse(bridge.request(invalid)["ok"])
+        with self.assertRaises(ValueError):
+            bridge.request({"op": "speed", "speed": float("nan")})
 
     def test_unread_stdout_does_not_block_the_simulation_owner(self):
         process = subprocess.Popen([str(ENGINE), "--model", str(ROOT / "examples/feedback.json"), "--serve"],
@@ -229,7 +231,7 @@ class GatewayContract(unittest.TestCase):
 
     def test_invalid_commands_report_errors_without_changing_the_native_state(self):
         before = self.bridge.snapshot()["state"]
-        for data in [b"invalid json", b"[]", b'{"op":"missing"}', b'{"id":1,"op":"start"}', b'{"op":"status","op":"start"}']:
+        for data in [b"invalid json", b"[]", b'{"op":"missing"}', b'{"id":1,"op":"start"}', b'{"op":"status","op":"start"}', b'{"op":"speed","speed":NaN}']:
             status, _ = self.http("/api/command", raw=data); self.assertEqual(status, 400)
         self.assertEqual(self.bridge.snapshot()["state"], before)
 

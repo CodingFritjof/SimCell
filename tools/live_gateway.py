@@ -24,6 +24,10 @@ def unique_object(pairs):
     return result
 
 
+def invalid_constant(value):
+    raise ValueError(f"nonfinite JSON constant: {value}")
+
+
 class NativeBridge:
     def __init__(self, engine, model, seed=42, history_ticks=4096, checkpoint_every=128, history_mb=64):
         self._condition = threading.Condition()
@@ -95,7 +99,7 @@ class NativeBridge:
                 self._next_id += 1
                 self._waiting_id = identifier
                 self._replies.clear()
-            data = json.dumps({**command, "id": identifier}, ensure_ascii=False, separators=(",", ":"))
+            data = json.dumps({**command, "id": identifier}, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
             if len(data.encode("utf-8")) > 2 * 1024 * 1024:
                 raise ValueError("command exceeds 2 MiB")
             try:
@@ -209,7 +213,7 @@ class LiveHandler(SimpleHTTPRequestHandler):
                 self._json(413, {"error": "command size must be 1..2097152 bytes"})
                 return
             self.connection.settimeout(10)
-            command = json.loads(self.rfile.read(size).decode("utf-8"), object_pairs_hook=unique_object)
+            command = json.loads(self.rfile.read(size).decode("utf-8"), object_pairs_hook=unique_object, parse_constant=invalid_constant)
             result = self.bridge.request(command)
             self._json(200 if result.get("ok") else 400, result)
         except (ValueError, UnicodeError) as failure:
