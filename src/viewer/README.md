@@ -1,4 +1,8 @@
-# SimCell-Anzeige
+# SimCell-Anzeige und Live-Steuerung
+
+Standard seit 01.12.2026: `python3 tools/run_demo.py` startet einen dauerhaften C++-Prozess. **Start/Pause/Stop/Neu** und die Zeitleiste steuern dessen Zustand; **Simulation bearbeiten** erlaubt pausierte Mengenänderungen und einen nativen Modell-JSON-Editor. [Anleitung und Beispiele](../../docs/LIVE_CONTROL.md).
+
+## Offline-Wiedergabe
 
 Die Anzeige beobachtet eine native Aufzeichnung (`simcell.run.v1`). JavaScript
 führt keine Petri-Netz-Reaktionen, L-Produktionen, Zufallsziehung oder Transportrechnung
@@ -6,7 +10,7 @@ aus. Zwischen zwei aufgezeichneten Positionen wird bei der Wiedergabe nur grafis
 interpoliert; Mengen, Module und Zeitangaben bleiben die zuletzt erreichte native Grenze.
 
 ```sh
-python3 tools/run_demo.py
+python3 tools/run_demo.py --offline
 ```
 
 Der Runner baut die CLI, berechnet das Modell und legt Lauf, Checkpoint und Anzeige
@@ -40,9 +44,12 @@ node --test tests/viewer/run-data.test.mjs
 python3 -m pip install playwright==1.62.0
 python3 -m playwright install chromium
 python3 tests/viewer/test_browser.py --screenshots test-results/viewer
+python3 tests/viewer/test_live_browser.py build/native/simcell --screenshots test-results/viewer
 ```
 
 Die Browserprüfung testet angezeigte native Werte, Einzelschritt, Zeitwahl,
 Ende/Pause, dateibasierten Import, unveränderte Netzwerkzugriffe beim Abspielen
-sowie Desktop- und Mobilansicht. CI prüft zusätzlich den nativen Kern. Live-
-Streaming, Gateway und Rückstau aus #23 bleiben ein separater Ausbau.
+sowie Desktop- und Mobilansicht. Die Live-Prüfung steuert zusätzlich den tatsächlichen
+Kern, spult ihn zurück, ändert Mengen/Modelle und prüft das Fortlaufen ohne Browser.
+Live-Anzeigebilder können ausgelassen werden; die fachliche Historie führt der Kern.
+Remote-WebSocket-Abonnements und RabbitMQ bleiben weiterer Ausbau.

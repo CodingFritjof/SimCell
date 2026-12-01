@@ -2,9 +2,10 @@
 
 Version 1.0 | 26.11.2026 | Status: Architekturvorschlag
 
-Implementierungsstand 30.11.2026: Der lokale C++20-Kern und ein kleiner Observer sind
+Implementierungsstand 01.12.2026: Der lokale C++20-Kern und ein kleiner Observer sind
 in v1 umgesetzt. Verbindliche konkrete Semantik steht in [NATIVE_KERNEL.md](NATIVE_KERNEL.md),
 Abdeckung und verbleibendes Zielbild in [KERNEL_TICKET_COVERAGE.md](KERNEL_TICKET_COVERAGE.md).
+Die zusätzliche lokale Live-Steuerung stellt [LIVE_CONTROL.md](LIVE_CONTROL.md) vor.
 
 ## 1. Ziel und Ausgangspunkt
 

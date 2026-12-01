@@ -1,7 +1,11 @@
 # Nativer Simulationskern v1
 
-Stand: 30.11.2026. Implementierungsstand und verbindliche Semantik für #14–#20;
+Stand: 01.12.2026. Implementierungsstand und verbindliche Semantik für #14–#20;
 Anzeige zu #23. Konkrete Abdeckung und Lücken: [KERNEL_TICKET_COVERAGE.md](KERNEL_TICKET_COVERAGE.md).
+
+Ergänzung: Ein persistenter C++-Dienst mit Start/Pause/Stop, echter Rückspulung und
+Modell-/Mengenänderung ist über die Oberfläche erreichbar. [LIVE_CONTROL.md](LIVE_CONTROL.md)
+beschreibt Semantik, Bedienung und Protokoll; die nachfolgende Runtime-Semantik bleibt erhalten.
 
 ## Ausführungsprofil
 
@@ -50,7 +54,8 @@ wiederholbar; `log`, `cos`, `sqrt` erlauben kein allgemeines Bitgleichheitsversp
 ## Lieferumfang und Abgrenzung
 
 Dieser Branch baut den lokalen, seriellen Kern, vollständige Fortsetzung und eine
-Anzeige aufgezeichneter Läufe. RabbitMQ-Worker (#22), Live-Gateway mit Rückstau (#23),
+Anzeige nativer Läufe. Das lokale Live-Gateway besitzt begrenzte Ausgabepuffer (#23).
+RabbitMQ-Worker (#22), entfernte Live-Abonnements,
 allgemeine dynamische Netzinstanzen (#17), räumlicher Nachbarschaftsindex (#19),
 externe Solver (#21) und parallele Ausführung (#24) bleiben getrennte Ausbauschritte.
 Die Anzeige spielt ausschließlich native Zustandsbilder ab.
@@ -169,8 +174,9 @@ Quellpaket ohne Git. Ein explizites `-DSIMCELL_REVISION=...` überschreibt die E
 Ein erschöpftes Ressourcen-/Zählerbudget stoppt den Lauf mit Fehler. Nach einem solchen
 Lauffehler sind weitere Advances und Checkpoints gesperrt; `reset()` oder ein gültiger
 Restore sind erforderlich. Die CLI liefert Exitcode 2 und keinen Erfolgsdatensatz.
-Die Ausgabe erfolgt nach Abschluss; transaktionale Langzeit-Recorder mit Crash-Recovery
-und Live-Snapshot-Puffer sind weitere Arbeit aus #20/#23.
+Im Batch-Modus erfolgt die Ausgabe nach Abschluss. Der Live-Modus besitzt begrenzte
+Snapshot-Puffer, siehe [LIVE_CONTROL.md](LIVE_CONTROL.md). Transaktionale Langzeit-Recorder
+mit Crash-Recovery bleiben weitere Arbeit aus #20/#23.
 
 ## Referenzfolge des Regelkreises
 

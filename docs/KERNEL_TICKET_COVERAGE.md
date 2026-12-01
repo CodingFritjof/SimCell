@@ -6,6 +6,18 @@ Integrationsbranch wurde vom aktuellen `main` (`0db65e216a887aab84798e0bd70c35d7
 erstellt. Die Tickets bleiben bis zur Prüfung offen; Teilumfänge werden nicht pauschal
 als vollständige Erledigung des Zielbilds gewertet.
 
+## Live-Ausbau am 01.12.2026
+
+[PR #28](https://github.com/CodingFritjof/SimCell/pull/28) ergänzt #15/#20/#23 um einen
+dauerhaften nativen Owner-Thread, lokale Start/Pause/Stop/Reset-Steuerung, echte
+Rückspulung mit Checkpoints und Eingabejournal, Mengenänderung und Modell-JSON-Editor.
+16 neue native Prozess-/Gatewayfälle und sieben neue Browserfälle prüfen diese
+Erweiterung zusätzlich zu den bisherigen Tests. Die nachfolgenden Tabellen beschreiben
+den ursprünglichen Umfang von #27; der aktuelle Live-Vertrag steht in [LIVE_CONTROL.md](LIVE_CONTROL.md).
+
+Offen bleiben unter anderem dauerhaftes Sitzungsarchiv, RabbitMQ, entfernte
+WebSocket-Abonnements, grafischer Netzeditor und dynamische ganze Netzinstanzen.
+
 ## Hauptimplementierung
 
 | Ticket | In diesem PR geliefert | Weiterer Umfang |
