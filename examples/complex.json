@@ -1,0 +1,7729 @@
+{
+  "schema": "simcell.model.v1",
+  "name": "Komplex · gekoppeltes Belastungsnetz",
+  "units": {
+    "time": "s",
+    "length": "um",
+    "amount": "molecule"
+  },
+  "tick_seconds": 0.1,
+  "rewrite_interval": 1,
+  "space": {
+    "min": [
+      -32,
+      -32,
+      -12
+    ],
+    "max": [
+      32,
+      32,
+      12
+    ]
+  },
+  "limits": {
+    "modules": 5000,
+    "particles": 20000
+  },
+  "species": [
+    "precursor",
+    "signal",
+    "inhibitor",
+    "waste",
+    "protein",
+    "energy"
+  ],
+  "symbols": [
+    "open",
+    "closed",
+    "resting",
+    "responding",
+    "scaffold",
+    "bud"
+  ],
+  "compartments": [
+    {
+      "id": "N01",
+      "position": [
+        -18.0,
+        18.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N02",
+      "position": [
+        -6.0,
+        18.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N03",
+      "position": [
+        6.0,
+        18.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N04",
+      "position": [
+        18.0,
+        18.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N05",
+      "position": [
+        -18.0,
+        6.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N06",
+      "position": [
+        -6.0,
+        6.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N07",
+      "position": [
+        6.0,
+        6.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N08",
+      "position": [
+        18.0,
+        6.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N09",
+      "position": [
+        -18.0,
+        -6.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N10",
+      "position": [
+        -6.0,
+        -6.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N11",
+      "position": [
+        6.0,
+        -6.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N12",
+      "position": [
+        18.0,
+        -6.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N13",
+      "position": [
+        -18.0,
+        -18.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N14",
+      "position": [
+        -6.0,
+        -18.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N15",
+      "position": [
+        6.0,
+        -18.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N16",
+      "position": [
+        18.0,
+        -18.0,
+        0
+      ],
+      "volume_um3": 1
+    }
+  ],
+  "places": [
+    {
+      "id": "N01.precursor",
+      "compartment": "N01",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N01.signal",
+      "compartment": "N01",
+      "species": "signal",
+      "initial": 16
+    },
+    {
+      "id": "N01.inhibitor",
+      "compartment": "N01",
+      "species": "inhibitor",
+      "initial": 0
+    },
+    {
+      "id": "N01.waste",
+      "compartment": "N01",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N01.protein",
+      "compartment": "N01",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N01.energy",
+      "compartment": "N01",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N02.precursor",
+      "compartment": "N02",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N02.signal",
+      "compartment": "N02",
+      "species": "signal",
+      "initial": 20
+    },
+    {
+      "id": "N02.inhibitor",
+      "compartment": "N02",
+      "species": "inhibitor",
+      "initial": 2
+    },
+    {
+      "id": "N02.waste",
+      "compartment": "N02",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N02.protein",
+      "compartment": "N02",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N02.energy",
+      "compartment": "N02",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N03.precursor",
+      "compartment": "N03",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N03.signal",
+      "compartment": "N03",
+      "species": "signal",
+      "initial": 24
+    },
+    {
+      "id": "N03.inhibitor",
+      "compartment": "N03",
+      "species": "inhibitor",
+      "initial": 4
+    },
+    {
+      "id": "N03.waste",
+      "compartment": "N03",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N03.protein",
+      "compartment": "N03",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N03.energy",
+      "compartment": "N03",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N04.precursor",
+      "compartment": "N04",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N04.signal",
+      "compartment": "N04",
+      "species": "signal",
+      "initial": 28
+    },
+    {
+      "id": "N04.inhibitor",
+      "compartment": "N04",
+      "species": "inhibitor",
+      "initial": 6
+    },
+    {
+      "id": "N04.waste",
+      "compartment": "N04",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N04.protein",
+      "compartment": "N04",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N04.energy",
+      "compartment": "N04",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N05.precursor",
+      "compartment": "N05",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N05.signal",
+      "compartment": "N05",
+      "species": "signal",
+      "initial": 16
+    },
+    {
+      "id": "N05.inhibitor",
+      "compartment": "N05",
+      "species": "inhibitor",
+      "initial": 0
+    },
+    {
+      "id": "N05.waste",
+      "compartment": "N05",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N05.protein",
+      "compartment": "N05",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N05.energy",
+      "compartment": "N05",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N06.precursor",
+      "compartment": "N06",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N06.signal",
+      "compartment": "N06",
+      "species": "signal",
+      "initial": 20
+    },
+    {
+      "id": "N06.inhibitor",
+      "compartment": "N06",
+      "species": "inhibitor",
+      "initial": 2
+    },
+    {
+      "id": "N06.waste",
+      "compartment": "N06",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N06.protein",
+      "compartment": "N06",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N06.energy",
+      "compartment": "N06",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N07.precursor",
+      "compartment": "N07",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N07.signal",
+      "compartment": "N07",
+      "species": "signal",
+      "initial": 24
+    },
+    {
+      "id": "N07.inhibitor",
+      "compartment": "N07",
+      "species": "inhibitor",
+      "initial": 4
+    },
+    {
+      "id": "N07.waste",
+      "compartment": "N07",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N07.protein",
+      "compartment": "N07",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N07.energy",
+      "compartment": "N07",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N08.precursor",
+      "compartment": "N08",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N08.signal",
+      "compartment": "N08",
+      "species": "signal",
+      "initial": 28
+    },
+    {
+      "id": "N08.inhibitor",
+      "compartment": "N08",
+      "species": "inhibitor",
+      "initial": 6
+    },
+    {
+      "id": "N08.waste",
+      "compartment": "N08",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N08.protein",
+      "compartment": "N08",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N08.energy",
+      "compartment": "N08",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N09.precursor",
+      "compartment": "N09",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N09.signal",
+      "compartment": "N09",
+      "species": "signal",
+      "initial": 16
+    },
+    {
+      "id": "N09.inhibitor",
+      "compartment": "N09",
+      "species": "inhibitor",
+      "initial": 0
+    },
+    {
+      "id": "N09.waste",
+      "compartment": "N09",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N09.protein",
+      "compartment": "N09",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N09.energy",
+      "compartment": "N09",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N10.precursor",
+      "compartment": "N10",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N10.signal",
+      "compartment": "N10",
+      "species": "signal",
+      "initial": 20
+    },
+    {
+      "id": "N10.inhibitor",
+      "compartment": "N10",
+      "species": "inhibitor",
+      "initial": 2
+    },
+    {
+      "id": "N10.waste",
+      "compartment": "N10",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N10.protein",
+      "compartment": "N10",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N10.energy",
+      "compartment": "N10",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N11.precursor",
+      "compartment": "N11",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N11.signal",
+      "compartment": "N11",
+      "species": "signal",
+      "initial": 24
+    },
+    {
+      "id": "N11.inhibitor",
+      "compartment": "N11",
+      "species": "inhibitor",
+      "initial": 4
+    },
+    {
+      "id": "N11.waste",
+      "compartment": "N11",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N11.protein",
+      "compartment": "N11",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N11.energy",
+      "compartment": "N11",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N12.precursor",
+      "compartment": "N12",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N12.signal",
+      "compartment": "N12",
+      "species": "signal",
+      "initial": 28
+    },
+    {
+      "id": "N12.inhibitor",
+      "compartment": "N12",
+      "species": "inhibitor",
+      "initial": 6
+    },
+    {
+      "id": "N12.waste",
+      "compartment": "N12",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N12.protein",
+      "compartment": "N12",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N12.energy",
+      "compartment": "N12",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N13.precursor",
+      "compartment": "N13",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N13.signal",
+      "compartment": "N13",
+      "species": "signal",
+      "initial": 16
+    },
+    {
+      "id": "N13.inhibitor",
+      "compartment": "N13",
+      "species": "inhibitor",
+      "initial": 0
+    },
+    {
+      "id": "N13.waste",
+      "compartment": "N13",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N13.protein",
+      "compartment": "N13",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N13.energy",
+      "compartment": "N13",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N14.precursor",
+      "compartment": "N14",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N14.signal",
+      "compartment": "N14",
+      "species": "signal",
+      "initial": 20
+    },
+    {
+      "id": "N14.inhibitor",
+      "compartment": "N14",
+      "species": "inhibitor",
+      "initial": 2
+    },
+    {
+      "id": "N14.waste",
+      "compartment": "N14",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N14.protein",
+      "compartment": "N14",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N14.energy",
+      "compartment": "N14",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N15.precursor",
+      "compartment": "N15",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N15.signal",
+      "compartment": "N15",
+      "species": "signal",
+      "initial": 24
+    },
+    {
+      "id": "N15.inhibitor",
+      "compartment": "N15",
+      "species": "inhibitor",
+      "initial": 4
+    },
+    {
+      "id": "N15.waste",
+      "compartment": "N15",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N15.protein",
+      "compartment": "N15",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N15.energy",
+      "compartment": "N15",
+      "species": "energy",
+      "initial": 8
+    },
+    {
+      "id": "N16.precursor",
+      "compartment": "N16",
+      "species": "precursor",
+      "initial": 512
+    },
+    {
+      "id": "N16.signal",
+      "compartment": "N16",
+      "species": "signal",
+      "initial": 28
+    },
+    {
+      "id": "N16.inhibitor",
+      "compartment": "N16",
+      "species": "inhibitor",
+      "initial": 6
+    },
+    {
+      "id": "N16.waste",
+      "compartment": "N16",
+      "species": "waste",
+      "initial": 4
+    },
+    {
+      "id": "N16.protein",
+      "compartment": "N16",
+      "species": "protein",
+      "initial": 8
+    },
+    {
+      "id": "N16.energy",
+      "compartment": "N16",
+      "species": "energy",
+      "initial": 8
+    }
+  ],
+  "routes": [
+    {
+      "id": "N01.forward",
+      "source": "N01",
+      "target": "N02",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N01.feedback",
+      "source": "N01",
+      "target": "N16",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N01.shortcut",
+      "source": "N01",
+      "target": "N05",
+      "kind": "directed",
+      "speed_um_s": 3
+    },
+    {
+      "id": "N02.forward",
+      "source": "N02",
+      "target": "N03",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N02.feedback",
+      "source": "N02",
+      "target": "N01",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N02.shortcut",
+      "source": "N02",
+      "target": "N06",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.5,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N03.forward",
+      "source": "N03",
+      "target": "N04",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N03.feedback",
+      "source": "N03",
+      "target": "N02",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N03.shortcut",
+      "source": "N03",
+      "target": "N07",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.7999999999999998,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N04.forward",
+      "source": "N04",
+      "target": "N05",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N04.feedback",
+      "source": "N04",
+      "target": "N03",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N04.shortcut",
+      "source": "N04",
+      "target": "N08",
+      "kind": "directed",
+      "speed_um_s": 3
+    },
+    {
+      "id": "N05.forward",
+      "source": "N05",
+      "target": "N06",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N05.feedback",
+      "source": "N05",
+      "target": "N04",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N05.shortcut",
+      "source": "N05",
+      "target": "N09",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.2,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N06.forward",
+      "source": "N06",
+      "target": "N07",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N06.feedback",
+      "source": "N06",
+      "target": "N05",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N06.shortcut",
+      "source": "N06",
+      "target": "N10",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.5,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N07.forward",
+      "source": "N07",
+      "target": "N08",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N07.feedback",
+      "source": "N07",
+      "target": "N06",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N07.shortcut",
+      "source": "N07",
+      "target": "N11",
+      "kind": "directed",
+      "speed_um_s": 3
+    },
+    {
+      "id": "N08.forward",
+      "source": "N08",
+      "target": "N09",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N08.feedback",
+      "source": "N08",
+      "target": "N07",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N08.shortcut",
+      "source": "N08",
+      "target": "N12",
+      "kind": "diffusion",
+      "diffusion_um2_s": 2.0999999999999996,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N09.forward",
+      "source": "N09",
+      "target": "N10",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N09.feedback",
+      "source": "N09",
+      "target": "N08",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N09.shortcut",
+      "source": "N09",
+      "target": "N13",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.2,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N10.forward",
+      "source": "N10",
+      "target": "N11",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N10.feedback",
+      "source": "N10",
+      "target": "N09",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N10.shortcut",
+      "source": "N10",
+      "target": "N14",
+      "kind": "directed",
+      "speed_um_s": 3
+    },
+    {
+      "id": "N11.forward",
+      "source": "N11",
+      "target": "N12",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N11.feedback",
+      "source": "N11",
+      "target": "N10",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N11.shortcut",
+      "source": "N11",
+      "target": "N15",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.7999999999999998,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N12.forward",
+      "source": "N12",
+      "target": "N13",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N12.feedback",
+      "source": "N12",
+      "target": "N11",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N12.shortcut",
+      "source": "N12",
+      "target": "N16",
+      "kind": "diffusion",
+      "diffusion_um2_s": 2.0999999999999996,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N13.forward",
+      "source": "N13",
+      "target": "N14",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N13.feedback",
+      "source": "N13",
+      "target": "N12",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N13.shortcut",
+      "source": "N13",
+      "target": "N01",
+      "kind": "directed",
+      "speed_um_s": 3
+    },
+    {
+      "id": "N14.forward",
+      "source": "N14",
+      "target": "N15",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N14.feedback",
+      "source": "N14",
+      "target": "N13",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N14.shortcut",
+      "source": "N14",
+      "target": "N02",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.5,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N15.forward",
+      "source": "N15",
+      "target": "N16",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N15.feedback",
+      "source": "N15",
+      "target": "N14",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N15.shortcut",
+      "source": "N15",
+      "target": "N03",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.7999999999999998,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N16.forward",
+      "source": "N16",
+      "target": "N01",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N16.feedback",
+      "source": "N16",
+      "target": "N15",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N16.shortcut",
+      "source": "N16",
+      "target": "N04",
+      "kind": "directed",
+      "speed_um_s": 3
+    }
+  ],
+  "transitions": [
+    {
+      "id": "N01.emit",
+      "compartment": "N01",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N01.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.signal",
+          "weight": 4,
+          "route": "N01.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N01.respond",
+      "compartment": "N01",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N01.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.inhibitor",
+          "weight": 2,
+          "route": "N01.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N01.decay",
+      "compartment": "N01",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N01.recycle",
+      "compartment": "N01",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N01.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N01.salvage",
+      "compartment": "N01",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N01.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N01.relay",
+      "compartment": "N01",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N01.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.signal",
+          "weight": 4,
+          "route": "N01.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N01.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N01.inhibitor_export",
+      "compartment": "N01",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 2,
+          "route": "N01.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N01.protein_synthesis",
+      "compartment": "N01",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N01.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N01.protein_export",
+      "compartment": "N01",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N01.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.protein",
+          "weight": 2,
+          "route": "N01.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N01.protein_decay",
+      "compartment": "N01",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N01.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N01.energy_activation",
+      "compartment": "N01",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N01.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N01.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N01.energy_recovery",
+      "compartment": "N01",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N01.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N02.emit",
+      "compartment": "N02",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N02.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.signal",
+          "weight": 4,
+          "route": "N02.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N02.respond",
+      "compartment": "N02",
+      "delay_ticks": 3,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N02.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 2,
+          "route": "N02.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N02.decay",
+      "compartment": "N02",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N02.recycle",
+      "compartment": "N02",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N02.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N02.salvage",
+      "compartment": "N02",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N02.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N02.relay",
+      "compartment": "N02",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N02.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.signal",
+          "weight": 4,
+          "route": "N02.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N02.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N02.inhibitor_export",
+      "compartment": "N02",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 2,
+          "route": "N02.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N02.protein_synthesis",
+      "compartment": "N02",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N02.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N02.protein_export",
+      "compartment": "N02",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N02.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.protein",
+          "weight": 2,
+          "route": "N02.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N02.protein_decay",
+      "compartment": "N02",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N02.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N02.energy_activation",
+      "compartment": "N02",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N02.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N02.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N02.energy_recovery",
+      "compartment": "N02",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N02.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N03.emit",
+      "compartment": "N03",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N03.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.signal",
+          "weight": 4,
+          "route": "N03.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N03.respond",
+      "compartment": "N03",
+      "delay_ticks": 4,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N03.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 2,
+          "route": "N03.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N03.decay",
+      "compartment": "N03",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N03.recycle",
+      "compartment": "N03",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N03.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N03.salvage",
+      "compartment": "N03",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N03.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N03.relay",
+      "compartment": "N03",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N03.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.signal",
+          "weight": 4,
+          "route": "N03.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N03.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N03.inhibitor_export",
+      "compartment": "N03",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 2,
+          "route": "N03.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N03.protein_synthesis",
+      "compartment": "N03",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N03.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N03.protein_export",
+      "compartment": "N03",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N03.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.protein",
+          "weight": 2,
+          "route": "N03.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N03.protein_decay",
+      "compartment": "N03",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N03.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N03.energy_activation",
+      "compartment": "N03",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N03.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N03.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N03.energy_recovery",
+      "compartment": "N03",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N03.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N04.emit",
+      "compartment": "N04",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N04.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.signal",
+          "weight": 4,
+          "route": "N04.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N04.respond",
+      "compartment": "N04",
+      "delay_ticks": 2,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N04.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 2,
+          "route": "N04.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N04.decay",
+      "compartment": "N04",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N04.recycle",
+      "compartment": "N04",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N04.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N04.salvage",
+      "compartment": "N04",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N04.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N04.relay",
+      "compartment": "N04",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N04.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.signal",
+          "weight": 4,
+          "route": "N04.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N04.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N04.inhibitor_export",
+      "compartment": "N04",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 2,
+          "route": "N04.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N04.protein_synthesis",
+      "compartment": "N04",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N04.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N04.protein_export",
+      "compartment": "N04",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N04.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.protein",
+          "weight": 2,
+          "route": "N04.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N04.protein_decay",
+      "compartment": "N04",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N04.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N04.energy_activation",
+      "compartment": "N04",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N04.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N04.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N04.energy_recovery",
+      "compartment": "N04",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N04.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N05.emit",
+      "compartment": "N05",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N05.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.signal",
+          "weight": 4,
+          "route": "N05.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N05.respond",
+      "compartment": "N05",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N05.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 2,
+          "route": "N05.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N05.decay",
+      "compartment": "N05",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N05.recycle",
+      "compartment": "N05",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N05.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N05.salvage",
+      "compartment": "N05",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N05.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N05.relay",
+      "compartment": "N05",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N05.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.signal",
+          "weight": 4,
+          "route": "N05.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N05.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N05.inhibitor_export",
+      "compartment": "N05",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.inhibitor",
+          "weight": 2,
+          "route": "N05.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N05.protein_synthesis",
+      "compartment": "N05",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N05.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N05.protein_export",
+      "compartment": "N05",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N05.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.protein",
+          "weight": 2,
+          "route": "N05.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N05.protein_decay",
+      "compartment": "N05",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N05.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N05.energy_activation",
+      "compartment": "N05",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N05.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N05.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N05.energy_recovery",
+      "compartment": "N05",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N05.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N06.emit",
+      "compartment": "N06",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N06.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.signal",
+          "weight": 4,
+          "route": "N06.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N06.respond",
+      "compartment": "N06",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N06.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 2,
+          "route": "N06.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N06.decay",
+      "compartment": "N06",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N06.recycle",
+      "compartment": "N06",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N06.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N06.salvage",
+      "compartment": "N06",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N06.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N06.relay",
+      "compartment": "N06",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N06.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.signal",
+          "weight": 4,
+          "route": "N06.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N06.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N06.inhibitor_export",
+      "compartment": "N06",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.inhibitor",
+          "weight": 2,
+          "route": "N06.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N06.protein_synthesis",
+      "compartment": "N06",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N06.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N06.protein_export",
+      "compartment": "N06",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N06.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.protein",
+          "weight": 2,
+          "route": "N06.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N06.protein_decay",
+      "compartment": "N06",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N06.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N06.energy_activation",
+      "compartment": "N06",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N06.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N06.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N06.energy_recovery",
+      "compartment": "N06",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N06.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N07.emit",
+      "compartment": "N07",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N07.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.signal",
+          "weight": 4,
+          "route": "N07.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N07.respond",
+      "compartment": "N07",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N07.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 2,
+          "route": "N07.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N07.decay",
+      "compartment": "N07",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N07.recycle",
+      "compartment": "N07",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N07.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N07.salvage",
+      "compartment": "N07",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N07.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N07.relay",
+      "compartment": "N07",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N07.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.signal",
+          "weight": 4,
+          "route": "N07.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N07.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N07.inhibitor_export",
+      "compartment": "N07",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.inhibitor",
+          "weight": 2,
+          "route": "N07.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N07.protein_synthesis",
+      "compartment": "N07",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N07.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N07.protein_export",
+      "compartment": "N07",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N07.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.protein",
+          "weight": 2,
+          "route": "N07.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N07.protein_decay",
+      "compartment": "N07",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N07.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N07.energy_activation",
+      "compartment": "N07",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N07.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N07.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N07.energy_recovery",
+      "compartment": "N07",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N07.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N08.emit",
+      "compartment": "N08",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N08.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.signal",
+          "weight": 4,
+          "route": "N08.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N08.respond",
+      "compartment": "N08",
+      "delay_ticks": 3,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N08.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 2,
+          "route": "N08.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N08.decay",
+      "compartment": "N08",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N08.recycle",
+      "compartment": "N08",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N08.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N08.salvage",
+      "compartment": "N08",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N08.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N08.relay",
+      "compartment": "N08",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N08.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.signal",
+          "weight": 4,
+          "route": "N08.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N08.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N08.inhibitor_export",
+      "compartment": "N08",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.inhibitor",
+          "weight": 2,
+          "route": "N08.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N08.protein_synthesis",
+      "compartment": "N08",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N08.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N08.protein_export",
+      "compartment": "N08",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N08.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.protein",
+          "weight": 2,
+          "route": "N08.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N08.protein_decay",
+      "compartment": "N08",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N08.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N08.energy_activation",
+      "compartment": "N08",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N08.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N08.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N08.energy_recovery",
+      "compartment": "N08",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N08.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N09.emit",
+      "compartment": "N09",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N09.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.signal",
+          "weight": 4,
+          "route": "N09.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N09.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N09.respond",
+      "compartment": "N09",
+      "delay_ticks": 4,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N09.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 2,
+          "route": "N09.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N09.decay",
+      "compartment": "N09",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N09.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N09.recycle",
+      "compartment": "N09",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N09.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N09.salvage",
+      "compartment": "N09",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N09.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N09.relay",
+      "compartment": "N09",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N09.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.signal",
+          "weight": 4,
+          "route": "N09.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N09.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N09.inhibitor_export",
+      "compartment": "N09",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N09.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.inhibitor",
+          "weight": 2,
+          "route": "N09.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N09.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N09.protein_synthesis",
+      "compartment": "N09",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N09.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N09.protein_export",
+      "compartment": "N09",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N09.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.protein",
+          "weight": 2,
+          "route": "N09.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N09.protein_decay",
+      "compartment": "N09",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N09.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N09.energy_activation",
+      "compartment": "N09",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N09.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N09.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N09.energy_recovery",
+      "compartment": "N09",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N09.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N10.emit",
+      "compartment": "N10",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N10.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.signal",
+          "weight": 4,
+          "route": "N10.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N10.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N10.respond",
+      "compartment": "N10",
+      "delay_ticks": 2,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N10.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N09.inhibitor",
+          "weight": 2,
+          "route": "N10.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N10.decay",
+      "compartment": "N10",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N10.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N10.recycle",
+      "compartment": "N10",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N10.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N10.salvage",
+      "compartment": "N10",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N10.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N10.relay",
+      "compartment": "N10",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N10.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.signal",
+          "weight": 4,
+          "route": "N10.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N10.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N10.inhibitor_export",
+      "compartment": "N10",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N10.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.inhibitor",
+          "weight": 2,
+          "route": "N10.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N10.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N10.protein_synthesis",
+      "compartment": "N10",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N10.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N10.protein_export",
+      "compartment": "N10",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N10.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.protein",
+          "weight": 2,
+          "route": "N10.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N10.protein_decay",
+      "compartment": "N10",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N10.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N10.energy_activation",
+      "compartment": "N10",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N10.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N10.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N10.energy_recovery",
+      "compartment": "N10",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N10.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N11.emit",
+      "compartment": "N11",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N11.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.signal",
+          "weight": 4,
+          "route": "N11.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N11.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N11.respond",
+      "compartment": "N11",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N11.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N10.inhibitor",
+          "weight": 2,
+          "route": "N11.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N11.decay",
+      "compartment": "N11",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N11.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N11.recycle",
+      "compartment": "N11",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N11.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N11.salvage",
+      "compartment": "N11",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N11.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N11.relay",
+      "compartment": "N11",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N11.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.signal",
+          "weight": 4,
+          "route": "N11.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N11.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N11.inhibitor_export",
+      "compartment": "N11",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N11.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.inhibitor",
+          "weight": 2,
+          "route": "N11.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N11.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N11.protein_synthesis",
+      "compartment": "N11",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N11.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N11.protein_export",
+      "compartment": "N11",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N11.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.protein",
+          "weight": 2,
+          "route": "N11.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N11.protein_decay",
+      "compartment": "N11",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N11.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N11.energy_activation",
+      "compartment": "N11",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N11.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N11.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N11.energy_recovery",
+      "compartment": "N11",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N11.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N12.emit",
+      "compartment": "N12",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N12.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.signal",
+          "weight": 4,
+          "route": "N12.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N12.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N12.respond",
+      "compartment": "N12",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N12.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N11.inhibitor",
+          "weight": 2,
+          "route": "N12.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N12.decay",
+      "compartment": "N12",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N12.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N12.recycle",
+      "compartment": "N12",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N12.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N12.salvage",
+      "compartment": "N12",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N12.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N12.relay",
+      "compartment": "N12",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N12.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.signal",
+          "weight": 4,
+          "route": "N12.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N12.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N12.inhibitor_export",
+      "compartment": "N12",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N12.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.inhibitor",
+          "weight": 2,
+          "route": "N12.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N12.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N12.protein_synthesis",
+      "compartment": "N12",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N12.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N12.protein_export",
+      "compartment": "N12",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N12.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.protein",
+          "weight": 2,
+          "route": "N12.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N12.protein_decay",
+      "compartment": "N12",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N12.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N12.energy_activation",
+      "compartment": "N12",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N12.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N12.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N12.energy_recovery",
+      "compartment": "N12",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N12.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N13.emit",
+      "compartment": "N13",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N13.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.signal",
+          "weight": 4,
+          "route": "N13.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N13.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N13.respond",
+      "compartment": "N13",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N13.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N12.inhibitor",
+          "weight": 2,
+          "route": "N13.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N13.decay",
+      "compartment": "N13",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N13.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N13.recycle",
+      "compartment": "N13",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N13.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N13.salvage",
+      "compartment": "N13",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N13.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N13.relay",
+      "compartment": "N13",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N13.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.signal",
+          "weight": 4,
+          "route": "N13.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N13.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N13.inhibitor_export",
+      "compartment": "N13",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N13.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 2,
+          "route": "N13.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N13.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N13.protein_synthesis",
+      "compartment": "N13",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N13.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N13.protein_export",
+      "compartment": "N13",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N13.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.protein",
+          "weight": 2,
+          "route": "N13.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N13.protein_decay",
+      "compartment": "N13",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N13.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N13.energy_activation",
+      "compartment": "N13",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N13.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N13.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N13.energy_recovery",
+      "compartment": "N13",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N13.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N14.emit",
+      "compartment": "N14",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N14.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.signal",
+          "weight": 4,
+          "route": "N14.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N14.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N14.respond",
+      "compartment": "N14",
+      "delay_ticks": 3,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N14.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N13.inhibitor",
+          "weight": 2,
+          "route": "N14.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N14.decay",
+      "compartment": "N14",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N14.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N14.recycle",
+      "compartment": "N14",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N14.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N14.salvage",
+      "compartment": "N14",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N14.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N14.relay",
+      "compartment": "N14",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N14.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.signal",
+          "weight": 4,
+          "route": "N14.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N14.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N14.inhibitor_export",
+      "compartment": "N14",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N14.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 2,
+          "route": "N14.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N14.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N14.protein_synthesis",
+      "compartment": "N14",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N14.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N14.protein_export",
+      "compartment": "N14",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N14.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.protein",
+          "weight": 2,
+          "route": "N14.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N14.protein_decay",
+      "compartment": "N14",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N14.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N14.energy_activation",
+      "compartment": "N14",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N14.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N14.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N14.energy_recovery",
+      "compartment": "N14",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N14.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N15.emit",
+      "compartment": "N15",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N15.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.signal",
+          "weight": 4,
+          "route": "N15.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N15.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N15.respond",
+      "compartment": "N15",
+      "delay_ticks": 4,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N15.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N14.inhibitor",
+          "weight": 2,
+          "route": "N15.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N15.decay",
+      "compartment": "N15",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N15.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N15.recycle",
+      "compartment": "N15",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N15.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N15.salvage",
+      "compartment": "N15",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N15.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N15.relay",
+      "compartment": "N15",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N15.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.signal",
+          "weight": 4,
+          "route": "N15.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N15.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N15.inhibitor_export",
+      "compartment": "N15",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N15.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 2,
+          "route": "N15.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N15.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N15.protein_synthesis",
+      "compartment": "N15",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N15.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N15.protein_export",
+      "compartment": "N15",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N15.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.protein",
+          "weight": 2,
+          "route": "N15.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N15.protein_decay",
+      "compartment": "N15",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N15.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N15.energy_activation",
+      "compartment": "N15",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N15.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N15.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N15.energy_recovery",
+      "compartment": "N15",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N15.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N16.emit",
+      "compartment": "N16",
+      "delay_ticks": 1,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N16.precursor",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.signal",
+          "weight": 4,
+          "route": "N16.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N16.inhibitor",
+          "weight": 28
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N16.respond",
+      "compartment": "N16",
+      "delay_ticks": 2,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N16.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N15.inhibitor",
+          "weight": 2,
+          "route": "N16.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N16.decay",
+      "compartment": "N16",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N16.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N16.recycle",
+      "compartment": "N16",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N16.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N16.salvage",
+      "compartment": "N16",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N16.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N16.relay",
+      "compartment": "N16",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N16.signal",
+          "weight": 4
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.signal",
+          "weight": 4,
+          "route": "N16.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N16.signal",
+          "weight": 8
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N16.inhibitor_export",
+      "compartment": "N16",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N16.inhibitor",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 2,
+          "route": "N16.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N16.inhibitor",
+          "weight": 16
+        }
+      ],
+      "priority": -1
+    },
+    {
+      "id": "N16.protein_synthesis",
+      "compartment": "N16",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N16.signal",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 3
+    },
+    {
+      "id": "N16.protein_export",
+      "compartment": "N16",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N16.protein",
+          "weight": 2
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.protein",
+          "weight": 2,
+          "route": "N16.forward"
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N16.protein_decay",
+      "compartment": "N16",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N16.protein",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N16.energy_activation",
+      "compartment": "N16",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N16.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.energy",
+          "weight": 1
+        }
+      ],
+      "reads": [
+        {
+          "place": "N16.protein",
+          "weight": 2
+        }
+      ],
+      "requires_symbol": "bud",
+      "priority": 6
+    },
+    {
+      "id": "N16.energy_recovery",
+      "compartment": "N16",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N16.energy",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N16.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    }
+  ],
+  "modules": [
+    {
+      "id": 1,
+      "compartment": "N01",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 2,
+      "compartment": "N01",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 3,
+      "compartment": "N01",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 4,
+      "compartment": "N02",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 5,
+      "compartment": "N02",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 6,
+      "compartment": "N02",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 7,
+      "compartment": "N03",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 8,
+      "compartment": "N03",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 9,
+      "compartment": "N03",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 10,
+      "compartment": "N04",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 11,
+      "compartment": "N04",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 12,
+      "compartment": "N04",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 13,
+      "compartment": "N05",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 14,
+      "compartment": "N05",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 15,
+      "compartment": "N05",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 16,
+      "compartment": "N06",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 17,
+      "compartment": "N06",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 18,
+      "compartment": "N06",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 19,
+      "compartment": "N07",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 20,
+      "compartment": "N07",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 21,
+      "compartment": "N07",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 22,
+      "compartment": "N08",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 23,
+      "compartment": "N08",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 24,
+      "compartment": "N08",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 25,
+      "compartment": "N09",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 26,
+      "compartment": "N09",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 27,
+      "compartment": "N09",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 28,
+      "compartment": "N10",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 29,
+      "compartment": "N10",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 30,
+      "compartment": "N10",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 31,
+      "compartment": "N11",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 32,
+      "compartment": "N11",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 33,
+      "compartment": "N11",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 34,
+      "compartment": "N12",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 35,
+      "compartment": "N12",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 36,
+      "compartment": "N12",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 37,
+      "compartment": "N13",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 38,
+      "compartment": "N13",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 39,
+      "compartment": "N13",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 40,
+      "compartment": "N14",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 41,
+      "compartment": "N14",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 42,
+      "compartment": "N14",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 43,
+      "compartment": "N15",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 44,
+      "compartment": "N15",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 45,
+      "compartment": "N15",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 46,
+      "compartment": "N16",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 47,
+      "compartment": "N16",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 48,
+      "compartment": "N16",
+      "symbol": "scaffold",
+      "value": 0,
+      "age": 0
+    }
+  ],
+  "rules": [
+    {
+      "id": "N01.close",
+      "compartment": "N01",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N01.reopen",
+      "compartment": "N01",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N01.activate",
+      "compartment": "N01",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N01.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N01.rest",
+      "compartment": "N01",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N01.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N01.grow",
+      "compartment": "N01",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N01.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N01.growth_reset",
+      "compartment": "N01",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N01.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N01.bud_age",
+      "compartment": "N01",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N01.bud_remove",
+      "compartment": "N01",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N02.close",
+      "compartment": "N02",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N02.reopen",
+      "compartment": "N02",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N02.activate",
+      "compartment": "N02",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N02.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N02.rest",
+      "compartment": "N02",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N02.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N02.grow",
+      "compartment": "N02",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N02.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N02.growth_reset",
+      "compartment": "N02",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N02.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N02.bud_age",
+      "compartment": "N02",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N02.bud_remove",
+      "compartment": "N02",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N03.close",
+      "compartment": "N03",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N03.reopen",
+      "compartment": "N03",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N03.activate",
+      "compartment": "N03",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N03.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N03.rest",
+      "compartment": "N03",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N03.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N03.grow",
+      "compartment": "N03",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N03.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N03.growth_reset",
+      "compartment": "N03",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N03.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N03.bud_age",
+      "compartment": "N03",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N03.bud_remove",
+      "compartment": "N03",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N04.close",
+      "compartment": "N04",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N04.reopen",
+      "compartment": "N04",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N04.activate",
+      "compartment": "N04",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N04.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N04.rest",
+      "compartment": "N04",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N04.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N04.grow",
+      "compartment": "N04",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N04.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N04.growth_reset",
+      "compartment": "N04",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N04.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N04.bud_age",
+      "compartment": "N04",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N04.bud_remove",
+      "compartment": "N04",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N05.close",
+      "compartment": "N05",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N05.reopen",
+      "compartment": "N05",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N05.activate",
+      "compartment": "N05",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N05.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N05.rest",
+      "compartment": "N05",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N05.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N05.grow",
+      "compartment": "N05",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N05.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N05.growth_reset",
+      "compartment": "N05",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N05.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N05.bud_age",
+      "compartment": "N05",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N05.bud_remove",
+      "compartment": "N05",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N06.close",
+      "compartment": "N06",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N06.reopen",
+      "compartment": "N06",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N06.activate",
+      "compartment": "N06",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N06.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N06.rest",
+      "compartment": "N06",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N06.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N06.grow",
+      "compartment": "N06",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N06.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N06.growth_reset",
+      "compartment": "N06",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N06.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N06.bud_age",
+      "compartment": "N06",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N06.bud_remove",
+      "compartment": "N06",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N07.close",
+      "compartment": "N07",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N07.reopen",
+      "compartment": "N07",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N07.activate",
+      "compartment": "N07",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N07.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N07.rest",
+      "compartment": "N07",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N07.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N07.grow",
+      "compartment": "N07",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N07.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N07.growth_reset",
+      "compartment": "N07",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N07.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N07.bud_age",
+      "compartment": "N07",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N07.bud_remove",
+      "compartment": "N07",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N08.close",
+      "compartment": "N08",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N08.reopen",
+      "compartment": "N08",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N08.activate",
+      "compartment": "N08",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N08.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N08.rest",
+      "compartment": "N08",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N08.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N08.grow",
+      "compartment": "N08",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N08.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N08.growth_reset",
+      "compartment": "N08",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N08.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N08.bud_age",
+      "compartment": "N08",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N08.bud_remove",
+      "compartment": "N08",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N09.close",
+      "compartment": "N09",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N09.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N09.reopen",
+      "compartment": "N09",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N09.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N09.activate",
+      "compartment": "N09",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N09.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N09.rest",
+      "compartment": "N09",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N09.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N09.grow",
+      "compartment": "N09",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N09.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N09.growth_reset",
+      "compartment": "N09",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N09.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N09.bud_age",
+      "compartment": "N09",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N09.bud_remove",
+      "compartment": "N09",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N10.close",
+      "compartment": "N10",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N10.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N10.reopen",
+      "compartment": "N10",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N10.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N10.activate",
+      "compartment": "N10",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N10.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N10.rest",
+      "compartment": "N10",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N10.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N10.grow",
+      "compartment": "N10",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N10.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N10.growth_reset",
+      "compartment": "N10",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N10.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N10.bud_age",
+      "compartment": "N10",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N10.bud_remove",
+      "compartment": "N10",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N11.close",
+      "compartment": "N11",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N11.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N11.reopen",
+      "compartment": "N11",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N11.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N11.activate",
+      "compartment": "N11",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N11.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N11.rest",
+      "compartment": "N11",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N11.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N11.grow",
+      "compartment": "N11",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N11.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N11.growth_reset",
+      "compartment": "N11",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N11.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N11.bud_age",
+      "compartment": "N11",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N11.bud_remove",
+      "compartment": "N11",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N12.close",
+      "compartment": "N12",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N12.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N12.reopen",
+      "compartment": "N12",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N12.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N12.activate",
+      "compartment": "N12",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N12.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N12.rest",
+      "compartment": "N12",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N12.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N12.grow",
+      "compartment": "N12",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N12.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N12.growth_reset",
+      "compartment": "N12",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N12.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N12.bud_age",
+      "compartment": "N12",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N12.bud_remove",
+      "compartment": "N12",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N13.close",
+      "compartment": "N13",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N13.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N13.reopen",
+      "compartment": "N13",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N13.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N13.activate",
+      "compartment": "N13",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N13.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N13.rest",
+      "compartment": "N13",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N13.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N13.grow",
+      "compartment": "N13",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N13.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N13.growth_reset",
+      "compartment": "N13",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N13.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N13.bud_age",
+      "compartment": "N13",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N13.bud_remove",
+      "compartment": "N13",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N14.close",
+      "compartment": "N14",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N14.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N14.reopen",
+      "compartment": "N14",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N14.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N14.activate",
+      "compartment": "N14",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N14.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N14.rest",
+      "compartment": "N14",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N14.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N14.grow",
+      "compartment": "N14",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N14.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N14.growth_reset",
+      "compartment": "N14",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N14.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N14.bud_age",
+      "compartment": "N14",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N14.bud_remove",
+      "compartment": "N14",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N15.close",
+      "compartment": "N15",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N15.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N15.reopen",
+      "compartment": "N15",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N15.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N15.activate",
+      "compartment": "N15",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N15.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N15.rest",
+      "compartment": "N15",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N15.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N15.grow",
+      "compartment": "N15",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N15.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N15.growth_reset",
+      "compartment": "N15",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N15.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N15.bud_age",
+      "compartment": "N15",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N15.bud_remove",
+      "compartment": "N15",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    },
+    {
+      "id": "N16.close",
+      "compartment": "N16",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N16.inhibitor",
+          "weight": 24
+        }
+      ]
+    },
+    {
+      "id": "N16.reopen",
+      "compartment": "N16",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N16.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N16.activate",
+      "compartment": "N16",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N16.signal",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N16.rest",
+      "compartment": "N16",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N16.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N16.grow",
+      "compartment": "N16",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value_delta": 1
+        },
+        {
+          "symbol": "bud",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "max_value": 2,
+      "reads": [
+        {
+          "place": "N16.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N16.growth_reset",
+      "compartment": "N16",
+      "symbol": "scaffold",
+      "successors": [
+        {
+          "symbol": "scaffold",
+          "value": 0,
+          "age": 0
+        }
+      ],
+      "min_value": 1,
+      "inhibitors": [
+        {
+          "place": "N16.protein",
+          "weight": 4
+        }
+      ]
+    },
+    {
+      "id": "N16.bud_age",
+      "compartment": "N16",
+      "symbol": "bud",
+      "successors": [
+        {
+          "symbol": "bud",
+          "age_delta": 1
+        }
+      ],
+      "max_age": 2,
+      "priority": 10
+    },
+    {
+      "id": "N16.bud_remove",
+      "compartment": "N16",
+      "symbol": "bud",
+      "successors": [],
+      "min_age": 3,
+      "priority": 0
+    }
+  ]
+}

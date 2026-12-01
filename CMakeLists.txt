@@ -56,6 +56,9 @@ if(BUILD_TESTING)
     add_test(NAME native_live COMMAND ${Python3_EXECUTABLE}
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/native/test_live.py $<TARGET_FILE:simcell>)
     set_tests_properties(native_live PROPERTIES TIMEOUT 90)
+    add_test(NAME native_examples COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/native/test_examples.py $<TARGET_FILE:simcell>)
+    set_tests_properties(native_examples PROPERTIES TIMEOUT 90)
     add_test(NAME native_cli COMMAND ${Python3_EXECUTABLE}
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/native/test_cli.py $<TARGET_FILE:simcell> ${CMAKE_CURRENT_SOURCE_DIR})
   endif()

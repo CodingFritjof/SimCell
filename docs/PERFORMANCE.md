@@ -1,6 +1,6 @@
 # Leistung, Messwerte und Vergleichsplan
 
-Stand: 26.11.2026
+Stand: 01.12.2026
 
 ## 1. Was tatsächlich gemessen wurde
 
@@ -113,3 +113,25 @@ Rohdaten: [native-v1-2026-11-30.json](../benchmarks/results/native-v1-2026-11-30
 Diese Messung vergleicht zwei native Ausführungspfade. Die vollständige Engine hat
 eine andere Semantik als der alte Basic-Mikrobenchmark; aus diesen Zahlen folgt daher
 kein neuer C#/C++-Vergleich und kein Geschwindigkeitsnachweis gegenüber externen Engines.
+
+## Gemischte Beispielmodelle (01.12.2026)
+
+Die [neuen Experimente](EXPERIMENTS.md) enthalten 8 Kompartimente mit 48 Reaktionen
+und 16 Kompartimente mit 192 Reaktionen, einschließlich räumlicher Diffusion und
+wechselseitiger PN-/L-Freigaben. Der komplexe Fall erzeugt und löscht zusätzlich
+L-Module. Endliche Stoffvorräte begrenzen die unveränderten Modelle.
+
+5000 Ticks, ein Aufwärmlauf und fünf Messläufe im nativen Indexpfad, Seed 42,
+GCC 14.2.0 Release, ein Simulationsthread: Median der reinen Kernzeit
+**11,051 ms** für Mittel und **2,525 s** für Komplex. Prozessmediane einschließlich
+Vorbereitung/Abschluss: **13,569 ms** und **2,562 s**. Die komplexe Berechnung
+umfasst 147522 Reaktionsstarts und 32827326 Teilchenfortschritte. Modell-/Binary-/
+Skripthashes, Engine-Revision und Rohzeiten stehen in
+[examples-2026-12-01.json](../benchmarks/results/examples-2026-12-01.json).
+
+Ein separater Exportlauf mit 21 Zustandsbildern des komplexen Modells benötigte
+4,059 s Prozesszeit und erzeugte 52,0 MB JSON. Deshalb Ausgabe und Kern getrennt
+messen und für den kleinen Datei-Viewer deutlich seltener abtasten. Dies ist ein
+einmaliger Exportvergleich in einer geteilten Umgebung, keine Kapazitätsgrenze oder
+harte Live-Durchsatzzusage. Vollständige Endzustandskennungen waren innerhalb jedes
+Modells über alle Wiederholungen und die geänderte Beobachtung identisch.
