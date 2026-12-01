@@ -8,6 +8,7 @@ import subprocess
 import sys
 import webbrowser
 from live_gateway import NativeBridge, make_server
+from example_catalog import ExampleCatalog
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,7 +27,9 @@ def main():
     parser.add_argument("--cmake", default=shutil.which("cmake"))
     parser.add_argument("--build-dir", type=Path, default=ROOT / "build/native")
     parser.add_argument("--configuration", choices=["Debug", "Release"], default="Release")
-    parser.add_argument("--model", type=Path, default=ROOT / "examples/feedback.json")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--model", type=Path)
+    source.add_argument("--example", choices=["simple", "medium", "complex"], help="Initial example model (default: simple)")
     parser.add_argument("--ticks", type=int, help="Offline export tick count (default: 240)")
     parser.add_argument("--sample-every", type=int, help="Offline export sample interval (default: 1)")
     parser.add_argument("--seed", type=int, default=42)
@@ -40,6 +43,7 @@ def main():
     parser.add_argument("--checkpoint-every", type=int, default=128)
     parser.add_argument("--history-mb", type=int, default=64)
     args = parser.parse_args()
+    args.model = args.model or ExampleCatalog().path(args.example or "simple")
     if not (args.offline or args.export_only) and (args.ticks is not None or args.sample_every is not None):
         parser.error("--ticks/--sample-every require --offline or --export-only; live simulation runs continuously")
     build = args.build_dir.resolve()
@@ -55,7 +59,7 @@ def main():
         parser.error("Keine native simcell-Executable im Build-Verzeichnis gefunden.")
     destination = ROOT / "build/demo"
     destination.mkdir(parents=True, exist_ok=True)
-    for name in ["index.html", "styles.css", "viewer.mjs", "run-data.mjs"]:
+    for name in ["index.html", "styles.css", "viewer.mjs", "run-data.mjs", "model-editor.mjs"]:
         shutil.copy2(ROOT / "src/viewer" / name, destination / name)
     if args.offline or args.export_only:
         subprocess.run([str(engine), "--model", str(args.model.resolve()), "--ticks", str(args.ticks if args.ticks is not None else 240),

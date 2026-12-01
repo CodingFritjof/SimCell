@@ -9,6 +9,7 @@ import threading
 import time
 import uuid
 from urllib.parse import urlsplit
+from example_catalog import ExampleCatalog
 
 
 class NativeError(RuntimeError):
@@ -38,6 +39,7 @@ class NativeBridge:
         self._next_id = 1
         self._waiting_id = None
         self.instance_id = uuid.uuid4().hex
+        self.model_path = Path(model).resolve()
         self._failure = None
         self._closing = False
         self._errors = deque(maxlen=20)
@@ -54,6 +56,7 @@ class NativeBridge:
             details = self._failure or "native startup timed out"
             self.close()
             raise NativeError(details + ": " + " ".join(self._errors))
+        self.initial_model_hash = self.snapshot()["manifest"]["model_hash"]
 
     def _read_errors(self):
         for line in self.process.stderr:
@@ -152,8 +155,9 @@ class NativeBridge:
 
 
 class LiveHandler(SimpleHTTPRequestHandler):
-    def __init__(self, *args, bridge, **kwargs):
+    def __init__(self, *args, bridge, examples, **kwargs):
         self.bridge = bridge
+        self.examples = examples
         super().__init__(*args, **kwargs)
 
     def _local(self, mutation=False):
@@ -193,6 +197,19 @@ class LiveHandler(SimpleHTTPRequestHandler):
                 self._json(200, self.bridge.snapshot())
             except NativeError as failure:
                 self._json(503, {"error": str(failure)})
+        elif urlsplit(self.path).path == "/api/examples":
+            try:
+                self._json(200, self.examples.listing(self.bridge))
+            except (OSError, ValueError, KeyError) as failure:
+                self._json(503, {"error": str(failure)})
+        elif urlsplit(self.path).path.startswith("/api/examples/"):
+            try:
+                identifier = urlsplit(self.path).path.removeprefix("/api/examples/")
+                self._json(200, self.examples.model(identifier))
+            except KeyError:
+                self._json(404, {"error": "unknown example"})
+            except (OSError, ValueError) as failure:
+                self._json(503, {"error": str(failure)})
         elif urlsplit(self.path).path.startswith("/api/"):
             self._json(404, {"error": "unknown endpoint"})
         else:
@@ -228,5 +245,5 @@ class LiveHandler(SimpleHTTPRequestHandler):
 
 
 def make_server(bridge, directory, port=8080):
-    handler = partial(LiveHandler, directory=str(directory), bridge=bridge)
+    handler = partial(LiveHandler, directory=str(directory), bridge=bridge, examples=ExampleCatalog())
     return ThreadingHTTPServer(("127.0.0.1", port), handler)
