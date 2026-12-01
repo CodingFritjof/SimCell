@@ -1,4 +1,5 @@
 #include "simcell/runtime.hpp"
+#include "simcell/live.hpp"
 #include <charconv>
 #include <chrono>
 #include <filesystem>
@@ -34,6 +35,7 @@ int main(int argc, char** argv) {
     try {
         std::map<std::string, std::string> options;
         bool validate = false;
+        bool serve = false;
         for (int i = 1; i < argc; ++i) {
             std::string option = argv[i];
             if (option == "--help" || option == "-h") {
@@ -41,14 +43,16 @@ int main(int argc, char** argv) {
                     "simcell --model MODEL.json [--ticks N] [--seed N] [--mode indexed|reference]\n"
                     "        [--output RUN.json --sample-every N --max-frames N]\n"
                     "        [--checkpoint STATE.json] [--resume STATE.json] [--inputs BATCH.json]\n"
-                    "        [--validate]\n"
-                    "Ticks advance from the current boundary. The viewer only replays exported states.\n";
+                    "        [--validate] [--serve --history-ticks N --checkpoint-every N --history-mb N]\n"
+                    "--serve: persistent native control via NDJSON stdin/stdout; start/pause/stop/seek.\n";
                 return 0;
             }
             if (option == "--validate") { validate = true; continue; }
+            if (option == "--serve") { serve = true; continue; }
             simcell::require(option == "--model" || option == "--ticks" || option == "--seed" || option == "--mode" ||
                 option == "--output" || option == "--sample-every" || option == "--max-frames" ||
-                option == "--checkpoint" || option == "--resume" || option == "--inputs", "unknown option: " + option);
+                option == "--checkpoint" || option == "--resume" || option == "--inputs" || option == "--history-ticks" ||
+                option == "--checkpoint-every" || option == "--history-mb", "unknown option: " + option);
             simcell::require(i + 1 < argc && options.emplace(option, argv[i + 1]).second, "missing or duplicate option: " + option);
             ++i;
         }
@@ -60,6 +64,16 @@ int main(int argc, char** argv) {
             auto found = options.find(key);
             return found == options.end() ? fallback : found->second;
         };
+        if (serve) {
+            for (auto key : {"--ticks", "--output", "--sample-every", "--max-frames", "--checkpoint", "--resume", "--inputs", "--mode"})
+                simcell::require(!options.contains(key), "batch option cannot be combined with --serve");
+            auto mb = number(get("--history-mb", "64"), true);
+            simcell::require(mb <= 1024, "history budget exceeds 1024 MiB");
+            return simcell::run_live_protocol(model, number(get("--seed", "42")),
+                {number(get("--history-ticks", "4096"), true), number(get("--checkpoint-every", "128"), true), static_cast<std::size_t>(mb) * 1024 * 1024});
+        }
+        for (auto key : {"--history-ticks", "--checkpoint-every", "--history-mb"})
+            simcell::require(!options.contains(key), "history options require --serve");
         auto ticks = number(get("--ticks", "120"));
         auto interval = number(get("--sample-every", "1"), true);
         auto max_frames = number(get("--max-frames", "1201"), true);
