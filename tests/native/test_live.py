@@ -61,6 +61,7 @@ class LiveProtocol(unittest.TestCase):
         bridge = self.bridge()
         expected = self.command(bridge, "step", ticks=240)["state"]
         for tick in [3, 10, 128, 28, 0]:
+            self.command(bridge, "start")
             rewound = self.command(bridge, "seek", tick=tick)
             self.assertEqual(rewound["state"]["tick"], tick)
             self.assertEqual(rewound["session"]["status"], "paused")
@@ -157,7 +158,7 @@ class LiveProtocol(unittest.TestCase):
             model["transitions"][0]["outputs"][0]["weight"] = 2048
             send(1, "model", model=model); send(2, "step")
             send(3, "speed", speed=64); send(4, "start")
-            # The step reply contains >400 KiB of molecules, filling normal OS pipes.
+            # The step reply contains hundreds of KiB, filling normal OS pipes.
             # It remains unread while the independent native owner must keep advancing.
             time.sleep(0.5)
             send(5, "pause")

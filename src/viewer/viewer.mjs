@@ -83,7 +83,14 @@ function updateLiveControls() {
   $('stop').hidden = !liveActive;
   $('live-editor').hidden = !liveActive;
   $('live-history-note').hidden = !liveActive;
-  if (!liveActive || !liveEvent || !run) return;
+  $('restart').textContent = liveActive ? 'Neu' : '↶';
+  $('restart').classList.toggle('reset-button', liveActive);
+  if (!liveActive) {
+    $('restart').title = 'Zum Anfang der Aufzeichnung'; $('restart').setAttribute('aria-label', 'Zum Anfang der Aufzeichnung');
+    $('mode-description').textContent = 'Diese Ansicht spielt eine native Aufzeichnung ab. Die Wiedergabesteuerung verändert keinen laufenden Kern. Zur Live-Simulation kehrt zur bestehenden nativen Sitzung zurück.';
+    return;
+  }
+  if (!liveEvent || !run) return;
   const session = liveEvent.session, tick = liveEvent.state.tick;
   const running = session.status === 'running', unavailable = liveBusy || !liveConnected;
   $('play-text').textContent = running ? 'Pause' : tick === 0 ? 'Start' : 'Fortsetzen';
@@ -108,7 +115,7 @@ function updateLiveControls() {
   for (const id of ['dose-place', 'dose-delta', 'apply-dose', 'apply-model', 'model-json']) $(id).disabled = unavailable || running || session.status === 'error';
   $('save-checkpoint').disabled = unavailable || session.status === 'error';
   $('edit-note').textContent = running ? 'Zum Bearbeiten zuerst pausieren.' : 'Mengenänderungen wirken an dieser Zeitgrenze. Ein neues Modell setzt den Lauf zurück.';
-  $('restart').title = 'Simulation zurücksetzen'; $('restart').setAttribute('aria-label', 'Simulation zurücksetzen');
+  $('restart').title = 'Simulation und Historie zurücksetzen'; $('restart').setAttribute('aria-label', 'Simulation und Historie zurücksetzen');
 }
 function receiveLive(event, force = false) {
   if (event?.format !== 'simcell.live.v1' || !Number.isSafeInteger(event.serial) || !event.session || !event.state) throw new Error('Ungültiger Live-Zustand.');
