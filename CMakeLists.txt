@@ -53,6 +53,9 @@ if(BUILD_TESTING)
   add_test(NAME native_semantics COMMAND simcell_core_tests)
   find_package(Python3 COMPONENTS Interpreter)
   if(Python3_Interpreter_FOUND)
+    add_test(NAME native_live COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/tests/native/test_live.py $<TARGET_FILE:simcell>)
+    set_tests_properties(native_live PROPERTIES TIMEOUT 90)
     add_test(NAME native_cli COMMAND ${Python3_EXECUTABLE}
       ${CMAKE_CURRENT_SOURCE_DIR}/tests/native/test_cli.py $<TARGET_FILE:simcell> ${CMAKE_CURRENT_SOURCE_DIR})
   endif()

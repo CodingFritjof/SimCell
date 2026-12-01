@@ -142,8 +142,10 @@ Json LiveSession::command(const Json& command) {
         cursor_ = next_change_++; changes_.push_back({cursor_, runtime_.tick(), std::move(inputs), bytes}); change_bytes_ += bytes;
         remember(); status_ = "paused";
     } else if (op == "model") {
-        fields(command, {"id", "op", "model"}); require_paused();
-        auto candidate_model = Model::compile(command.at("model")); Runtime candidate(candidate_model, seed_);
+        fields(command, {"id", "op", "model", "model_text"}); require_paused();
+        require(command.contains("model") != command.contains("model_text"), "provide exactly one model or model_text");
+        auto document = command.contains("model_text") ? parse_document(command.at("model_text").get<std::string>()) : command.at("model");
+        auto candidate_model = Model::compile(std::move(document)); Runtime candidate(candidate_model, seed_);
         model_ = std::move(candidate_model); runtime_ = std::move(candidate); reset_history();
     } else if (op == "shutdown") {
         fields(command, {"id", "op"}); quitting_ = true; if (error_.empty()) status_ = "stopped";
