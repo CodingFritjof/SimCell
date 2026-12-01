@@ -1,0 +1,57 @@
+{
+  "schema": "simcell.model.v1",
+  "name": "Drei Kompartimente · negativer Regelkreis",
+  "units": {"time": "s", "length": "um", "amount": "molecule"},
+  "tick_seconds": 0.25,
+  "rewrite_interval": 1,
+  "space": {"min": [-20, -20, -20], "max": [20, 20, 20]},
+  "limits": {"modules": 1000, "particles": 10000},
+  "species": ["signal", "protein", "inhibitor"],
+  "symbols": ["open", "closed", "resting", "active"],
+  "compartments": [
+    {"id": "A", "position": [-7, -4, 0], "volume_um3": 1},
+    {"id": "B", "position": [7, -4, 0], "volume_um3": 1},
+    {"id": "C", "position": [0, 7, 0], "volume_um3": 1}
+  ],
+  "places": [
+    {"id": "A.inhibitor", "compartment": "A", "species": "inhibitor", "initial": 0},
+    {"id": "B.signal", "compartment": "B", "species": "signal", "initial": 0},
+    {"id": "C.protein", "compartment": "C", "species": "protein", "initial": 0}
+  ],
+  "routes": [
+    {"id": "ab", "source": "A", "target": "B", "kind": "directed", "speed_um_s": 8},
+    {"id": "bc", "source": "B", "target": "C", "kind": "directed", "speed_um_s": 8},
+    {"id": "ca", "source": "C", "target": "A", "kind": "directed", "speed_um_s": 8}
+  ],
+  "transitions": [
+    {"id": "A.emit", "compartment": "A", "delay_ticks": 1, "period_ticks": 3,
+      "requires_symbol": "open", "outputs": [{"place": "B.signal", "weight": 1, "route": "ab"}]},
+    {"id": "A.decay", "compartment": "A", "delay_ticks": 1, "period_ticks": 7,
+      "inputs": [{"place": "A.inhibitor", "weight": 1}]},
+    {"id": "B.process", "compartment": "B", "delay_ticks": 2, "period_ticks": 2,
+      "requires_symbol": "active", "inputs": [{"place": "B.signal", "weight": 1}],
+      "outputs": [{"place": "C.protein", "weight": 1, "route": "bc"}]},
+    {"id": "C.feedback", "compartment": "C", "delay_ticks": 2, "period_ticks": 2,
+      "requires_symbol": "active", "inputs": [{"place": "C.protein", "weight": 1}],
+      "outputs": [{"place": "A.inhibitor", "weight": 1, "route": "ca"}]}
+  ],
+  "modules": [
+    {"id": 1, "compartment": "A", "symbol": "open", "value": 0, "age": 0},
+    {"id": 2, "compartment": "B", "symbol": "resting", "value": 0, "age": 0},
+    {"id": 3, "compartment": "C", "symbol": "resting", "value": 0, "age": 0}
+  ],
+  "rules": [
+    {"id": "A.close", "compartment": "A", "symbol": "open",
+      "reads": [{"place": "A.inhibitor", "weight": 1}], "successors": [{"symbol": "closed", "age": 0, "value_delta": 1}]},
+    {"id": "A.reopen", "compartment": "A", "symbol": "closed",
+      "inhibitors": [{"place": "A.inhibitor", "weight": 1}], "successors": [{"symbol": "open", "age": 0}]},
+    {"id": "B.activate", "compartment": "B", "symbol": "resting",
+      "reads": [{"place": "B.signal", "weight": 1}], "successors": [{"symbol": "active", "age": 0}]},
+    {"id": "B.rest", "compartment": "B", "symbol": "active",
+      "inhibitors": [{"place": "B.signal", "weight": 1}], "successors": [{"symbol": "resting", "age": 0}]},
+    {"id": "C.activate", "compartment": "C", "symbol": "resting",
+      "reads": [{"place": "C.protein", "weight": 1}], "successors": [{"symbol": "active", "age": 0}]},
+    {"id": "C.rest", "compartment": "C", "symbol": "active",
+      "inhibitors": [{"place": "C.protein", "weight": 1}], "successors": [{"symbol": "resting", "age": 0}]}
+  ]
+}

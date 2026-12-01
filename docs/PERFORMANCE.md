@@ -78,3 +78,38 @@ Bei direkt gespeicherter aktiver Stelle liegt C# in diesem Versuch etwa um Fakto
 Beide Programme wurden als getrennte Prozesse nacheinander in einer geteilten Umgebung gemessen. CPU-Pinning und Frequenzkontrolle fehlen. Start, Kompilierung, Vorbereitung und abschließende Vergleiche sind nicht Teil der Zeitmessung. Die Daten ergänzen den ersten C++-Versuch; sie ersetzen dessen Rohdaten nicht.
 
 Rohdaten: `benchmarks/results/cpp-for-csharp-2026-11-26.csv`, `benchmarks/results/csharp-basic-2026-11-26.csv`. SDK, Runtime, Quellhashes und Messbedingungen: `benchmarks/results/csharp-basic-2026-11-26.environment.json`. Die bisherigen Aussagen über noch nicht gemessene externe Engines bleiben bestehen.
+
+## Nativer Kern v1: vorbereitete Abhängigkeiten (30.11.2026)
+
+Die ausführbare Engine erlaubt `--mode reference` (alle Freigaben pro Tick) und
+`--mode indexed` (Abhängigkeiten und aktiver Übergangssatz). Beide verwenden dieselbe
+Reihenfolge und identische fachliche Semantik. Der Benchmark prüft vor und nach jedem
+Messlauf die Kennung des **vollständigen kausalen Endzustands** auf Gleichheit.
+Die Semantiktests vergleichen außerdem vollständige Präfixzustände.
+
+```sh
+python3 benchmarks/native_benchmark.py --engine build/native/simcell --ticks 100000 --dormant 1000 --repetitions 5
+```
+
+100000 Ticks je Fall, ein Aufwärmlauf pro Pfad, fünf gemessene Wiederholungen mit
+wechselnder Reihenfolge. GCC 14.2.0, Release (`-O3 -DNDEBUG`, ohne Fast-Math,
+`-ffp-contract=off`), x86_64, glibc 2.41. Gemessen wird die serielle `advance`-Zeit;
+Modellvorbereitung, Start, Zustandsserialisierung und Ergebnisdateien sind ausgeschlossen.
+Die JSON-Rohdaten enthalten zusätzlich Prozesszeiten, Engine-Revision, Modellkennung,
+Benchmark-Quellhash und alle Wiederholungen.
+
+| Modell | Referenz, Median | Index, Median | Referenz / Index | Freigabeprüfungen Referenz / Index |
+| --- | --- | --- | --- | --- |
+| Gekoppelter Drei-Kompartimente-Regelkreis | 12,246 ms | 10,660 ms | 1,15 | 400000 / 142001 |
+| Ein umlaufendes Token, 1000 dauerhaft inaktive Übergänge | 234,363 ms | 5,944 ms | 39,43 | 100200000 / 201000 |
+
+Der große Vorteil entsteht beim dünn aktiven Modell durch vermiedene Freigabeprüfungen.
+Das kleine gekoppelte Modell verbringt mehr Zeit mit Ereignissen, L-Regeln und Transport;
+dort ist der Unterschied kleiner und wegen der kurzen absoluten Zeiten schwankungsanfällig.
+Die geteilte Ausführungsumgebung hat keine Frequenzkontrolle oder CPU-Pinning.
+Die Werte sind Orientierung und kein produktionsfähiges Durchsatzversprechen.
+
+Rohdaten: [native-v1-2026-11-30.json](../benchmarks/results/native-v1-2026-11-30.json).
+Diese Messung vergleicht zwei native Ausführungspfade. Die vollständige Engine hat
+eine andere Semantik als der alte Basic-Mikrobenchmark; aus diesen Zahlen folgt daher
+kein neuer C#/C++-Vergleich und kein Geschwindigkeitsnachweis gegenüber externen Engines.

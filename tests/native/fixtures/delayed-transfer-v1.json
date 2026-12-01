@@ -1,0 +1,197 @@
+{
+  "provenance": "Hand-derived: two tokens, weight 1, delay 2, one firing per tick; no native output used.",
+  "states": [
+    {
+      "tick": 0,
+      "next_module": 1,
+      "next_particle": 1,
+      "next_event": 1,
+      "marking": [
+        2,
+        0
+      ],
+      "next_ready": [
+        0
+      ],
+      "firing_counts": [
+        0
+      ],
+      "ledger": {
+        "reacting": [
+          0
+        ],
+        "produced": [
+          0
+        ],
+        "consumed": [
+          0
+        ],
+        "external_in": [
+          0
+        ],
+        "external_out": [
+          0
+        ]
+      },
+      "modules": [],
+      "particles": [],
+      "events": []
+    },
+    {
+      "tick": 1,
+      "next_module": 1,
+      "next_particle": 1,
+      "next_event": 2,
+      "marking": [
+        1,
+        0
+      ],
+      "next_ready": [
+        1
+      ],
+      "firing_counts": [
+        1
+      ],
+      "ledger": {
+        "reacting": [
+          1
+        ],
+        "produced": [
+          0
+        ],
+        "consumed": [
+          0
+        ],
+        "external_in": [
+          0
+        ],
+        "external_out": [
+          0
+        ]
+      },
+      "modules": [],
+      "particles": [],
+      "events": [
+        {
+          "due": 2,
+          "id": 1,
+          "transition": 0
+        }
+      ]
+    },
+    {
+      "tick": 2,
+      "next_module": 1,
+      "next_particle": 1,
+      "next_event": 3,
+      "marking": [
+        0,
+        1
+      ],
+      "next_ready": [
+        2
+      ],
+      "firing_counts": [
+        2
+      ],
+      "ledger": {
+        "reacting": [
+          1
+        ],
+        "produced": [
+          1
+        ],
+        "consumed": [
+          1
+        ],
+        "external_in": [
+          0
+        ],
+        "external_out": [
+          0
+        ]
+      },
+      "modules": [],
+      "particles": [],
+      "events": [
+        {
+          "due": 3,
+          "id": 2,
+          "transition": 0
+        }
+      ]
+    },
+    {
+      "tick": 3,
+      "next_module": 1,
+      "next_particle": 1,
+      "next_event": 3,
+      "marking": [
+        0,
+        2
+      ],
+      "next_ready": [
+        2
+      ],
+      "firing_counts": [
+        2
+      ],
+      "ledger": {
+        "reacting": [
+          0
+        ],
+        "produced": [
+          2
+        ],
+        "consumed": [
+          2
+        ],
+        "external_in": [
+          0
+        ],
+        "external_out": [
+          0
+        ]
+      },
+      "modules": [],
+      "particles": [],
+      "events": []
+    },
+    {
+      "tick": 4,
+      "next_module": 1,
+      "next_particle": 1,
+      "next_event": 3,
+      "marking": [
+        0,
+        2
+      ],
+      "next_ready": [
+        2
+      ],
+      "firing_counts": [
+        2
+      ],
+      "ledger": {
+        "reacting": [
+          0
+        ],
+        "produced": [
+          2
+        ],
+        "consumed": [
+          2
+        ],
+        "external_in": [
+          0
+        ],
+        "external_out": [
+          0
+        ]
+      },
+      "modules": [],
+      "particles": [],
+      "events": []
+    }
+  ]
+}
