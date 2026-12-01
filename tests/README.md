@@ -1,5 +1,18 @@
 # Tests für SimCell
 
+## Live-Steuerung seit 01.12.2026
+
+CTest führt zusätzlich 16 echte native Prozess-/Gatewayfälle aus (`native_live`).
+Sie sichern autonome Ausführung, Start/Pause/Stop/Reset, Rückspulung, Eingabe-Replay,
+Modellvalidierung, begrenzte Historie und blockierte Observerausgabe. Sieben
+End-to-End-Browserfälle steuern den echten Kern über die Oberfläche:
+
+```sh
+python3 tests/viewer/test_live_browser.py build/native/simcell
+```
+
+Siehe [LIVE_CONTROL.md](../docs/LIVE_CONTROL.md). Die vorherigen Fälle bleiben gültig.
+
 ## Native Kern- und Observerprüfungen
 
 Die bestehende Basic-Testgrundlage unten bleibt erhalten. Der neue C++20-Kern besitzt

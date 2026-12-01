@@ -108,7 +108,7 @@ class ViewerBrowser(unittest.TestCase):
         sample["model"]["name"] = "<script>literal model name</script>"
         self.page.locator("#import-file").set_input_files({"name": "short.json", "mimeType": "application/json", "buffer": json.dumps(sample).encode()})
         self.page.wait_for_function("document.getElementById('timeline').max === '9'")
-        self.page.locator(".technical summary").click()
+        self.page.locator("#run-details > summary").click()
         self.assertIn("<script>literal model name</script>", self.page.locator("#manifest").inner_text())
         self.assertEqual(self.page.locator("#manifest script").count(), 0)
         self.seek(9)

@@ -4,7 +4,7 @@ SimCell untersucht die Wechselwirkung zwischen intrazellulären Reaktionsnetzen 
 
 **Priorität: Simulationsleistung und überprüfbare Semantik. Die Weboberfläche ist eine optionale Anzeige.**
 
-Stand: 30.11.2026. Der erste eigenständige **C++20-Simulationskern** führt zeitbehaftete diskrete Petri-Netze, parametrische L-Systeme und räumlichen Transport aus. Das Drei-Kompartimente-Beispiel zeigt die negative Rückkopplung A → B → C → A. Eine kleine grafische Anzeige spielt die vom Kern berechneten Zustände ab. Die C#-Vergleichsgrundlage bleibt erhalten. RabbitMQ und ein Live-Gateway sind weitere Ausbauschritte.
+Stand: 01.12.2026. Der eigenständige **C++20-Simulationskern** führt zeitbehaftete diskrete Petri-Netze, parametrische L-Systeme und räumlichen Transport aus. Das Drei-Kompartimente-Beispiel zeigt die negative Rückkopplung A → B → C → A. Die Oberfläche steuert jetzt einen dauerhaft laufenden nativen Prozess und zeigt dessen Zustände. Die C#-Vergleichsgrundlage bleibt erhalten; RabbitMQ folgt als eigener Ausbau.
 
 ## Kern und Anzeige starten
 
@@ -14,9 +14,13 @@ Voraussetzungen: CMake ≥ 3.24, C++20-Compiler und Python 3. Beim ersten Build 
 python3 tools/run_demo.py
 ```
 
-Das baut den Kern, simuliert 240 Ticks und öffnet die lokale Anzeige unter `http://127.0.0.1:8080`. Abspielen, Einzelschritt, Tempo und Zeitleiste steuern ausschließlich die Wiedergabe. Eigene native JSON-Aufzeichnungen lassen sich importieren. Unter Windows lautet der Python-Aufruf gegebenenfalls `python`.
+Das baut den Kern und öffnet die lokale Oberfläche unter `http://127.0.0.1:8080`. **Start** startet die tatsächliche C++-Simulation; **Pause/Stop** halten sie an. Zurückspulen stellt den echten Kernzustand wieder her. **Neu** setzt Lauf und Historie zurück. Das Schließen des Browsers beendet den Kern nicht; Strg+C im Runner beendet Gateway und Kern. Unter Windows lautet der Python-Aufruf gegebenenfalls `python`.
 
-![Native Aufzeichnung des Regelkreises bei Tick 38](docs/images/native-viewer-desktop.png)
+Unter **Simulation bearbeiten** kann im pausierten Lauf beispielsweise `A.inhibitor` um `+5` erhöht werden. Ein aufklappbarer JSON-Editor ändert Modellkomponenten; die native Validierung prüft sie vor dem Zurücksetzen des Laufs. [Steuerung, Zurückspulen und Komponenten bearbeiten](docs/LIVE_CONTROL.md) beschreibt auch neue Hemmkanten und Stoffe.
+
+![Native Live-Steuerung und Inhibitor-Zugabe](docs/images/live-viewer-desktop.png)
+
+Die bisherige Wiedergabe bleibt mit `python3 tools/run_demo.py --offline` erhalten. `--export-only` erzeugt einen abgeschlossenen Lauf und Checkpoint. JSON-Aufzeichnungen können auch während einer Live-Sitzung zur unabhängigen Ansicht importiert werden; **Zur Live-Simulation** verbindet die Anzeige wieder mit dem bestehenden Kern.
 
 Ohne Anzeige bauen und prüfen:
 
@@ -44,6 +48,7 @@ Die Wahl von Sprache und externen Engines ist ein begründeter Vorschlag. Eine b
 | Dokument | Inhalt |
 | --- | --- |
 | [Nativer Kern v1](docs/NATIVE_KERNEL.md) | Implementierte Zeitsemantik, Build, API, Modellformat und Checkpoints |
+| [Live-Steuerung und Bearbeiten](docs/LIVE_CONTROL.md) | Kontinuierlicher C++-Prozess, echte Rückspulung, Mengenänderungen und Modell-Editor |
 | [Ticketabdeckung](docs/KERNEL_TICKET_COVERAGE.md) | Tests, gelieferte Teilumfänge und offene Erweiterungen |
 | [Architektur](docs/ARCHITECTURE.md) | Komponenten, Prozessgrenzen und Ausbau |
 | [Semantik und Wechselwirkung](docs/COUPLING.md) | Zeit, Zustände, Stoffbilanz und L-System-Regeln |
@@ -82,7 +87,7 @@ dotnet restore SimCell.slnx --locked-mode -m:1
 dotnet test SimCell.slnx -c Release --no-restore -m:1
 ```
 
-Testanforderungen und Implementierungsaufgaben sind im [Epic #1](https://github.com/CodingFritjof/SimCell/issues/1) verknüpft. Die nativen Prüfungen sichern zusätzlich Schedulergrenzen, Kopplung, Zufallsströme, Checkpoints und Stoffbilanzen; Browsertests prüfen die reine Wiedergabe. RabbitMQ-Replays und parallele Topologieänderungen bleiben offen.
+Testanforderungen und Implementierungsaufgaben sind im [Epic #1](https://github.com/CodingFritjof/SimCell/issues/1) verknüpft. Native Tests sichern Scheduler, Kopplung, Zufallsströme, Checkpoints, Stoffbilanzen, kontinuierliche Ausführung und Rückspulung. Browsertests prüfen Wiedergabe und echte native Steuerung einschließlich Modelländerung. RabbitMQ-Replays und parallele Topologieänderungen bleiben offen.
 
 ## Dokumentation pflegen
 

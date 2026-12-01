@@ -40,12 +40,18 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - name: Check native export and observer data contract
         run: node --test tests/viewer/run-data.test.mjs
+      - name: Build native engine for live browser controls
+        run: |
+          cmake -S . -B build/native -DCMAKE_BUILD_TYPE=Release -DSIMCELL_REVISION=${{ github.sha }}
+          cmake --build build/native --parallel 2
       - name: Install pinned browser test dependency
         run: python3 -m pip install playwright==1.62.0
       - name: Install test browser
         run: python3 -m playwright install --with-deps chromium
       - name: Check playback, imports and desktop/mobile layout
         run: python3 tests/viewer/test_browser.py --screenshots test-results/viewer
+      - name: Check actual native start, rewind and model editing
+        run: python3 tests/viewer/test_live_browser.py build/native/simcell --screenshots test-results/viewer
       - name: Save reviewed browser states
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
