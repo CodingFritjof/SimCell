@@ -1,16 +1,19 @@
 import { validateRun, summarizeFrame, playbackIndex } from './run-data.mjs';
+import { compartmentFields, applyCompartmentEdits, modelSummary } from './model-editor.mjs';
 
 const $ = id => document.getElementById(id);
 const palette = ['#6ce3bd', '#f6bf6b', '#bdadff', '#7dc8ed', '#eaa4b3', '#bfdc78'];
 const plotPalette = ['#3aa588', '#d59a40', '#9c86d2', '#579ac0', '#ce8291', '#91ae55'];
-const speciesColor = (species, i, colors = palette) => colors[({ signal:0, protein:1, inhibitor:2 })[species] ?? i % colors.length];
-const translate = word => ({ open:'offen', closed:'gehemmt', resting:'inaktiv', active:'aktiv', signal:'Signal', protein:'Protein', inhibitor:'Inhibitor' })[word] ?? word;
+const speciesColor = (species, i, colors = palette) => colors[({ signal:0, protein:1, inhibitor:2, precursor:3, waste:4, energy:5 })[species] ?? i % colors.length];
+const translate = word => ({ open:'offen', closed:'gehemmt', resting:'inaktiv', active:'aktiv', responding:'antwortet', signal:'Signal', protein:'Protein', inhibitor:'Inhibitor', precursor:'Vorstufe', waste:'Reststoff', energy:'Energie' })[word] ?? word;
 const format = number => number.toLocaleString('de-DE', { maximumFractionDigits:2, minimumFractionDigits:2 });
 let run, frameIndex = 0, playing = false, playhead = 0, lastTime = 0, series = [], world;
 let rows = [], canvasWidth = 0, canvasHeight = 0;
 let liveAvailable = false, liveActive = false, liveConnected = false, liveBusy = false, polling = false;
 let liveEvent, liveSerial = -1, liveGeneration = -1, liveModelHash = '';
 let liveInstance = '';
+let exampleCatalog = [], exampleLoading = false, selectedCompartmentId = '', nodeTargets = [], editorContext;
+const presetHashes = new Map();
 const scene = $('scene'), history = $('history');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -21,6 +24,11 @@ function element(tag, className, text) {
   return node;
 }
 function error(message) { $('error').textContent = message; $('error').hidden = !message; }
+function dialogError(message) { $('compartment-error').textContent = message; $('compartment-error').hidden = !message; }
+function moduleStatus(modules) {
+  const names = modules.map(m => run.model.symbols[m.symbol]);
+  return names.includes('closed') ? 'closed' : names.includes('open') ? 'open' : names.includes('active') ? 'active' : names.includes('responding') ? 'responding' : names[0];
+}
 function pause() {
   playing = false; $('play').setAttribute('aria-pressed', 'false');
   $('play-text').textContent = 'Abspielen'; $('play-icon').textContent = '▶\uFE0E';
@@ -35,8 +43,8 @@ function fit(canvas) {
   const context = canvas.getContext('2d'); context.setTransform(scale, 0, 0, scale, 0, 0);
   return [context, rect.width, rect.height];
 }
-function loadRun(document) {
-  const candidate = validateRun(document);
+function loadRun(recording) {
+  const candidate = validateRun(recording);
   pause(); run = candidate; frameIndex = 0; playhead = run.frames[0].tick;
   $('scene-title').textContent = run.model.compartments.length === 3 ? 'Drei Kompartimente' : `${run.model.compartments.length} Kompartimente`;
   $('timeline').max = String(run.frames.length - 1);
@@ -44,15 +52,19 @@ function loadRun(document) {
   for (const id of ['play', 'restart', 'previous', 'next']) $(id).disabled = false;
   $('end-time').textContent = `${format(run.frames.at(-1).tick * run.manifest.tick_seconds)} s`;
   $('compartments').replaceChildren(); rows = [];
+  if (!run.model.compartments.some(c => c.id === selectedCompartmentId)) selectedCompartmentId = '';
+  document.querySelector('.simulation-grid').classList.toggle('dense', run.model.compartments.length > 6);
   run.model.compartments.forEach(compartment => {
-    const row = element('div', 'compartment-row');
+    const row = element('button', 'compartment-row'); row.type = 'button';
+    row.setAttribute('aria-label', `Kompartiment ${compartment.id} bearbeiten`);
+    row.addEventListener('click', () => openCompartment(compartment.id));
     row.append(element('span', 'compartment-token', compartment.id));
-    const text = element('div');
+    const text = element('span');
     const description = run.model.places.filter(p => p.compartment === compartment.id).map(p => translate(p.species)).join(', ');
     text.append(element('span', 'compartment-name', `Kompartiment ${compartment.id}`));
     const amount = element('span', 'compartment-amount', description); text.append(amount); row.append(text);
     const status = element('span', 'module-status', '—'); row.append(status); $('compartments').append(row);
-    rows.push({ amount, status });
+    rows.push({ amount, status, node:row });
   });
   $('legend').replaceChildren();
   run.model.species.forEach((species, i) => {
@@ -83,6 +95,10 @@ function updateLiveControls() {
   $('stop').hidden = !liveActive;
   $('live-editor').hidden = !liveActive;
   $('live-history-note').hidden = !liveActive;
+  $('example-toolbar').hidden = !liveActive;
+  $('compartment-hint').textContent = liveActive ? 'KLICK ZUM BEARBEITEN' : 'DIESER TICK';
+  for (const row of rows) row.node.disabled = !liveActive || liveBusy || !liveConnected;
+  scene.classList.toggle('editable', liveActive && liveConnected && !liveBusy);
   $('restart').textContent = liveActive ? 'Neu' : '↶';
   $('restart').classList.toggle('reset-button', liveActive);
   if (!liveActive) {
@@ -93,6 +109,9 @@ function updateLiveControls() {
   if (!liveEvent || !run) return;
   const session = liveEvent.session, tick = liveEvent.state.tick;
   const running = session.status === 'running', unavailable = liveBusy || !liveConnected;
+  $('example-model').disabled = unavailable || exampleLoading || !exampleCatalog.length;
+  $('reload-example').disabled = unavailable || exampleLoading || $('example-model').value === 'custom';
+  for (const id of ['compartment-apply-dose', 'compartment-apply-model']) $(id).disabled = unavailable || running || session.status === 'error';
   $('play-text').textContent = running ? 'Pause' : tick === 0 ? 'Start' : 'Fortsetzen';
   $('play-icon').textContent = running ? 'Ⅱ' : '▶\uFE0E';
   $('play-icon').classList.toggle('pause', running);
@@ -155,6 +174,7 @@ function receiveLive(event, force = false) {
     render();
   }
   liveGeneration = event.session.generation; liveModelHash = event.manifest.model_hash;
+  updateExampleInfo();
   if (event.session.error) error(`Kernfehler: ${event.session.error}`);
   updateLiveControls();
 }
@@ -185,6 +205,87 @@ function download(name, value) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2) + '\n'], {type:'application/json'}));
   const link = element('a'); link.href = url; link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+function updateExampleInfo() {
+  if (!liveActive || !run) return;
+  const current = exampleCatalog.find(item => presetHashes.get(item.id) === liveEvent.manifest.model_hash);
+  if (!exampleLoading) $('example-model').value = current?.id ?? 'custom';
+  const count = modelSummary(run.model);
+  $('example-counts').textContent = `${count.compartments} Kompartimente · ${count.places} Mengenpools · ${count.transitions} Reaktionen · ${count.routes} Wege`;
+  $('example-description').textContent = current?.description ?? 'Eigene Modellparameter. Aktives Modell im JSON-Editor herunterladen, um es zu behalten.';
+}
+async function loadExamples() {
+  try {
+    const response = await fetch('/api/examples', {cache:'no-store'}), value = await response.json();
+    if (!response.ok || value.format !== 'simcell.examples.v1' || !Array.isArray(value.examples)) throw new Error('Beispielkatalog fehlt.');
+    exampleCatalog = value.examples;
+    for (const item of exampleCatalog) {
+      const option = element('option', '', item.name); option.value = item.id; $('example-model').append(option);
+    }
+    if (value.initial_example_id && value.initial_model_hash === liveEvent.manifest.model_hash) presetHashes.set(value.initial_example_id, value.initial_model_hash);
+    updateExampleInfo(); updateLiveControls();
+  } catch (failure) { error(`Beispiele nicht verfügbar: ${failure.message}`); }
+}
+async function selectExample(identifier) {
+  if (identifier === 'custom' || exampleLoading || liveBusy) return;
+  exampleLoading = true; updateLiveControls();
+  try {
+    const response = await fetch(`/api/examples/${encodeURIComponent(identifier)}`, {cache:'no-store'});
+    const model = await response.json(); if (!response.ok) throw new Error(model.error ?? 'Beispiel fehlt.');
+    if (liveEvent.session.status === 'running' && !await sendLive('pause')) return;
+    if (liveEvent.session.status === 'error' && !await sendLive('reset')) return;
+    const result = await sendLive('model', {model});
+    if (result) { presetHashes.set(identifier, result.manifest.model_hash); selectedCompartmentId = ''; }
+  } catch (failure) { error(failure.message); }
+  finally { exampleLoading = false; updateExampleInfo(); updateLiveControls(); drawScene(); }
+}
+function numericField(container, label, value, attributes) {
+  const wrapper = element('label', 'number-field', label), input = element('input');
+  input.type = 'number'; input.required = true; input.value = String(value);
+  for (const [key, val] of Object.entries(attributes)) input.setAttribute(key, String(val));
+  wrapper.append(input); container.append(wrapper); return input;
+}
+async function openCompartment(identifier) {
+  if (!liveActive || liveBusy || !liveConnected) return;
+  if (liveEvent.session.status === 'running' && !await sendLive('pause')) return;
+  // Capture an acknowledged, paused native boundary rather than a sampled running frame.
+  const result = await sendLive('status'); if (!result) return;
+  selectedCompartmentId = identifier; populateCompartment();
+  if (!$('compartment-dialog').open) $('compartment-dialog').showModal();
+  render();
+}
+function populateCompartment() {
+  const model = liveEvent.model;
+  if (!model.compartments.some(c => c.id === selectedCompartmentId)) { $('compartment-dialog').close(); return; }
+  editorContext = {hash:liveEvent.manifest.model_hash, generation:liveEvent.session.generation,
+    tick:liveEvent.state.tick, instance:liveInstance, state:JSON.stringify(liveEvent.state), model:structuredClone(model), doses:[], fields:[]};
+  $('compartment-title').textContent = `Kompartiment ${selectedCompartmentId}`;
+  $('compartment-note').textContent = `Kern pausiert bei Tick ${editorContext.tick}. Schließen lässt ihn pausiert; mit Start/Fortsetzen läuft er weiter.`;
+  dialogError(''); $('compartment-dose-result').textContent = '';
+  $('compartment-pools').replaceChildren();
+  model.places.forEach((place, i) => {
+    if (place.compartment !== selectedCompartmentId) return;
+    const input = numericField($('compartment-pools'), `${translate(place.species)} · ${place.id}`, liveEvent.state.marking[i], {min:0, max:Number.MAX_SAFE_INTEGER, step:1, 'data-place':place.id});
+    editorContext.doses.push({input, index:i, place:place.id});
+  });
+  for (const group of ['initial', 'reactions', 'guards', 'space', 'transport']) $('fields-' + group).replaceChildren();
+  for (const field of compartmentFields(model, selectedCompartmentId)) {
+    const attributes = {step:field.integer ? 1 : 'any', 'data-field':field.key};
+    if (field.min !== undefined) attributes.min = field.min;
+    if (field.max !== undefined) attributes.max = field.max;
+    const input = numericField($('fields-' + field.group), field.label, field.value, attributes);
+    editorContext.fields.push({input, key:field.key, value:field.value});
+  }
+  for (const group of ['initial', 'reactions', 'guards', 'space', 'transport']) {
+    if (!$('fields-' + group).children.length) $('fields-' + group).append(element('p', 'dialog-note', 'Keine vorhandenen Parameter.'));
+  }
+}
+function editorCurrent() {
+  const valid = liveActive && liveConnected && !liveBusy && editorContext && liveInstance === editorContext.instance &&
+    liveEvent.manifest.model_hash === editorContext.hash && liveEvent.session.generation === editorContext.generation &&
+    liveEvent.state.tick === editorContext.tick && JSON.stringify(liveEvent.state) === editorContext.state && liveEvent.session.status !== 'running';
+  if (!valid) dialogError('Der Kernzustand hat sich geändert. Dialog schließen und erneut öffnen.');
+  return valid;
+}
 function select(index) {
   frameIndex = Math.max(0, Math.min(run.frames.length - 1, index));
   playhead = run.frames[frameIndex].tick; render();
@@ -203,15 +304,19 @@ function render() {
     const compartment = run.model.compartments[i], modules = frame.modules.filter(m => m.compartment === i);
     const pools = run.model.places.flatMap((p, place) => p.compartment === compartment.id ? [`${frame.marking[place]} ${translate(p.species)}`] : []);
     row.amount.textContent = pools.join(' · ') || 'Keine freien Mengenpools';
-    row.status.textContent = modules.length ? modules.map(m => translate(run.model.symbols[m.symbol])).join(', ') : 'kein Modul';
-    row.status.className = `module-status ${modules.some(m => ['open', 'active'].includes(run.model.symbols[m.symbol])) ? 'active' : modules.some(m => run.model.symbols[m.symbol] === 'closed') ? 'closed' : ''}`;
+    const status = moduleStatus(modules);
+    row.status.textContent = status ? translate(status) : 'kein Modul';
+    row.status.title = [...new Set(modules.map(m => translate(run.model.symbols[m.symbol])))].join(', ') + ` · ${modules.length} Module`;
+    row.status.className = `module-status ${status === 'closed' ? 'closed' : ['open', 'active', 'responding'].includes(status) ? 'active' : ''}`;
+    row.node.classList.toggle('selected', compartment.id === selectedCompartmentId);
   });
   $('previous').disabled = frameIndex === 0; $('next').disabled = frameIndex === run.frames.length - 1;
   updateLiveControls();
   drawScene(); drawHistory();
 }
 function project(position) {
-  const paddingX = Math.min(115, canvasWidth * .20), paddingY = 75;
+  const dense = run.model.compartments.length > 6;
+  const paddingX = dense ? Math.min(65, canvasWidth * .14) : Math.min(115, canvasWidth * .20), paddingY = dense ? 52 : 75;
   const spanX = Math.max(1, world.maxX - world.minX), spanY = Math.max(1, world.maxY - world.minY);
   return [paddingX + (position[0] - world.minX) / spanX * (canvasWidth - 2 * paddingX),
     canvasHeight - paddingY - (position[1] - world.minY) / spanY * (canvasHeight - 2 * paddingY)];
@@ -224,21 +329,25 @@ function drawScene() {
     ctx.fillStyle = '#1c3840'; ctx.beginPath(); ctx.arc(x, y, .7, 0, Math.PI * 2); ctx.fill();
   }
   const frame = run.frames[frameIndex], points = run.model.compartments.map(c => project(c.position));
-  const radius = Math.max(26, Math.min(44, width / 13));
+  const dense = points.length > 6;
+  const distances = points.flatMap((p, i) => points.slice(i + 1).map(q => Math.hypot(p[0] - q[0], p[1] - q[1]))).filter(d => d > 0);
+  const radius = dense ? Math.max(14, Math.min(32, Math.min(...distances) * .30)) : Math.max(26, Math.min(44, width / 13));
+  nodeTargets = points.map((point, i) => ({point, radius:Math.max(radius + 8, 22), id:run.model.compartments[i].id}));
   run.model.routes.forEach((route, i) => {
     const start = points[run.model.compartments.findIndex(c => c.id === route.source)], end = points[run.model.compartments.findIndex(c => c.id === route.target)];
     const dx = end[0] - start[0], dy = end[1] - start[1], length = Math.hypot(dx, dy);
     if (length < 1) return;
     const ux = dx / length, uy = dy / length;
-    const a = [start[0] + ux * (radius + 12), start[1] + uy * (radius + 12)], b = [end[0] - ux * (radius + 14), end[1] - uy * (radius + 14)];
-    ctx.strokeStyle = palette[i % palette.length] + '50'; ctx.lineWidth = 1; ctx.setLineDash([3, 6]);
+    const a = [start[0] + ux * (radius + 8), start[1] + uy * (radius + 8)], b = [end[0] - ux * (radius + 10), end[1] - uy * (radius + 10)];
+    const highlighted = selectedCompartmentId === route.source || selectedCompartmentId === route.target;
+    ctx.strokeStyle = palette[i % palette.length] + (highlighted ? 'c0' : dense ? '25' : '50'); ctx.lineWidth = highlighted ? 1.8 : 1; ctx.setLineDash(route.kind === 'diffusion' ? [2, 5] : [5, 6]);
     ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = palette[i % palette.length] + 'a0';
+    ctx.fillStyle = palette[i % palette.length] + (dense && !highlighted ? '45' : 'a0');
     ctx.beginPath(); ctx.moveTo(...b); ctx.lineTo(b[0] - ux * 8 - uy * 3, b[1] - uy * 8 + ux * 3); ctx.lineTo(b[0] - ux * 8 + uy * 3, b[1] - uy * 8 - ux * 3); ctx.closePath(); ctx.fill();
     const product = run.model.transitions.flatMap(t => t.outputs ?? []).find(output => output.route === route.id);
     const place = product && run.model.places.find(p => p.id === product.place);
     ctx.font = '9px "Segoe UI", Arial'; ctx.textAlign = 'center'; ctx.fillStyle = '#86a6ac';
-    ctx.fillText(place ? translate(place.species) : route.id, (a[0] + b[0]) / 2 + uy * 17, (a[1] + b[1]) / 2 - ux * 17);
+    if (!dense || (highlighted && route.source === selectedCompartmentId)) ctx.fillText(place ? translate(place.species) : route.id, (a[0] + b[0]) / 2 + uy * 17, (a[1] + b[1]) / 2 - ux * 17);
   });
   const next = run.frames[frameIndex + 1], byId = new Map((next?.particles ?? []).map(p => [p.id, p]));
   const alpha = playing && next && !reducedMotion.matches ? Math.min(1, (playhead - frame.tick) / (next.tick - frame.tick)) : 0;
@@ -247,18 +356,19 @@ function drawScene() {
     const following = byId.get(particle.id);
     const position = following && alpha > 0 ? particle.position.map((value, d) => value + (following.position[d] - value) * alpha) : particle.position;
     const [x, y] = project(position), color = speciesColor(run.model.places[particle.place].species, particle.route);
-    ctx.shadowColor = color; ctx.shadowBlur = 12; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, 3.3, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    ctx.shadowColor = color; ctx.shadowBlur = visible.length > 300 ? 0 : 12; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, dense ? 2 : 3.3, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
   }
   run.model.compartments.forEach((compartment, i) => {
     const [x, y] = points[i], color = palette[i % palette.length], modules = frame.modules.filter(m => m.compartment === i);
-    const active = modules.some(m => ['open', 'active'].includes(run.model.symbols[m.symbol]));
-    ctx.fillStyle = '#17353c'; ctx.strokeStyle = color + (active ? 'c0' : '60'); ctx.lineWidth = 1;
+    const status = moduleStatus(modules), active = ['open', 'active', 'responding'].includes(status);
+    const selected = compartment.id === selectedCompartmentId;
+    ctx.fillStyle = selected ? '#22534f' : '#17353c'; ctx.strokeStyle = selected ? '#fff' : color + (active ? 'c0' : '60'); ctx.lineWidth = selected ? 2 : 1;
     ctx.beginPath(); ctx.arc(x, y, radius + 8, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.font = `500 ${width < 500 ? 21 : 27}px "Segoe UI", Arial`; ctx.fillText(compartment.id, x, y + 2);
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.font = `500 ${dense ? Math.min(18, radius * .7) : width < 500 ? 21 : 27}px "Segoe UI", Arial`; ctx.fillText(compartment.id, x, y + (dense ? 1 : 2));
     ctx.fillStyle = '#8aaeb0'; ctx.font = '8px "Segoe UI", Arial';
-    ctx.fillText(modules.length ? translate(run.model.symbols[modules[0].symbol]) : 'Kompartiment', x, y + 18);
-    ctx.fillStyle = '#b8cbcc'; ctx.font = '8px "Segoe UI", Arial'; ctx.fillText(`KOMPARTIMENT ${compartment.id}`, x, y < height / 2 ? y - radius - 15 : y + radius + 26);
+    if (!dense || radius >= 23) ctx.fillText(status ? translate(status) : 'Kompartiment', x, y + (dense ? 13 : 18));
+    if (!dense) { ctx.fillStyle = '#b8cbcc'; ctx.font = '8px "Segoe UI", Arial'; ctx.fillText(`KOMPARTIMENT ${compartment.id}`, x, y < height / 2 ? y - radius - 15 : y + radius + 26); }
   });
   $('particle-note').textContent = frame.particles.length > 2000 ? `${visible.length} von ${frame.particles.length} Paketen dargestellt` : 'Jeder Punkt ist ein Transportpaket';
 }
@@ -316,6 +426,41 @@ $('next').addEventListener('click', () => { if (liveActive) sendLive('step'); el
 $('timeline').addEventListener('input', () => { if (liveActive) sendLive('seek', {tick:Number($('timeline').value)}); else { pause(); select(Number($('timeline').value)); } });
 $('speed').addEventListener('change', () => { if (liveActive) sendLive('speed', {speed:Number($('speed').value)}); });
 $('stop').addEventListener('click', () => sendLive('stop'));
+$('example-model').addEventListener('change', () => selectExample($('example-model').value));
+$('reload-example').addEventListener('click', () => selectExample($('example-model').value));
+for (const id of ['close-compartment', 'done-compartment']) $(id).addEventListener('click', () => $('compartment-dialog').close());
+scene.addEventListener('click', event => {
+  const rect = scene.getBoundingClientRect(), x = event.clientX - rect.left, y = event.clientY - rect.top;
+  const nearest = nodeTargets.map(target => ({...target, distance:Math.hypot(x - target.point[0], y - target.point[1])})).sort((a, b) => a.distance - b.distance)[0];
+  if (nearest && nearest.distance <= nearest.radius) openCompartment(nearest.id);
+});
+$('compartment-dose-form').addEventListener('submit', async event => {
+  event.preventDefault(); dialogError('');
+  if (!await sendLive('status') || !editorCurrent()) return;
+  const inputs = [];
+  for (const {input, index, place} of editorContext.doses) {
+    const target = Number(input.value);
+    if (!input.value.trim() || !Number.isSafeInteger(target) || target < 0) { dialogError('Bitte nichtnegative ganze Molekülzahlen eingeben.'); return; }
+    const delta = target - liveEvent.state.marking[index];
+    if (delta) inputs.push({place, delta});
+  }
+  if (!inputs.length) { $('compartment-dose-result').textContent = 'Mengen unverändert.'; return; }
+  const result = await sendLive('inputs', {inputs});
+  if (!result) { dialogError($('error').textContent); return; }
+  populateCompartment(); $('compartment-dose-result').textContent = `Mengen bei Tick ${liveEvent.state.tick} übernommen. Mit Fortsetzen weiter simulieren.`;
+});
+$('compartment-model-form').addEventListener('submit', async event => {
+  event.preventDefault(); dialogError('');
+  if (!await sendLive('status') || !editorCurrent()) return;
+  try {
+    const values = Object.fromEntries(editorContext.fields.filter(f => Number(f.input.value) !== f.value || !f.input.value.trim()).map(f => [f.key, f.input.value]));
+    if (!Object.keys(values).length) { dialogError('Keine Modellparameter geändert.'); return; }
+    const model = applyCompartmentEdits(editorContext.model, selectedCompartmentId, values);
+    const result = await sendLive('model', {model});
+    if (!result) { dialogError($('error').textContent); return; }
+    populateCompartment(); $('compartment-note').textContent = 'Modell übernommen. Lauf und Historie sind zurückgesetzt. Schließen und Start drücken.';
+  } catch (failure) { dialogError(failure.message); }
+});
 $('dose-form').addEventListener('submit', event => {
   event.preventDefault(); const delta = Number($('dose-delta').value);
   if (!Number.isSafeInteger(delta) || delta === 0) { error('Bitte eine ganze Mengenänderung ungleich 0 eingeben.'); return; }
@@ -347,6 +492,6 @@ try {
     loadRun(await response.json());
   } else {
     const value = await native.json(); if (!native.ok) throw new Error(value.error ?? 'Gateway nicht erreichbar.');
-    liveAvailable = liveActive = liveConnected = true; receiveLive(value, true); setInterval(pollLive, 200);
+    liveAvailable = liveActive = liveConnected = true; receiveLive(value, true); setInterval(pollLive, 200); await loadExamples();
   }
 } catch (failure) { error(`Kein Lauf geladen: ${failure.message} Starte tools/run_demo.py oder importiere eine native Aufzeichnung.`); }
