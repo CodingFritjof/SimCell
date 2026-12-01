@@ -8,6 +8,9 @@ const translate = word => ({ open:'offen', closed:'gehemmt', resting:'inaktiv', 
 const format = number => number.toLocaleString('de-DE', { maximumFractionDigits:2, minimumFractionDigits:2 });
 let run, frameIndex = 0, playing = false, playhead = 0, lastTime = 0, series = [], world;
 let rows = [], canvasWidth = 0, canvasHeight = 0;
+let liveAvailable = false, liveActive = false, liveConnected = false, liveBusy = false, polling = false;
+let liveEvent, liveSerial = -1, liveGeneration = -1, liveModelHash = '';
+let liveInstance = '';
 const scene = $('scene'), history = $('history');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -21,6 +24,7 @@ function error(message) { $('error').textContent = message; $('error').hidden = 
 function pause() {
   playing = false; $('play').setAttribute('aria-pressed', 'false');
   $('play-text').textContent = 'Abspielen'; $('play-icon').textContent = '▶\uFE0E';
+  $('play-icon').classList.remove('pause');
   $('record-label').textContent = 'Native Aufzeichnung';
 }
 function fit(canvas) {
@@ -61,7 +65,10 @@ function loadRun(document) {
     ['Zufallsschlüssel', String(info.seed)], ['Tickdauer', `${info.tick_seconds} s`], ['Zustandsbilder', String(run.frames.length)],
     ['Ergebniskennung', run.metrics?.final_state_hash ?? 'nicht angegeben'] ];
   $('manifest').replaceChildren();
-  for (const [label, value] of metadata) $('manifest').append(element('dt', '', label), element('dd', '', String(value ?? 'nicht angegeben')));
+  for (const [label, value] of metadata) {
+    const dd = element('dd', '', String(value ?? 'nicht angegeben')); if (label === 'Zustandsbilder') dd.id = 'frame-count';
+    $('manifest').append(element('dt', '', label), dd);
+  }
   series = run.frames.map(frame => summarizeFrame(run, frame));
   const positions = run.model.compartments.map(c => c.position);
   // Fixed projection for the entire recording. Position data are supplied by the native core.
@@ -71,6 +78,106 @@ function loadRun(document) {
   run.frames.forEach(frame => frame.particles.slice(0, 2000).forEach(p => include(p.position)));
   error(''); render();
 }
+function updateLiveControls() {
+  $('return-live').hidden = !liveAvailable || liveActive;
+  $('stop').hidden = !liveActive;
+  $('live-editor').hidden = !liveActive;
+  $('live-history-note').hidden = !liveActive;
+  if (!liveActive || !liveEvent || !run) return;
+  const session = liveEvent.session, tick = liveEvent.state.tick;
+  const running = session.status === 'running', unavailable = liveBusy || !liveConnected;
+  $('play-text').textContent = running ? 'Pause' : tick === 0 ? 'Start' : 'Fortsetzen';
+  $('play-icon').textContent = running ? 'Ⅱ' : '▶\uFE0E';
+  $('play-icon').classList.toggle('pause', running);
+  $('play').setAttribute('aria-pressed', String(running));
+  $('play').disabled = unavailable || session.status === 'error';
+  $('stop').disabled = unavailable || ['ready', 'stopped', 'error'].includes(session.status);
+  $('restart').disabled = unavailable;
+  $('previous').disabled = unavailable || tick <= session.earliest_tick;
+  $('next').disabled = unavailable || running || session.status === 'error';
+  $('timeline').disabled = unavailable || session.status === 'error';
+  $('timeline').min = String(session.earliest_tick); $('timeline').max = String(session.frontier_tick); $('timeline').value = String(tick);
+  $('speed').disabled = unavailable; $('speed').value = String(session.speed);
+  $('end-time').textContent = `${format(session.frontier_tick * run.manifest.tick_seconds)} s`;
+  $('live-history-note').textContent = `Echte Kernhistorie ab ${format(session.earliest_tick * run.manifest.tick_seconds)} s · Zurückspulen pausiert. Fortsetzen ohne Änderung wiederholt auch die damaligen Eingaben.`;
+  $('playback-caption').textContent = liveConnected ? 'Steuerung des C++-Kerns' : 'Verbindung unterbrochen';
+  $('history-note').textContent = 'Freie Moleküle an empfangenen Zeitgrenzen. Lücken bedeuten übersprungene Anzeigebilder.';
+  const label = {ready:'Kern bereit', running:'Simulation läuft', paused:'Simulation pausiert', stopped:'Simulation gestoppt', error:'Fehler im Kern'}[session.status];
+  $('record-label').textContent = liveConnected ? label : 'Kern nicht erreichbar';
+  $('mode-description').textContent = 'Start, Pause, Stop, Einzelschritt und Zurückspulen steuern den eigenständigen C++-Prozess. Python transportiert Befehle und Zustände; die Simulationsuhr und Berechnung bleiben im Kern. Der Kern läuft auch ohne offenen Browser weiter.';
+  for (const id of ['dose-place', 'dose-delta', 'apply-dose', 'apply-model', 'model-json']) $(id).disabled = unavailable || running || session.status === 'error';
+  $('save-checkpoint').disabled = unavailable || session.status === 'error';
+  $('edit-note').textContent = running ? 'Zum Bearbeiten zuerst pausieren.' : 'Mengenänderungen wirken an dieser Zeitgrenze. Ein neues Modell setzt den Lauf zurück.';
+  $('restart').title = 'Simulation zurücksetzen'; $('restart').setAttribute('aria-label', 'Simulation zurücksetzen');
+}
+function receiveLive(event, force = false) {
+  if (event?.format !== 'simcell.live.v1' || !Number.isSafeInteger(event.serial) || !event.session || !event.state) throw new Error('Ungültiger Live-Zustand.');
+  if (event.instance_id && event.instance_id !== liveInstance) {
+    liveInstance = event.instance_id; liveSerial = -1; liveModelHash = ''; liveGeneration = -1;
+  }
+  if (event.serial < liveSerial || (event.serial === liveSerial && !force)) { updateLiveControls(); return; }
+  const candidate = { format:'simcell.run.v1', model:event.model ?? run?.model, manifest:event.manifest, frames:[event.state] };
+  validateRun(candidate);
+  liveEvent = {...event, model:candidate.model}; liveSerial = event.serial;
+  if (!liveActive) { updateLiveControls(); return; }
+  const newModel = liveModelHash !== event.manifest.model_hash;
+  if (newModel || !run) {
+    loadRun(candidate);
+    $('model-json').value = JSON.stringify(candidate.model, null, 2);
+    $('dose-place').replaceChildren();
+    for (const place of candidate.model.places) $('dose-place').append(element('option', '', place.id));
+    for (const option of $('dose-place').options) option.value = option.textContent;
+    $('dose-place').value = candidate.model.places.find(p => p.id.includes('inhibitor'))?.id ?? candidate.model.places[0].id;
+  } else {
+    if (liveGeneration !== event.session.generation) run.frames = run.frames.filter(f => f.tick <= event.state.tick);
+    run.frames = run.frames.filter(f => f.tick >= event.session.earliest_tick && f.tick <= event.session.frontier_tick && f.tick !== event.state.tick);
+    run.frames.push(event.state); run.frames.sort((a, b) => a.tick - b.tick);
+    let entries = run.frames.reduce((sum, f) => sum + f.particles.length + f.modules.length, 0);
+    while (run.frames.length > 1201 || (run.frames.length > 1 && entries > 200000)) {
+      const current = run.frames.findIndex(f => f.tick === event.state.tick);
+      const removed = current < run.frames.length / 2 ? run.frames.pop() : run.frames.shift();
+      entries -= removed.particles.length + removed.modules.length;
+    }
+    frameIndex = run.frames.findIndex(f => f.tick === event.state.tick);
+    series = run.frames.map(frame => summarizeFrame(run, frame));
+    // Expand only from native coordinates; no spatial calculation is performed here.
+    event.state.particles.slice(0, 2000).forEach(p => {
+      world.minX = Math.min(world.minX, p.position[0]); world.maxX = Math.max(world.maxX, p.position[0]);
+      world.minY = Math.min(world.minY, p.position[1]); world.maxY = Math.max(world.maxY, p.position[1]);
+    });
+    render();
+  }
+  liveGeneration = event.session.generation; liveModelHash = event.manifest.model_hash;
+  if (event.session.error) error(`Kernfehler: ${event.session.error}`);
+  updateLiveControls();
+}
+async function sendLive(op, options = {}) {
+  if (liveBusy || !liveActive) return null;
+  liveBusy = true; error(''); updateLiveControls();
+  try {
+    const response = await fetch('/api/command', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({op, ...options})});
+    const event = await response.json();
+    if (event.state) receiveLive(event);
+    if (!response.ok || !event.ok) throw new Error(event.error ?? 'Der Kern hat den Befehl abgelehnt.');
+    return event;
+  } catch (failure) { error(failure.message); return null; }
+  finally { liveBusy = false; updateLiveControls(); }
+}
+async function pollLive() {
+  if (polling) return;
+  polling = true;
+  try {
+    const response = await fetch('/api/state', {cache:'no-store'}), value = await response.json();
+    if (!response.ok) throw new Error(value.error ?? 'Gateway nicht erreichbar.');
+    const recovered = !liveConnected; liveConnected = true;
+    if (recovered) error(''); receiveLive(value, recovered);
+  } catch (failure) { liveConnected = false; if (liveActive) error(`Verbindung unterbrochen: ${failure.message}`); updateLiveControls(); }
+  finally { polling = false; }
+}
+function download(name, value) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2) + '\n'], {type:'application/json'}));
+  const link = element('a'); link.href = url; link.download = name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 function select(index) {
   frameIndex = Math.max(0, Math.min(run.frames.length - 1, index));
   playhead = run.frames[frameIndex].tick; render();
@@ -78,6 +185,7 @@ function select(index) {
 function render() {
   if (!run) return;
   const frame = run.frames[frameIndex], summary = series[frameIndex], time = frame.tick * run.manifest.tick_seconds;
+  if ($('frame-count')) $('frame-count').textContent = String(run.frames.length);
   $('sim-time').textContent = format(time); $('tick-label').textContent = `Tick ${frame.tick} von ${run.frames.at(-1).tick}`;
   $('current-time').textContent = `${format(time)} s`; $('transit-count').textContent = summary.transit.toLocaleString('de-DE');
   $('timeline').value = String(frameIndex); $('timeline').setAttribute('aria-valuetext', `Tick ${frame.tick}, ${format(time)} Sekunden`);
@@ -92,6 +200,7 @@ function render() {
     row.status.className = `module-status ${modules.some(m => ['open', 'active'].includes(run.model.symbols[m.symbol])) ? 'active' : modules.some(m => run.model.symbols[m.symbol] === 'closed') ? 'closed' : ''}`;
   });
   $('previous').disabled = frameIndex === 0; $('next').disabled = frameIndex === run.frames.length - 1;
+  updateLiveControls();
   drawScene(); drawHistory();
 }
 function project(position) {
@@ -162,8 +271,13 @@ function drawHistory() {
     ctx.strokeStyle = speciesColor(name, species, plotPalette); ctx.lineWidth = 1.6; ctx.beginPath();
     run.frames.forEach((frame, i) => {
       const px = x(frame.tick), py = y(series[i].totals[species].free);
-      if (i === 0) ctx.moveTo(px, py); else { ctx.lineTo(px, y(series[i - 1].totals[species].free)); ctx.lineTo(px, py); }
+      if (i === 0 || (liveActive && frame.tick > run.frames[i - 1].tick + 1)) ctx.moveTo(px, py);
+      else { ctx.lineTo(px, y(series[i - 1].totals[species].free)); ctx.lineTo(px, py); }
     }); ctx.stroke();
+    if (liveActive) {
+      ctx.fillStyle = speciesColor(name, species, plotPalette);
+      run.frames.forEach((frame, i) => { ctx.beginPath(); ctx.arc(x(frame.tick), y(series[i].totals[species].free), 1.5, 0, 2 * Math.PI); ctx.fill(); });
+    }
   });
   ctx.strokeStyle = '#356a6960'; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x(run.frames[frameIndex].tick), top); ctx.lineTo(x(run.frames[frameIndex].tick), bottom); ctx.stroke(); ctx.setLineDash([]);
   ctx.fillStyle = '#91a3aa'; ctx.textAlign = 'center';
@@ -181,19 +295,37 @@ function animate(timestamp) {
   lastTime = timestamp; requestAnimationFrame(animate);
 }
 $('play').addEventListener('click', () => {
+  if (liveActive) { sendLive(liveEvent.session.status === 'running' ? 'pause' : 'start'); return; }
   if (!run) return;
   if (playing) { pause(); render(); return; }
   if (frameIndex === run.frames.length - 1) select(0);
   playing = true; lastTime = performance.now(); $('play').setAttribute('aria-pressed', 'true');
   $('play-text').textContent = 'Pause'; $('play-icon').textContent = 'Ⅱ'; $('record-label').textContent = 'Wiedergabe läuft';
+  $('play-icon').classList.add('pause');
 });
-$('restart').addEventListener('click', () => { pause(); select(0); });
-$('previous').addEventListener('click', () => { pause(); select(frameIndex - 1); });
-$('next').addEventListener('click', () => { pause(); select(frameIndex + 1); });
-$('timeline').addEventListener('input', () => { pause(); select(Number($('timeline').value)); });
+$('restart').addEventListener('click', () => { if (liveActive) sendLive('reset'); else { pause(); select(0); } });
+$('previous').addEventListener('click', () => { if (liveActive) sendLive('seek', {tick:liveEvent.state.tick - 1}); else { pause(); select(frameIndex - 1); } });
+$('next').addEventListener('click', () => { if (liveActive) sendLive('step'); else { pause(); select(frameIndex + 1); } });
+$('timeline').addEventListener('input', () => { if (liveActive) sendLive('seek', {tick:Number($('timeline').value)}); else { pause(); select(Number($('timeline').value)); } });
+$('speed').addEventListener('change', () => { if (liveActive) sendLive('speed', {speed:Number($('speed').value)}); });
+$('stop').addEventListener('click', () => sendLive('stop'));
+$('dose-form').addEventListener('submit', event => {
+  event.preventDefault(); const delta = Number($('dose-delta').value);
+  if (!Number.isSafeInteger(delta) || delta === 0) { error('Bitte eine ganze Mengenänderung ungleich 0 eingeben.'); return; }
+  sendLive('inputs', {inputs:[{place:$('dose-place').value, delta}]});
+});
+$('apply-model').addEventListener('click', () => sendLive('model', {model_text:$('model-json').value}));
+$('save-model').addEventListener('click', () => download('simcell-model.json', run.model));
+$('save-checkpoint').addEventListener('click', async () => { const result = await sendLive('checkpoint'); if (result) download('simcell-checkpoint.json', result.checkpoint); });
+$('return-live').addEventListener('click', () => { liveActive = true; liveModelHash = ''; pause(); if (liveEvent) receiveLive(liveEvent, true); });
 $('import-file').addEventListener('change', async event => {
   const file = event.target.files?.[0]; if (!file) return;
-  try { if (file.size > 20000000) throw new Error('Datei größer als 20 MB. Bitte weniger Zustände exportieren.'); loadRun(JSON.parse(await file.text())); }
+  try {
+    if (file.size > 20000000) throw new Error('Datei größer als 20 MB. Bitte weniger Zustände exportieren.');
+    const value = validateRun(JSON.parse(await file.text())); liveActive = false; loadRun(value);
+    $('timeline').min = '0'; $('speed').disabled = false; $('playback-caption').textContent = 'Wiedergabe aufgezeichneter Zustände'; updateLiveControls();
+    $('history-note').textContent = 'Freie Moleküle je Spezies · Die senkrechte Linie markiert den angezeigten Zustand.';
+  }
   catch (failure) { error(`Import fehlgeschlagen: ${failure.message}`); }
   event.target.value = '';
 });
@@ -201,7 +333,13 @@ new ResizeObserver(() => { if (run) { drawScene(); drawHistory(); } }).observe(d
 window.addEventListener('resize', () => { if (run) { drawScene(); drawHistory(); } });
 requestAnimationFrame(animate);
 try {
-  const response = await fetch('./sample-run.json');
-  if (!response.ok) throw new Error('Die Beispieldatei fehlt.');
-  loadRun(await response.json());
+  const native = await fetch('/api/state', {cache:'no-store'});
+  if (native.status === 404) {
+    const response = await fetch('./sample-run.json');
+    if (!response.ok) throw new Error('Die Beispieldatei fehlt.');
+    loadRun(await response.json());
+  } else {
+    const value = await native.json(); if (!native.ok) throw new Error(value.error ?? 'Gateway nicht erreichbar.');
+    liveAvailable = liveActive = liveConnected = true; receiveLive(value, true); setInterval(pollLive, 200);
+  }
 } catch (failure) { error(`Kein Lauf geladen: ${failure.message} Starte tools/run_demo.py oder importiere eine native Aufzeichnung.`); }

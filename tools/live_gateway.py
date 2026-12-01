@@ -32,6 +32,7 @@ class NativeBridge:
         self._latest = {}
         self._replies = {}
         self._next_id = 1
+        self._waiting_id = None
         self.instance_id = uuid.uuid4().hex
         self._failure = None
         self._closing = False
@@ -64,7 +65,7 @@ class NativeBridge:
                             if key in event:
                                 self._latest[key] = event[key]
                         self._ready.set()
-                    if event.get("type") == "reply":
+                    if event.get("type") == "reply" and event.get("id") == self._waiting_id:
                         self._replies[event["id"]] = event
                     self._condition.notify_all()
         except (ValueError, KeyError) as failure:
@@ -92,6 +93,8 @@ class NativeBridge:
                     raise NativeError(self._failure)
                 identifier = self._next_id
                 self._next_id += 1
+                self._waiting_id = identifier
+                self._replies.clear()
             data = json.dumps({**command, "id": identifier}, ensure_ascii=False, separators=(",", ":"))
             if len(data.encode("utf-8")) > 2 * 1024 * 1024:
                 raise ValueError("command exceeds 2 MiB")
