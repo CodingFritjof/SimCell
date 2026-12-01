@@ -56,6 +56,22 @@
       </aside>
     </div>
 
+    <section class="playback" aria-label="Aufzeichnung wiedergeben">
+      <div class="playback-top">
+        <div class="transport-controls">
+          <button id="restart" class="icon-button" title="Zum Anfang" aria-label="Zum Anfang" disabled>↶</button>
+          <button id="previous" class="icon-button" title="Vorheriger Zustand" aria-label="Vorheriger Zustand" disabled>‹</button>
+          <button id="play" class="play-button" aria-pressed="false" disabled><span id="play-icon" aria-hidden="true">▶︎</span><span id="play-text">Abspielen</span></button>
+          <button id="next" class="icon-button" title="Nächster Zustand" aria-label="Nächster Zustand" disabled>›</button>
+          <button id="stop" class="stop-button" hidden disabled>Stop</button>
+        </div>
+        <span id="playback-caption" class="playback-caption">Wiedergabe aufgezeichneter Zustände</span>
+        <label class="speed-label" for="speed">Tempo <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      </div>
+      <div class="timeline"><span id="current-time">0,00 s</span><input id="timeline" type="range" min="0" max="0" value="0" aria-label="Zustand auf der Zeitleiste auswählen" disabled><span id="end-time">—</span></div>
+      <p id="live-history-note" class="chart-note" hidden></p>
+    </section>
+
     <details id="simulation-info" class="simulation-info">
       <summary><strong>Was passiert in dieser Simulation?</strong><span id="simulation-info-summary"></span><span class="info-toggle" aria-hidden="true">+</span></summary>
       <div class="simulation-info-content">
@@ -73,22 +89,6 @@
         <p class="info-note">Der Ausschnitt zeigt höchstens 25 passende Pakete. In der Grafik werden höchstens 2000 gezeichnet. Die Simulation berücksichtigt alle. Diese Info steuert den Kern nicht; zum Untersuchen eines festen Zustands Pause drücken.</p>
       </div>
     </details>
-
-    <section class="playback" aria-label="Aufzeichnung wiedergeben">
-      <div class="playback-top">
-        <div class="transport-controls">
-          <button id="restart" class="icon-button" title="Zum Anfang" aria-label="Zum Anfang" disabled>↶</button>
-          <button id="previous" class="icon-button" title="Vorheriger Zustand" aria-label="Vorheriger Zustand" disabled>‹</button>
-          <button id="play" class="play-button" aria-pressed="false" disabled><span id="play-icon" aria-hidden="true">▶︎</span><span id="play-text">Abspielen</span></button>
-          <button id="next" class="icon-button" title="Nächster Zustand" aria-label="Nächster Zustand" disabled>›</button>
-          <button id="stop" class="stop-button" hidden disabled>Stop</button>
-        </div>
-        <span id="playback-caption" class="playback-caption">Wiedergabe aufgezeichneter Zustände</span>
-        <label class="speed-label" for="speed">Tempo <select id="speed"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
-      </div>
-      <div class="timeline"><span id="current-time">0,00 s</span><input id="timeline" type="range" min="0" max="0" value="0" aria-label="Zustand auf der Zeitleiste auswählen" disabled><span id="end-time">—</span></div>
-      <p id="live-history-note" class="chart-note" hidden></p>
-    </section>
 
     <section class="history-panel" aria-labelledby="history-title">
       <div class="section-heading"><div><p class="eyebrow">VERLAUF</p><h2 id="history-title">Ankunft, Verarbeitung, Rückkopplung.</h2></div><div id="legend" class="legend"></div></div>

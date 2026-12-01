@@ -8,6 +8,7 @@ const plotPalette = ['#3aa588', '#d59a40', '#9c86d2', '#579ac0', '#ce8291', '#91
 const speciesColor = (species, i, colors = palette) => colors[({ signal:0, protein:1, inhibitor:2, precursor:3, waste:4, energy:5 })[species] ?? i % colors.length];
 const translate = word => ({ open:'offen', closed:'gehemmt', resting:'inaktiv', active:'aktiv', responding:'antwortet', signal:'Signal', protein:'Protein', inhibitor:'Inhibitor', precursor:'Vorstufe', waste:'Reststoff', energy:'Energie' })[word] ?? word;
 const format = number => number.toLocaleString('de-DE', { maximumFractionDigits:2, minimumFractionDigits:2 });
+const detailFormat = number => Math.abs(number) > 0 && Math.abs(number) < .01 ? number.toLocaleString('de-DE', {notation:'scientific', maximumSignificantDigits:4}) : format(number);
 let run, frameIndex = 0, playing = false, playhead = 0, lastTime = 0, series = [], world;
 let rows = [], canvasWidth = 0, canvasHeight = 0;
 let liveAvailable = false, liveActive = false, liveConnected = false, liveBusy = false, polling = false;
@@ -347,12 +348,12 @@ function updateSimulationInfo() {
   $('particle-title').textContent = selectedParticleId === null ? 'Ein Transportpaket genauer ansehen' : `Transportpaket #${selectedParticleId}`;
   $('particle-empty').textContent = selectedParticleId === null ? 'Noch kein Punkt ausgewählt.' : 'Dieses Paket ist im angezeigten Zustand nicht unterwegs. Es kann bereits angekommen oder an diesem Tick noch nicht gestartet sein.';
   if (particle) {
-    const properties = [['Stoff / Menge', `${translate(particle.species)} · ${particle.amount.toLocaleString('de-DE')} Moleküle`],
+    const properties = [['Stoff / Menge', `${translate(particle.species)} · ${particle.amount.toLocaleString('de-DE')} ${particle.amount === 1 ? 'Molekül' : 'Moleküle'}`],
       ['Transport', particle.kind === 'diffusion' ? 'Diffusion · zufällige 3D-Bewegung' : 'Gerichtet · Paket auf festem Weg'],
       ['Herkunft → Ziel', `${particle.source} → ${particle.target}`], ['Weg / Zielpool', `${particle.route} · ${particle.pool}`],
-      ['Position x / y / z', particle.position.map(format).join(' / ') + ' µm'], ['3D-Abstand zum Ziel', `${format(particle.distance)} µm`],
+      ['Position x / y / z', particle.position.map(detailFormat).join(' / ') + ' µm'], ['3D-Abstand zum Ziel', `${detailFormat(particle.distance)} µm`],
       ['Bisher unterwegs', particle.ageSeconds === null ? 'Im Export nicht angegeben' : `${format(particle.ageSeconds)} s`]];
-    if (particle.kind === 'diffusion') properties.push(['Diffusion / Zielradius', `D = ${format(particle.diffusion)} µm²/s · ${format(particle.captureRadius)} µm`], ['Ankunft', 'Kein fester Termin; Aufnahme innerhalb des Zielradius an einer Tickgrenze.']);
+    if (particle.kind === 'diffusion') properties.push(['Diffusion / Zielradius', `D = ${detailFormat(particle.diffusion)} µm²/s · ${detailFormat(particle.captureRadius)} µm`], ['Ankunft', 'Kein fester Termin; Aufnahme innerhalb des Zielradius an einer Tickgrenze.']);
     else properties.push(['Geplante Ankunft', particle.arrivalSeconds === null ? 'Im Export nicht angegeben' : `bei ${format(particle.arrivalSeconds)} s Simulationszeit`]);
     $('particle-details').replaceChildren();
     for (const [label, value] of properties) $('particle-details').append(element('dt', '', label), element('dd', '', value));
