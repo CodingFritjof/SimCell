@@ -1,0 +1,2191 @@
+{
+  "schema": "simcell.model.v1",
+  "name": "Mittel · gekoppeltes Signalnetz",
+  "units": {
+    "time": "s",
+    "length": "um",
+    "amount": "molecule"
+  },
+  "tick_seconds": 0.1,
+  "rewrite_interval": 1,
+  "space": {
+    "min": [
+      -32,
+      -32,
+      -12
+    ],
+    "max": [
+      32,
+      32,
+      12
+    ]
+  },
+  "limits": {
+    "modules": 1000,
+    "particles": 3000
+  },
+  "species": [
+    "precursor",
+    "signal",
+    "inhibitor",
+    "waste"
+  ],
+  "symbols": [
+    "open",
+    "closed",
+    "resting",
+    "responding"
+  ],
+  "compartments": [
+    {
+      "id": "N01",
+      "position": [
+        12.0,
+        0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N02",
+      "position": [
+        8.485,
+        8.485,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N03",
+      "position": [
+        0,
+        12.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N04",
+      "position": [
+        -8.485,
+        8.485,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N05",
+      "position": [
+        -12.0,
+        0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N06",
+      "position": [
+        -8.485,
+        -8.485,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N07",
+      "position": [
+        0,
+        -12.0,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "N08",
+      "position": [
+        8.485,
+        -8.485,
+        0
+      ],
+      "volume_um3": 1
+    }
+  ],
+  "places": [
+    {
+      "id": "N01.precursor",
+      "compartment": "N01",
+      "species": "precursor",
+      "initial": 96
+    },
+    {
+      "id": "N01.signal",
+      "compartment": "N01",
+      "species": "signal",
+      "initial": 4
+    },
+    {
+      "id": "N01.inhibitor",
+      "compartment": "N01",
+      "species": "inhibitor",
+      "initial": 0
+    },
+    {
+      "id": "N01.waste",
+      "compartment": "N01",
+      "species": "waste",
+      "initial": 0
+    },
+    {
+      "id": "N02.precursor",
+      "compartment": "N02",
+      "species": "precursor",
+      "initial": 96
+    },
+    {
+      "id": "N02.signal",
+      "compartment": "N02",
+      "species": "signal",
+      "initial": 5
+    },
+    {
+      "id": "N02.inhibitor",
+      "compartment": "N02",
+      "species": "inhibitor",
+      "initial": 1
+    },
+    {
+      "id": "N02.waste",
+      "compartment": "N02",
+      "species": "waste",
+      "initial": 0
+    },
+    {
+      "id": "N03.precursor",
+      "compartment": "N03",
+      "species": "precursor",
+      "initial": 96
+    },
+    {
+      "id": "N03.signal",
+      "compartment": "N03",
+      "species": "signal",
+      "initial": 6
+    },
+    {
+      "id": "N03.inhibitor",
+      "compartment": "N03",
+      "species": "inhibitor",
+      "initial": 2
+    },
+    {
+      "id": "N03.waste",
+      "compartment": "N03",
+      "species": "waste",
+      "initial": 0
+    },
+    {
+      "id": "N04.precursor",
+      "compartment": "N04",
+      "species": "precursor",
+      "initial": 96
+    },
+    {
+      "id": "N04.signal",
+      "compartment": "N04",
+      "species": "signal",
+      "initial": 4
+    },
+    {
+      "id": "N04.inhibitor",
+      "compartment": "N04",
+      "species": "inhibitor",
+      "initial": 0
+    },
+    {
+      "id": "N04.waste",
+      "compartment": "N04",
+      "species": "waste",
+      "initial": 0
+    },
+    {
+      "id": "N05.precursor",
+      "compartment": "N05",
+      "species": "precursor",
+      "initial": 96
+    },
+    {
+      "id": "N05.signal",
+      "compartment": "N05",
+      "species": "signal",
+      "initial": 5
+    },
+    {
+      "id": "N05.inhibitor",
+      "compartment": "N05",
+      "species": "inhibitor",
+      "initial": 1
+    },
+    {
+      "id": "N05.waste",
+      "compartment": "N05",
+      "species": "waste",
+      "initial": 0
+    },
+    {
+      "id": "N06.precursor",
+      "compartment": "N06",
+      "species": "precursor",
+      "initial": 96
+    },
+    {
+      "id": "N06.signal",
+      "compartment": "N06",
+      "species": "signal",
+      "initial": 6
+    },
+    {
+      "id": "N06.inhibitor",
+      "compartment": "N06",
+      "species": "inhibitor",
+      "initial": 2
+    },
+    {
+      "id": "N06.waste",
+      "compartment": "N06",
+      "species": "waste",
+      "initial": 0
+    },
+    {
+      "id": "N07.precursor",
+      "compartment": "N07",
+      "species": "precursor",
+      "initial": 96
+    },
+    {
+      "id": "N07.signal",
+      "compartment": "N07",
+      "species": "signal",
+      "initial": 4
+    },
+    {
+      "id": "N07.inhibitor",
+      "compartment": "N07",
+      "species": "inhibitor",
+      "initial": 0
+    },
+    {
+      "id": "N07.waste",
+      "compartment": "N07",
+      "species": "waste",
+      "initial": 0
+    },
+    {
+      "id": "N08.precursor",
+      "compartment": "N08",
+      "species": "precursor",
+      "initial": 96
+    },
+    {
+      "id": "N08.signal",
+      "compartment": "N08",
+      "species": "signal",
+      "initial": 5
+    },
+    {
+      "id": "N08.inhibitor",
+      "compartment": "N08",
+      "species": "inhibitor",
+      "initial": 1
+    },
+    {
+      "id": "N08.waste",
+      "compartment": "N08",
+      "species": "waste",
+      "initial": 0
+    }
+  ],
+  "routes": [
+    {
+      "id": "N01.forward",
+      "source": "N01",
+      "target": "N02",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N01.feedback",
+      "source": "N01",
+      "target": "N08",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N01.shortcut",
+      "source": "N01",
+      "target": "N03",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.2,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N02.forward",
+      "source": "N02",
+      "target": "N03",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N02.feedback",
+      "source": "N02",
+      "target": "N01",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N02.shortcut",
+      "source": "N02",
+      "target": "N04",
+      "kind": "directed",
+      "speed_um_s": 3
+    },
+    {
+      "id": "N03.forward",
+      "source": "N03",
+      "target": "N04",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N03.feedback",
+      "source": "N03",
+      "target": "N02",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N03.shortcut",
+      "source": "N03",
+      "target": "N05",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.7999999999999998,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N04.forward",
+      "source": "N04",
+      "target": "N05",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N04.feedback",
+      "source": "N04",
+      "target": "N03",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N04.shortcut",
+      "source": "N04",
+      "target": "N06",
+      "kind": "directed",
+      "speed_um_s": 3
+    },
+    {
+      "id": "N05.forward",
+      "source": "N05",
+      "target": "N06",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N05.feedback",
+      "source": "N05",
+      "target": "N04",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N05.shortcut",
+      "source": "N05",
+      "target": "N07",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.2,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N06.forward",
+      "source": "N06",
+      "target": "N07",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N06.feedback",
+      "source": "N06",
+      "target": "N05",
+      "kind": "directed",
+      "speed_um_s": 6
+    },
+    {
+      "id": "N06.shortcut",
+      "source": "N06",
+      "target": "N08",
+      "kind": "directed",
+      "speed_um_s": 3
+    },
+    {
+      "id": "N07.forward",
+      "source": "N07",
+      "target": "N08",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N07.feedback",
+      "source": "N07",
+      "target": "N06",
+      "kind": "directed",
+      "speed_um_s": 4
+    },
+    {
+      "id": "N07.shortcut",
+      "source": "N07",
+      "target": "N01",
+      "kind": "diffusion",
+      "diffusion_um2_s": 1.7999999999999998,
+      "capture_radius_um": 1.5
+    },
+    {
+      "id": "N08.forward",
+      "source": "N08",
+      "target": "N01",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N08.feedback",
+      "source": "N08",
+      "target": "N07",
+      "kind": "directed",
+      "speed_um_s": 5
+    },
+    {
+      "id": "N08.shortcut",
+      "source": "N08",
+      "target": "N02",
+      "kind": "directed",
+      "speed_um_s": 3
+    }
+  ],
+  "transitions": [
+    {
+      "id": "N01.emit",
+      "compartment": "N01",
+      "delay_ticks": 1,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N01.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.signal",
+          "weight": 1,
+          "route": "N01.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 12
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N01.respond",
+      "compartment": "N01",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N01.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 1,
+          "route": "N01.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N01.decay",
+      "compartment": "N01",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N01.recycle",
+      "compartment": "N01",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N01.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N01.salvage",
+      "compartment": "N01",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N01.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N01.relay",
+      "compartment": "N01",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N01.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.signal",
+          "weight": 1,
+          "route": "N01.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N01.signal",
+          "weight": 6
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N02.emit",
+      "compartment": "N02",
+      "delay_ticks": 1,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N02.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.signal",
+          "weight": 1,
+          "route": "N02.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 12
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N02.respond",
+      "compartment": "N02",
+      "delay_ticks": 3,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N02.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 1,
+          "route": "N02.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N02.decay",
+      "compartment": "N02",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N02.recycle",
+      "compartment": "N02",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N02.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N02.salvage",
+      "compartment": "N02",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N02.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N02.relay",
+      "compartment": "N02",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N02.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.signal",
+          "weight": 1,
+          "route": "N02.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N02.signal",
+          "weight": 6
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N03.emit",
+      "compartment": "N03",
+      "delay_ticks": 1,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N03.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.signal",
+          "weight": 1,
+          "route": "N03.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 12
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N03.respond",
+      "compartment": "N03",
+      "delay_ticks": 4,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N03.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 1,
+          "route": "N03.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N03.decay",
+      "compartment": "N03",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N03.recycle",
+      "compartment": "N03",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N03.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N03.salvage",
+      "compartment": "N03",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N03.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N03.relay",
+      "compartment": "N03",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N03.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.signal",
+          "weight": 1,
+          "route": "N03.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N03.signal",
+          "weight": 6
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N04.emit",
+      "compartment": "N04",
+      "delay_ticks": 1,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N04.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.signal",
+          "weight": 1,
+          "route": "N04.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 12
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N04.respond",
+      "compartment": "N04",
+      "delay_ticks": 2,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N04.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 1,
+          "route": "N04.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N04.decay",
+      "compartment": "N04",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N04.recycle",
+      "compartment": "N04",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N04.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N04.salvage",
+      "compartment": "N04",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N04.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N04.relay",
+      "compartment": "N04",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N04.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.signal",
+          "weight": 1,
+          "route": "N04.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N04.signal",
+          "weight": 6
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N05.emit",
+      "compartment": "N05",
+      "delay_ticks": 1,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N05.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.signal",
+          "weight": 1,
+          "route": "N05.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 12
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N05.respond",
+      "compartment": "N05",
+      "delay_ticks": 3,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N05.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 1,
+          "route": "N05.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N05.decay",
+      "compartment": "N05",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N05.recycle",
+      "compartment": "N05",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N05.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N05.salvage",
+      "compartment": "N05",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N05.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N05.relay",
+      "compartment": "N05",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N05.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.signal",
+          "weight": 1,
+          "route": "N05.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N05.signal",
+          "weight": 6
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N06.emit",
+      "compartment": "N06",
+      "delay_ticks": 1,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N06.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.signal",
+          "weight": 1,
+          "route": "N06.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 12
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N06.respond",
+      "compartment": "N06",
+      "delay_ticks": 4,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N06.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 1,
+          "route": "N06.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N06.decay",
+      "compartment": "N06",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N06.recycle",
+      "compartment": "N06",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N06.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N06.salvage",
+      "compartment": "N06",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N06.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N06.relay",
+      "compartment": "N06",
+      "delay_ticks": 1,
+      "period_ticks": 5,
+      "inputs": [
+        {
+          "place": "N06.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.signal",
+          "weight": 1,
+          "route": "N06.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N06.signal",
+          "weight": 6
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N07.emit",
+      "compartment": "N07",
+      "delay_ticks": 1,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N07.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.signal",
+          "weight": 1,
+          "route": "N07.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 12
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N07.respond",
+      "compartment": "N07",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N07.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 1,
+          "route": "N07.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N07.decay",
+      "compartment": "N07",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N07.recycle",
+      "compartment": "N07",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N07.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N07.salvage",
+      "compartment": "N07",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N07.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N07.relay",
+      "compartment": "N07",
+      "delay_ticks": 1,
+      "period_ticks": 3,
+      "inputs": [
+        {
+          "place": "N07.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.signal",
+          "weight": 1,
+          "route": "N07.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N07.signal",
+          "weight": 6
+        }
+      ],
+      "priority": 4
+    },
+    {
+      "id": "N08.emit",
+      "compartment": "N08",
+      "delay_ticks": 1,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N08.precursor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N01.signal",
+          "weight": 1,
+          "route": "N08.forward"
+        }
+      ],
+      "requires_symbol": "open",
+      "inhibitors": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 12
+        }
+      ],
+      "priority": 5
+    },
+    {
+      "id": "N08.respond",
+      "compartment": "N08",
+      "delay_ticks": 3,
+      "period_ticks": 2,
+      "inputs": [
+        {
+          "place": "N08.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 1,
+          "route": "N08.feedback"
+        }
+      ],
+      "requires_symbol": "responding",
+      "priority": 2
+    },
+    {
+      "id": "N08.decay",
+      "compartment": "N08",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.waste",
+          "weight": 1
+        }
+      ],
+      "priority": 0
+    },
+    {
+      "id": "N08.recycle",
+      "compartment": "N08",
+      "delay_ticks": 2,
+      "period_ticks": 1,
+      "inputs": [
+        {
+          "place": "N08.waste",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 1
+    },
+    {
+      "id": "N08.salvage",
+      "compartment": "N08",
+      "delay_ticks": 1,
+      "period_ticks": 9,
+      "inputs": [
+        {
+          "place": "N08.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N08.precursor",
+          "weight": 1
+        }
+      ],
+      "priority": 8
+    },
+    {
+      "id": "N08.relay",
+      "compartment": "N08",
+      "delay_ticks": 1,
+      "period_ticks": 4,
+      "inputs": [
+        {
+          "place": "N08.signal",
+          "weight": 1
+        }
+      ],
+      "outputs": [
+        {
+          "place": "N02.signal",
+          "weight": 1,
+          "route": "N08.shortcut"
+        }
+      ],
+      "reads": [
+        {
+          "place": "N08.signal",
+          "weight": 6
+        }
+      ],
+      "priority": 4
+    }
+  ],
+  "modules": [
+    {
+      "id": 1,
+      "compartment": "N01",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 2,
+      "compartment": "N01",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 3,
+      "compartment": "N02",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 4,
+      "compartment": "N02",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 5,
+      "compartment": "N03",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 6,
+      "compartment": "N03",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 7,
+      "compartment": "N04",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 8,
+      "compartment": "N04",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 9,
+      "compartment": "N05",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 10,
+      "compartment": "N05",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 11,
+      "compartment": "N06",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 12,
+      "compartment": "N06",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 13,
+      "compartment": "N07",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 14,
+      "compartment": "N07",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 15,
+      "compartment": "N08",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 16,
+      "compartment": "N08",
+      "symbol": "resting",
+      "value": 0,
+      "age": 0
+    }
+  ],
+  "rules": [
+    {
+      "id": "N01.close",
+      "compartment": "N01",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N01.reopen",
+      "compartment": "N01",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N01.inhibitor",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N01.activate",
+      "compartment": "N01",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N01.signal",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N01.rest",
+      "compartment": "N01",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N01.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N02.close",
+      "compartment": "N02",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N02.reopen",
+      "compartment": "N02",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N02.inhibitor",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N02.activate",
+      "compartment": "N02",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N02.signal",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N02.rest",
+      "compartment": "N02",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N02.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N03.close",
+      "compartment": "N03",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N03.reopen",
+      "compartment": "N03",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N03.inhibitor",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N03.activate",
+      "compartment": "N03",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N03.signal",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N03.rest",
+      "compartment": "N03",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N03.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N04.close",
+      "compartment": "N04",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N04.reopen",
+      "compartment": "N04",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N04.inhibitor",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N04.activate",
+      "compartment": "N04",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N04.signal",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N04.rest",
+      "compartment": "N04",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N04.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N05.close",
+      "compartment": "N05",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N05.reopen",
+      "compartment": "N05",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N05.inhibitor",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N05.activate",
+      "compartment": "N05",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N05.signal",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N05.rest",
+      "compartment": "N05",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N05.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N06.close",
+      "compartment": "N06",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N06.reopen",
+      "compartment": "N06",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N06.inhibitor",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N06.activate",
+      "compartment": "N06",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N06.signal",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N06.rest",
+      "compartment": "N06",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N06.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N07.close",
+      "compartment": "N07",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N07.reopen",
+      "compartment": "N07",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N07.inhibitor",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N07.activate",
+      "compartment": "N07",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N07.signal",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N07.rest",
+      "compartment": "N07",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N07.signal",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "id": "N08.close",
+      "compartment": "N08",
+      "symbol": "open",
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 8
+        }
+      ]
+    },
+    {
+      "id": "N08.reopen",
+      "compartment": "N08",
+      "symbol": "closed",
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N08.inhibitor",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N08.activate",
+      "compartment": "N08",
+      "symbol": "resting",
+      "successors": [
+        {
+          "symbol": "responding",
+          "age": 0
+        }
+      ],
+      "reads": [
+        {
+          "place": "N08.signal",
+          "weight": 3
+        }
+      ]
+    },
+    {
+      "id": "N08.rest",
+      "compartment": "N08",
+      "symbol": "responding",
+      "successors": [
+        {
+          "symbol": "resting",
+          "age": 0
+        }
+      ],
+      "inhibitors": [
+        {
+          "place": "N08.signal",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}
