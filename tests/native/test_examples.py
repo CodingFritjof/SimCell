@@ -103,7 +103,7 @@ class ExampleWorkloads(unittest.TestCase):
         run = json.loads((directory / "sample-run.json").read_text(encoding="utf-8"))
         self.assertEqual(len(run["model"]["compartments"]), 8)
         self.assertEqual([frame["tick"] for frame in run["frames"]], [0, 10, 20])
-        for module in ["viewer.mjs", "run-data.mjs", "model-editor.mjs"]:
+        for module in ["viewer.mjs", "run-data.mjs", "model-editor.mjs", "simulation-info.mjs"]:
             self.assertEqual((directory / module).read_bytes(), (ROOT / "src/viewer" / module).read_bytes())
 
     def test_catalog_is_read_only_allowlisted_and_loaded_models_are_native_validated(self):
