@@ -98,6 +98,26 @@ aktuelle native Zustand erneut abgefragt; ein inzwischen geänderter Zustand ver
 ein erneutes Öffnen des Dialogs. Nach Zurückspulen entsteht durch eine Mengenänderung
 eine neue Fortsetzung. Details: [Live-Steuerung](LIVE_CONTROL.md).
 
+## Die einzelnen Punkte verstehen
+
+Die aufklappbare **Simulationserklärung** unter der Steuerung zeigt Molekülzahlen
+je Stoff, Reaktionsstarts, noch offene Reaktionen und die Transportarten. Über
+**Was sind die Punkte?** ist sie auch direkt unter der Raumgrafik erreichbar.
+Punkt anklicken oder in der nach Stoff/Transport filterbaren Paketliste auswählen:
+Der Inspektor zeigt ID, Menge, Herkunft und Ziel, 3D-Position, Reisealter und
+Ankunfts-/Diffusionsparameter. Ein weißer Ring markiert das gewählte Paket.
+
+Der frei wandernde Punkt gehört bei Diffusion weiterhin einem festen Ziel. Er
+bewegt sich durch den globalen 3D-Quader und wird erst im Zielradius aufgenommen.
+Die aktuelle Ansicht projiziert nur x/y. Es gibt bisher keine Membran um eine
+Gruppe und keine gemeinsame Konzentration. Die geplante Erweiterung und vorhandene
+Vergleichswerkzeuge beschreibt [SPATIAL_CONCENTRATIONS.md](SPATIAL_CONCENTRATIONS.md).
+
+Die Info liest Zustände, ohne den Kern zu steuern. Die Liste zeigt höchstens
+25 passende Pakete, die Grafik 2000; Bilanz/Gesamtzahlen berücksichtigen alle.
+Für die Untersuchung eines festen Zustands zuerst pausieren.
+[Bildschirmansicht mit ausgewähltem Transportpaket](images/simulation-info-desktop.png).
+
 ## Messung vom 01.12.2026
 
 Release, GCC 14.2.0, x86_64, glibc 2.41, ein nativer Simulationsthread in einer
@@ -177,7 +197,7 @@ Checkpoint-Fortsetzung und Zurückspulung mit allen Zufallsströmen geprüft. Ka
 GETs verändern keine Simulation; ein ungültiges Modell erhält den vorherigen Lauf.
 
 `tests/viewer/model-editor.test.mjs` prüft begrenzte Parameteränderungen und native
-Standardwerte. Die zwölf Live-Browserfälle prüfen unter anderem Modellwechsel,
+Standardwerte. Die vierzehn Live-Browserfälle prüfen unter anderem Modellwechsel,
 automatische Pause, absolute Dosierung, Modellreset und die mobile Bedienung. Die
 bestehenden Offline-/C#-/Kernprüfungen bleiben erhalten. Exakte Gleichheit bei
 Diffusion gilt innerhalb desselben dokumentierten Engine-/Math-Runtime-Profils.
