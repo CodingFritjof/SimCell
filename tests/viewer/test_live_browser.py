@@ -79,6 +79,52 @@ class LiveBrowser(unittest.TestCase):
         self.page.wait_for_selector("#compartment-dialog[open]")
         self.assertIn(self.bridge.request({"op": "status"})["session"]["status"], ["ready", "paused", "stopped"])
 
+    def test_simulation_info_reports_native_balances_and_filters_diffusion_without_commands(self):
+        self.example("medium", 8); self.step_native(120)
+        before = self.bridge.request({"op": "status"})
+        commands = []
+        self.page.on("request", lambda request: commands.append(request.url) if request.method == "POST" else None)
+        self.page.locator("#show-simulation-info").click()
+        self.assertIn("3D-Zielradius", self.page.locator("#diffusion-explanation").inner_text())
+        self.assertEqual(self.page.locator("#simulation-amounts tr").count(), 4)
+        for i, species in enumerate(before["model"]["species"]):
+            state, model = before["state"], before["model"]
+            free = sum(n for n, place in zip(state["marking"], model["places"]) if place["species"] == species)
+            transit = sum(p["amount"] for p in state["particles"] if model["places"][p["place"]]["species"] == species)
+            cells = self.page.locator("#simulation-amounts tr").nth(i).locator("td").all_text_contents()
+            self.assertEqual([int(v.replace('.', '')) for v in cells], [free, state["ledger"]["reacting"][i], transit, free+state["ledger"]["reacting"][i]+transit])
+        self.page.locator("#info-transport").select_option("diffusion")
+        self.assertGreater(self.page.locator("#particle-list tr").count(), 0)
+        self.assertLessEqual(self.page.locator("#particle-list tr").count(), 25)
+        self.assertTrue(all("Diffusion" in text for text in self.page.locator("#particle-list tr").all_text_contents()))
+        self.page.locator("#particle-list button").first.click()
+        self.assertIn("Kein fester Termin", self.page.locator("#particle-details").inner_text())
+        self.assertEqual(self.bridge.request({"op": "status"})["state"], before["state"])
+        self.assertEqual(commands, [])
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        self.assertFalse(self.page.evaluate("document.documentElement.scrollWidth > innerWidth"))
+        if OPTIONS.screenshots:
+            self.page.screenshot(path=str(OPTIONS.screenshots / "simulation-info-mobile.png"), full_page=True)
+
+    def test_clicking_a_transport_point_identifies_it_and_tracks_its_native_lifetime(self):
+        self.step_native(4)
+        before = self.bridge.request({"op": "status"})["state"]
+        canvas = self.page.locator("#scene"); box = canvas.bounding_box()
+        canvas.click(position={"x": 115 + (3/7) * (box["width"] - 230), "y": box["height"] - 75})
+        self.page.wait_for_function("document.getElementById('particle-title').textContent === 'Transportpaket #1'")
+        self.assertIn("A → B", self.page.locator("#particle-details").inner_text())
+        self.assertIn("0,75 s", self.page.locator("#particle-details").inner_text())
+        self.assertEqual(self.bridge.request({"op": "status"})["state"], before)
+        if OPTIONS.screenshots:
+            self.page.screenshot(path=str(OPTIONS.screenshots / "simulation-info-desktop.png"), full_page=True)
+        self.step_native(2)
+        self.assertIn("1,25 s", self.page.locator("#particle-details").inner_text())
+        self.step_native(4)
+        self.page.wait_for_selector("#particle-empty:not([hidden])")
+        self.assertIn("nicht unterwegs", self.page.locator("#particle-empty").inner_text())
+        self.page.locator("#restart").click(); self.wait_tick(0)
+        self.assertEqual(self.page.locator("#particle-title").inner_text(), "Ein Transportpaket genauer ansehen")
+
     def test_examples_replace_the_native_definition_and_reset_the_run(self):
         self.step_native(20)
         self.example("medium", 8)
