@@ -200,6 +200,16 @@
       ],
       "membranes": [
         {
+          "face_center": [
+            1.0,
+            0.5,
+            0.5
+          ],
+          "face_normal": [
+            1.0,
+            0.0,
+            0.0
+          ],
           "id": "surface",
           "inside": 0,
           "outside": 1,

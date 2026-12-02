@@ -118,6 +118,7 @@ struct FieldEdge {
 struct BoundaryFace {
     std::size_t a{}, b{}, membrane{};
     Vec3 center{};
+    Vec3 outward{};
 };
 struct FieldLayout {
     std::array<std::size_t, 3> shape{};

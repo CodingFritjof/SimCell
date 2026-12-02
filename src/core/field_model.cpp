@@ -260,7 +260,9 @@ void compile_fields(Model &model, Json &doc) {
                     for (std::size_t d = 0; d < 3; ++d)
                         center[d] = l.min[d] + (static_cast<double>(c[d]) + .5) * l.spacing[d];
                     center[axis] += .5 * l.spacing[axis];
-                    l.boundaries.push_back({a, b, mem, center});
+                    Vec3 outward{};
+                    outward[axis] = da == l.membranes[mem].inside ? 1 : -1;
+                    l.boundaries.push_back({a, b, mem, center, outward});
                 }
                 const auto low = std::min(a, b), high = std::max(a, b);
                 const Key key{low, high, mem};
@@ -343,9 +345,30 @@ void compile_fields(Model &model, Json &doc) {
                            {"nodes", d.nodes}});
     for (const auto &f : l.fields)
         fields.push_back({{"species", f.species}, {"display_max", f.display_max}, {"diffusion_um2_s", f.diffusion}});
-    for (const auto &m : l.membranes)
-        membranes.push_back(
-            {{"id", m.id}, {"inside", m.inside}, {"outside", m.outside}, {"permeability", m.permeability}});
+    for (std::size_t i = 0; i < l.membranes.size(); ++i) {
+        const auto &m = l.membranes[i];
+        const auto &inside = l.domains[m.inside];
+        Vec3 preferred{inside.max[0], (inside.min[1] + inside.max[1]) * .5, (inside.min[2] + inside.max[2]) * .5};
+        const BoundaryFace *representative = nullptr;
+        double nearest = 1e300;
+        for (const auto &face : l.boundaries)
+            if (face.membrane == i) {
+                double distance = 0;
+                for (std::size_t d = 0; d < 3; ++d)
+                    distance += std::pow(face.center[d] - preferred[d], 2);
+                if (distance < nearest) {
+                    nearest = distance;
+                    representative = &face;
+                }
+            }
+        require(representative != nullptr, "membrane has no representative face");
+        membranes.push_back({{"id", m.id},
+                             {"inside", m.inside},
+                             {"outside", m.outside},
+                             {"permeability", m.permeability},
+                             {"face_center", representative->center},
+                             {"face_normal", representative->outward}});
+    }
     for (auto &value : doc["membranes"])
         if (value.contains("permeability"))
             std::sort(value["permeability"].begin(), value["permeability"].end(),

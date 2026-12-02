@@ -213,6 +213,53 @@ int main() {
         CHECK(errors[2] < .02);
         std::cout << "  cosine L2 errors " << errors[0] << ' ' << errors[1] << ' ' << errors[2] << '\n';
     });
+    test("time refinement reduces analytic two-room exchange error", [] {
+        std::vector<double> errors;
+        const double expected = .5 * (1 + std::exp(-1.0));
+        for (auto ticks : {50U, 100U, 200U}) {
+            auto d = two_rooms();
+            d["tick_seconds"] = 2.0 / ticks;
+            Runtime r(Model::compile(d));
+            r.advance(ticks);
+            const double amount =
+                static_cast<double>(r.fields().domain_amount(field(r), domain(r, "cell"))) / field_quantum;
+            errors.push_back(std::abs(amount - expected));
+            CHECK(r.fields().totals() == std::vector<Count>({field_quantum, field_quantum}));
+        }
+        CHECK(errors[1] < errors[0]);
+        CHECK(errors[2] < errors[1]);
+        std::cout << "  time errors " << errors[0] << ' ' << errors[1] << ' ' << errors[2] << '\n';
+    });
+    test("subquantum membrane flux accumulates and resumes without losing residuals", [] {
+        auto d = two_rooms();
+        d["membranes"][0]["permeability"][0]["um_s"] = 1e-7;
+        auto m = Model::compile(d);
+        Runtime a(m), b(m);
+        a.advance(731);
+        b.restore(a.checkpoint());
+        a.advance(1269);
+        b.advance(1269);
+        CHECK(a.state() == b.state());
+        const auto transferred = a.fields().domain_amount(field(a), domain(a, "world"));
+        CHECK(transferred >= 1 && transferred <= 2);
+        CHECK(a.fields().totals() == std::vector<Count>({field_quantum, field_quantum}));
+    });
+    test("sensor minimum is inclusive and maximum exclusive at quantum precision", [] {
+        auto d = basic(1, true, 1);
+        d["domains"][0]["initial"][0]["amount"] = 1;
+        auto t = source("sense");
+        t["concentrations"] = Json::array({{{"domain", "world"}, {"species", "x"}, {"min", 1.0}, {"max", 2.0}}});
+        d["transitions"] = Json::array({t});
+        Runtime r(Model::compile(d));
+        const auto &g = r.model().transitions[0].concentrations[0];
+        CHECK(r.fields().accepts(g));
+        r.apply_inputs({parse_input({{"domain", "world"}, {"species", "x"}, {"delta", -.000001}})});
+        CHECK(!r.fields().accepts(g));
+        r.apply_inputs({parse_input({{"domain", "world"}, {"species", "x"}, {"delta", 1.000001}})});
+        CHECK(!r.fields().accepts(g));
+        r.apply_inputs({parse_input({{"domain", "world"}, {"species", "x"}, {"delta", -.000001}})});
+        CHECK(r.fields().accepts(g));
+    });
     test("constant spatial concentration remains stationary and substeps prevent negative amounts", [] {
         auto d = basic(16, false, 4);
         d["tick_seconds"] = 1;
