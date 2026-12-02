@@ -46,7 +46,7 @@
       <section class="scene-panel" aria-labelledby="scene-title">
         <div class="scene-heading"><div><span class="scene-kicker">RÄUMLICHE ANSICHT</span><h2 id="scene-title">Drei Kompartimente</h2></div><span class="projection-badge">2D · x/y</span></div>
         <div class="canvas-wrap"><canvas id="scene" role="img" aria-label="Kompartimente, native Teilchenpositionen und gerichtete Transportwege. Die Mengen stehen in der Zustandsliste daneben."></canvas></div>
-        <div class="scene-footer"><span><i class="record-dot"></i> <span id="record-label">Native Aufzeichnung</span></span><span id="particle-note">Jeder Punkt ist ein Transportpaket</span></div>
+        <div class="scene-footer"><span><i class="record-dot"></i> <span id="record-label">Native Aufzeichnung</span></span><span id="particle-note">Punkte sind Transportpakete</span><button id="show-simulation-info" type="button">Was sind die Punkte?</button></div>
       </section>
 
       <aside class="state-panel" aria-labelledby="state-title">
@@ -71,6 +71,24 @@
       <div class="timeline"><span id="current-time">0,00 s</span><input id="timeline" type="range" min="0" max="0" value="0" aria-label="Zustand auf der Zeitleiste auswählen" disabled><span id="end-time">—</span></div>
       <p id="live-history-note" class="chart-note" hidden></p>
     </section>
+
+    <details id="simulation-info" class="simulation-info">
+      <summary><strong>Was passiert in dieser Simulation?</strong><span id="simulation-info-summary"></span><span class="info-toggle" aria-hidden="true">+</span></summary>
+      <div class="simulation-info-content">
+        <p>Die Kreise sind Kompartimente mit eigenen Mengenpools. Petri-Netz-Reaktionen verarbeiten freie Moleküle; L-Module steuern ihre Freigabe und reagieren auf Mengen. Die Kreisgröße stellt kein physikalisches Volumen dar.</p>
+        <p><strong>Die Punkte sind unterwegs:</strong> Auf gerichteten Wegen trägt ein Punkt ein Paket mit einem oder mehreren Molekülen. Bei Diffusion steht jeder Punkt für ein Molekül, das zufällig im 3D-Modellraum wandert. Seine Farbe bezeichnet den Stoff. Punkt anklicken oder unten ein Paket auswählen, um Herkunft, Ziel und Position zu sehen.</p>
+        <p id="diffusion-explanation"></p>
+        <p class="info-limit">Die Darstellung zeigt x/y; die Ankunft wird auch mit z geprüft. Bisher gibt es keine Zellmembran und kein gemeinsames Konzentrationsfeld. Schwellwerte lesen Molekülzahlen in einzelnen Pools; das Volumen ist ein Metadatum.</p>
+        <div id="simulation-facts" class="simulation-facts"></div>
+        <h3>Wo sind die Moleküle gerade?</h3>
+        <div class="info-table-wrap"><table class="info-table"><thead><tr><th scope="col">Stoff</th><th scope="col">Frei</th><th scope="col">In Reaktion</th><th scope="col">Unterwegs</th><th scope="col">Gesamt</th></tr></thead><tbody id="simulation-amounts"></tbody></table></div>
+        <p class="info-note">Molekülzahlen am angezeigten Tick, einschließlich aller Transportpakete. Quelle, Senke und externe Eingaben werden in der Stoffbilanz berücksichtigt.</p>
+        <section id="particle-inspector" aria-labelledby="particle-title"><h3 id="particle-title">Ein Transportpaket genauer ansehen</h3><p id="particle-empty">Noch kein Punkt ausgewählt.</p><dl id="particle-details" hidden></dl><button id="clear-particle" class="edit-button secondary" type="button" hidden>Auswahl aufheben</button></section>
+        <div class="particle-filters"><label>Stoff <select id="info-species"><option value="">Alle Stoffe</option></select></label><label>Transport <select id="info-transport"><option value="">Alle Wege</option><option value="directed">Gerichtet</option><option value="diffusion">Diffusion</option></select></label><span id="particle-list-note" class="info-note"></span></div>
+        <div class="info-table-wrap"><table class="info-table"><thead><tr><th scope="col">Paket</th><th scope="col">Stoff</th><th scope="col">Moleküle</th><th scope="col">Transportweg</th></tr></thead><tbody id="particle-list"></tbody></table></div>
+        <p class="info-note">Der Ausschnitt zeigt höchstens 25 passende Pakete. In der Grafik werden höchstens 2000 gezeichnet. Die Simulation berücksichtigt alle. Diese Info steuert den Kern nicht; zum Untersuchen eines festen Zustands Pause drücken.</p>
+      </div>
+    </details>
 
     <section class="history-panel" aria-labelledby="history-title">
       <div class="section-heading"><div><p class="eyebrow">VERLAUF</p><h2 id="history-title">Ankunft, Verarbeitung, Rückkopplung.</h2></div><div id="legend" class="legend"></div></div>

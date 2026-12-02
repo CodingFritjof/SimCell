@@ -1,5 +1,6 @@
 import { validateRun, summarizeFrame, playbackIndex } from './run-data.mjs';
 import { compartmentFields, applyCompartmentEdits, modelSummary } from './model-editor.mjs';
+import {simulationFacts, particleList, inspectParticle} from './simulation-info.mjs';
 
 const $ = id => document.getElementById(id);
 const palette = ['#6ce3bd', '#f6bf6b', '#bdadff', '#7dc8ed', '#eaa4b3', '#bfdc78'];
@@ -7,6 +8,7 @@ const plotPalette = ['#3aa588', '#d59a40', '#9c86d2', '#579ac0', '#ce8291', '#91
 const speciesColor = (species, i, colors = palette) => colors[({ signal:0, protein:1, inhibitor:2, precursor:3, waste:4, energy:5 })[species] ?? i % colors.length];
 const translate = word => ({ open:'offen', closed:'gehemmt', resting:'inaktiv', active:'aktiv', responding:'antwortet', signal:'Signal', protein:'Protein', inhibitor:'Inhibitor', precursor:'Vorstufe', waste:'Reststoff', energy:'Energie' })[word] ?? word;
 const format = number => number.toLocaleString('de-DE', { maximumFractionDigits:2, minimumFractionDigits:2 });
+const detailFormat = number => Math.abs(number) > 0 && Math.abs(number) < .01 ? number.toLocaleString('de-DE', {notation:'scientific', maximumSignificantDigits:4}) : format(number);
 let run, frameIndex = 0, playing = false, playhead = 0, lastTime = 0, series = [], world;
 let rows = [], canvasWidth = 0, canvasHeight = 0;
 let liveAvailable = false, liveActive = false, liveConnected = false, liveBusy = false, polling = false;
@@ -14,6 +16,7 @@ let liveEvent, liveSerial = -1, liveGeneration = -1, liveModelHash = '';
 let liveInstance = '';
 let exampleCatalog = [], exampleLoading = false, selectedCompartmentId = '', nodeTargets = [], editorContext;
 const presetHashes = new Map();
+let particleTargets = [], selectedParticleId = null;
 const scene = $('scene'), history = $('history');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -46,6 +49,14 @@ function fit(canvas) {
 function loadRun(recording) {
   const candidate = validateRun(recording);
   pause(); run = candidate; frameIndex = 0; playhead = run.frames[0].tick;
+  selectedParticleId = null;
+  $('info-species').replaceChildren(element('option', '', 'Alle Stoffe')); $('info-species').firstChild.value = '';
+  for (const species of run.model.species) { const option = element('option', '', translate(species)); option.value = species; $('info-species').append(option); }
+  $('info-transport').value = '';
+  const diffusionRoutes = run.model.routes.filter(route => route.kind === 'diffusion').length;
+  $('diffusion-explanation').textContent = diffusionRoutes ?
+    `Dieses Modell hat ${diffusionRoutes} Diffusionswege. Ein Molekül kann weit von den Kreisen entfernt sein: Es bleibt seinem vorgegebenen Ziel zugeordnet und wird erst innerhalb dessen 3D-Zielradius aufgenommen. Am äußeren Modellquader wird es reflektiert. Die gestrichelte Verbindung ist keine Führungsschiene.` :
+    'Dieses Modell verwendet gerichteten Transport. Die Pakete bewegen sich entlang ihrer definierten Wege und kommen nach der im Kern berechneten Reisezeit an.';
   $('scene-title').textContent = run.model.compartments.length === 3 ? 'Drei Kompartimente' : `${run.model.compartments.length} Kompartimente`;
   $('timeline').max = String(run.frames.length - 1);
   $('timeline').disabled = false;
@@ -142,6 +153,7 @@ function receiveLive(event, force = false) {
     liveInstance = event.instance_id; liveSerial = -1; liveModelHash = ''; liveGeneration = -1;
   }
   if (event.serial < liveSerial || (event.serial === liveSerial && !force)) { updateLiveControls(); return; }
+  if (liveGeneration !== -1 && liveGeneration !== event.session.generation) selectedParticleId = null;
   const candidate = { format:'simcell.run.v1', model:event.model ?? run?.model, manifest:event.manifest, frames:[event.state] };
   validateRun(candidate);
   liveEvent = {...event, model:candidate.model}; liveSerial = event.serial;
@@ -312,7 +324,54 @@ function render() {
   });
   $('previous').disabled = frameIndex === 0; $('next').disabled = frameIndex === run.frames.length - 1;
   updateLiveControls();
-  drawScene(); drawHistory();
+  drawScene(); drawHistory(); updateSimulationInfo();
+}
+function updateSimulationInfo() {
+  if (!run) return;
+  const frame = run.frames[frameIndex];
+  $('simulation-info-summary').textContent = `${frame.particles.length.toLocaleString('de-DE')} Pakete · Tick ${frame.tick}`;
+  if (!$('simulation-info').open) return;
+  const facts = simulationFacts(run, frame, series[frameIndex]);
+  $('simulation-facts').replaceChildren();
+  for (const [label, value] of [['Reaktionen gestartet', facts.firings], ['Reaktionen noch offen', facts.pendingReactions], ['L-Module', facts.modules], ['Gerichtete Pakete', facts.directed], ['Diffundierende Moleküle', facts.diffusing]]) {
+    const item = element('div'); item.append(element('strong', '', value.toLocaleString('de-DE')), element('span', '', label)); $('simulation-facts').append(item);
+  }
+  $('simulation-amounts').replaceChildren();
+  for (const total of facts.totals) {
+    const row = element('tr'); const heading = element('th', '', translate(total.species)); heading.scope = 'row'; row.append(heading);
+    for (const key of ['free', 'reacting', 'transit', 'actual']) row.append(element('td', '', total[key].toLocaleString('de-DE')));
+    $('simulation-amounts').append(row);
+  }
+  const particle = selectedParticleId === null ? null : inspectParticle(run, frame, selectedParticleId);
+  $('particle-empty').hidden = !!particle; $('particle-details').hidden = !particle;
+  $('clear-particle').hidden = selectedParticleId === null;
+  $('particle-title').textContent = selectedParticleId === null ? 'Ein Transportpaket genauer ansehen' : `Transportpaket #${selectedParticleId}`;
+  $('particle-empty').textContent = selectedParticleId === null ? 'Noch kein Punkt ausgewählt.' : 'Dieses Paket ist im angezeigten Zustand nicht unterwegs. Es kann bereits angekommen oder an diesem Tick noch nicht gestartet sein.';
+  if (particle) {
+    const properties = [['Stoff / Menge', `${translate(particle.species)} · ${particle.amount.toLocaleString('de-DE')} ${particle.amount === 1 ? 'Molekül' : 'Moleküle'}`],
+      ['Transport', particle.kind === 'diffusion' ? 'Diffusion · zufällige 3D-Bewegung' : 'Gerichtet · Paket auf festem Weg'],
+      ['Herkunft → Ziel', `${particle.source} → ${particle.target}`], ['Weg / Zielpool', `${particle.route} · ${particle.pool}`],
+      ['Position x / y / z', particle.position.map(detailFormat).join(' / ') + ' µm'], ['3D-Abstand zum Ziel', `${detailFormat(particle.distance)} µm`],
+      ['Bisher unterwegs', particle.ageSeconds === null ? 'Im Export nicht angegeben' : `${format(particle.ageSeconds)} s`]];
+    if (particle.kind === 'diffusion') properties.push(['Diffusion / Zielradius', `D = ${detailFormat(particle.diffusion)} µm²/s · ${detailFormat(particle.captureRadius)} µm`], ['Ankunft', 'Kein fester Termin; Aufnahme innerhalb des Zielradius an einer Tickgrenze.']);
+    else properties.push(['Geplante Ankunft', particle.arrivalSeconds === null ? 'Im Export nicht angegeben' : `bei ${format(particle.arrivalSeconds)} s Simulationszeit`]);
+    $('particle-details').replaceChildren();
+    for (const [label, value] of properties) $('particle-details').append(element('dt', '', label), element('dd', '', value));
+  }
+  const list = particleList(run, frame, {species:$('info-species').value, kind:$('info-transport').value});
+  $('particle-list-note').textContent = `${list.items.length} von ${list.matching.toLocaleString('de-DE')} passenden Paketen · ${facts.molecules.toLocaleString('de-DE')} Moleküle insgesamt unterwegs`;
+  $('particle-list').replaceChildren();
+  for (const p of list.items) {
+    const route = run.model.routes[p.route], row = element('tr'); row.classList.toggle('selected', p.id === selectedParticleId);
+    const cell = element('td'), button = element('button', 'particle-button', `#${p.id}`); button.type = 'button'; button.setAttribute('aria-label', `Transportpaket ${p.id} anzeigen`);
+    button.addEventListener('click', () => selectParticle(p.id)); cell.append(button); row.append(cell,
+      element('td', '', translate(run.model.places[p.place].species)), element('td', '', p.amount.toLocaleString('de-DE')),
+      element('td', '', `${route.source} → ${route.target} · ${route.kind === 'diffusion' ? 'Diffusion' : 'Gerichtet'}`));
+    $('particle-list').append(row);
+  }
+}
+function selectParticle(identifier) {
+  selectedParticleId = identifier; $('simulation-info').open = true; updateSimulationInfo(); drawScene();
 }
 function project(position) {
   const dense = run.model.compartments.length > 6;
@@ -352,11 +411,14 @@ function drawScene() {
   const next = run.frames[frameIndex + 1], byId = new Map((next?.particles ?? []).map(p => [p.id, p]));
   const alpha = playing && next && !reducedMotion.matches ? Math.min(1, (playhead - frame.tick) / (next.tick - frame.tick)) : 0;
   const visible = frame.particles.slice(0, 2000);
+  particleTargets = [];
   for (const particle of visible) {
     const following = byId.get(particle.id);
     const position = following && alpha > 0 ? particle.position.map((value, d) => value + (following.position[d] - value) * alpha) : particle.position;
     const [x, y] = project(position), color = speciesColor(run.model.places[particle.place].species, particle.route);
+    particleTargets.push({id:particle.id, point:[x, y]});
     ctx.shadowColor = color; ctx.shadowBlur = visible.length > 300 ? 0 : 12; ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, dense ? 2 : 3.3, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
+    if (particle.id === selectedParticleId) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 7, 0, 2 * Math.PI); ctx.stroke(); }
   }
   run.model.compartments.forEach((compartment, i) => {
     const [x, y] = points[i], color = palette[i % palette.length], modules = frame.modules.filter(m => m.compartment === i);
@@ -370,7 +432,7 @@ function drawScene() {
     if (!dense || radius >= 23) ctx.fillText(status ? translate(status) : 'Kompartiment', x, y + (dense ? 13 : 18));
     if (!dense) { ctx.fillStyle = '#b8cbcc'; ctx.font = '8px "Segoe UI", Arial'; ctx.fillText(`KOMPARTIMENT ${compartment.id}`, x, y < height / 2 ? y - radius - 15 : y + radius + 26); }
   });
-  $('particle-note').textContent = frame.particles.length > 2000 ? `${visible.length} von ${frame.particles.length} Paketen dargestellt` : 'Jeder Punkt ist ein Transportpaket';
+  $('particle-note').textContent = frame.particles.length > 2000 ? `${visible.length} von ${frame.particles.length} Paketen dargestellt` : 'Punkte anklicken für Stoff, Herkunft und Ziel';
 }
 function drawHistory() {
   if (!run) return;
@@ -432,8 +494,14 @@ for (const id of ['close-compartment', 'done-compartment']) $(id).addEventListen
 scene.addEventListener('click', event => {
   const rect = scene.getBoundingClientRect(), x = event.clientX - rect.left, y = event.clientY - rect.top;
   const nearest = nodeTargets.map(target => ({...target, distance:Math.hypot(x - target.point[0], y - target.point[1])})).sort((a, b) => a.distance - b.distance)[0];
-  if (nearest && nearest.distance <= nearest.radius) openCompartment(nearest.id);
+  if (nearest && nearest.distance <= nearest.radius) { openCompartment(nearest.id); return; }
+  const particle = particleTargets.map(p => ({...p, distance:Math.hypot(x - p.point[0], y - p.point[1])})).sort((a, b) => a.distance - b.distance)[0];
+  if (particle && particle.distance <= 12) { selectParticle(particle.id); $('particle-inspector').scrollIntoView({block:'nearest'}); }
 });
+$('simulation-info').addEventListener('toggle', updateSimulationInfo);
+$('show-simulation-info').addEventListener('click', () => { $('simulation-info').open = true; updateSimulationInfo(); $('simulation-info').scrollIntoView({block:'nearest'}); });
+for (const id of ['info-species', 'info-transport']) $(id).addEventListener('change', updateSimulationInfo);
+$('clear-particle').addEventListener('click', () => { selectedParticleId = null; updateSimulationInfo(); drawScene(); });
 $('compartment-dose-form').addEventListener('submit', async event => {
   event.preventDefault(); dialogError('');
   if (!await sendLive('status') || !editorCurrent()) return;

@@ -59,7 +59,7 @@ def main():
         parser.error("Keine native simcell-Executable im Build-Verzeichnis gefunden.")
     destination = ROOT / "build/demo"
     destination.mkdir(parents=True, exist_ok=True)
-    for name in ["index.html", "styles.css", "viewer.mjs", "run-data.mjs", "model-editor.mjs"]:
+    for name in ["index.html", "styles.css", "viewer.mjs", "run-data.mjs", "model-editor.mjs", "simulation-info.mjs"]:
         shutil.copy2(ROOT / "src/viewer" / name, destination / name)
     if args.offline or args.export_only:
         subprocess.run([str(engine), "--model", str(args.model.resolve()), "--ticks", str(args.ticks if args.ticks is not None else 240),

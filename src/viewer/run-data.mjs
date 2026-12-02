@@ -22,7 +22,11 @@ export function validateRun(run) {
   const compartmentIds = new Set(model.compartments.map(item => item.id));
   for (const compartment of model.compartments) demand(vector(compartment.position), 'Ungültige Kompartimentposition.');
   for (const place of model.places) demand(compartmentIds.has(place.compartment) && model.species.includes(place.species) && count(place.initial ?? 0), 'Ungültiger Mengenpool.');
-  for (const route of model.routes) demand(compartmentIds.has(route.source) && compartmentIds.has(route.target), 'Ungültiger Transportweg.');
+  for (const route of model.routes) {
+    demand(compartmentIds.has(route.source) && compartmentIds.has(route.target), 'Ungültiger Transportweg.');
+    demand(route.kind === 'directed' ? Number.isFinite(route.speed_um_s) && route.speed_um_s > 0 :
+      route.kind === 'diffusion' && Number.isFinite(route.diffusion_um2_s) && route.diffusion_um2_s > 0 && Number.isFinite(route.capture_radius_um) && route.capture_radius_um > 0, 'Ungültige Transportparameter.');
+  }
   demand(Array.isArray(manifest.transition_ids) && manifest.transition_ids.length === model.transitions.length && new Set(manifest.transition_ids).size === model.transitions.length && manifest.transition_ids.every(id => model.transitions.some(t => t.id === id)), 'Ungültige Übergangszuordnung.');
   array(run.frames, 'Zustandsbilder', 5000);
   demand(run.frames.length > 0, 'Die Aufzeichnung enthält keine Zustände.');

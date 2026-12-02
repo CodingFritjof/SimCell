@@ -73,6 +73,20 @@ class ViewerBrowser(unittest.TestCase):
             OPTIONS.screenshots.mkdir(parents=True, exist_ok=True)
             self.page.screenshot(path=str(OPTIONS.screenshots / "native-viewer-desktop.png"), full_page=True)
 
+    def test_info_describes_the_offline_boundary_without_contacting_the_core(self):
+        self.seek(4)
+        requests = len(self.requests)
+        self.page.locator("#simulation-info > summary").click()
+        self.page.locator("#particle-list button").first.click()
+        self.assertEqual(self.page.locator("#particle-title").inner_text(), "Transportpaket #1")
+        self.assertIn("Gerichtet", self.page.locator("#particle-details").inner_text())
+        self.assertIn("0,75 s", self.page.locator("#particle-details").inner_text())
+        self.assertEqual(self.page.locator("#simulation-amounts tr").count(), 3)
+        self.assertIn("Tick 4", self.page.locator("#simulation-info-summary").inner_text())
+        self.page.set_viewport_size({"width":390, "height":844})
+        self.assertFalse(self.page.evaluate("document.documentElement.scrollWidth > innerWidth"))
+        self.assertEqual(len(self.requests), requests)
+
     def test_play_pause_step_and_seek_only_read_the_export(self):
         request_count = len(self.requests)
         self.page.locator("#next").click()

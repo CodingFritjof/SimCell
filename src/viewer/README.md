@@ -15,6 +15,28 @@ im JSON-Editor. Geänderte Modellparameter erscheinen als **Eigene Einstellungen
 das aktive Modell ist herunterladbar. Mengenänderungen ändern die Modelldefinition
 nicht. Neue Modellparameter gelten für alle späteren Schritte ab dem neuen Anfang.
 
+## Die Punkte und den Lauf verstehen
+
+**Was sind die Punkte?** unter der Grafik öffnet **Was passiert in dieser Simulation?**.
+Der aufklappbare Bereich zeigt freie, reagierende und reisende Molekülzahlen je Stoff,
+Reaktionsstarts, offene Reaktionen und aktive L-Module. Ein Punkt auf gerichteter
+Route kann mehrere Moleküle tragen; bei Diffusion repräsentiert er ein Molekül.
+Ein Klick auf einen Punkt oder die gefilterte Paketliste zeigt ID, Stoff, Menge,
+Herkunft/Ziel, Position x/y/z, Reisealter und Ankunfts-/Diffusionsparameter.
+
+Diffusion findet derzeit im globalen reflektierenden 3D-Quader statt. Ein Molekül
+behält sein vorgegebenes Ziel und kann lange weit von den Kreisen entfernt sein.
+Die Verbindungslinie ist keine Führungsschiene; die Kreisgröße ist grafisch.
+Die Ansicht zeigt x/y, die Zielaufnahme verwendet auch z. Ein nicht mehr vorhandenes
+Paket wird als im angezeigten Zustand nicht unterwegs bezeichnet; bei Zeitsprüngen
+ist daraus allein keine Ankunft abzuleiten. Modellwechsel/Reset löschen die Auswahl.
+
+Die Info funktioniert live und offline, pausiert den Kern nicht und sendet keine
+Steuerbefehle. Höchstens 25 passende Pakete erscheinen in der Liste, 2000 in der
+Grafik; Bilanz und Gesamtzahlen verwenden alle. Für einen festen Zustand vorher
+pausieren. Gemeinsame Konzentrationsfelder und Zellmembranen sind als
+[nächster Kern-Ausbau recherchiert](../../docs/SPATIAL_CONCENTRATIONS.md).
+
 ## Offline-Wiedergabe
 
 Die Anzeige beobachtet eine native Aufzeichnung (`simcell.run.v1`). JavaScript
@@ -66,5 +88,8 @@ sowie Desktop- und Mobilansicht. Die Live-Prüfung steuert zusätzlich den tats�
 Kern, spult ihn zurück, ändert Mengen/Modelle und prüft das Fortlaufen ohne Browser.
 Fünf weitere Live-Browserfälle prüfen Modellauswahl, aktuelle/anfängliche Mengen,
 Reaktionen/Hemmschwellen/Transport, veraltete Dialoge und mobile Knotenauswahl.
+Zwei weitere Live-Fälle und ein Offline-Fall prüfen die Simulationserklärung,
+Transportauswahl und unveränderte native Zustände (insgesamt 14 Live-/7 Offline-Fälle).
+Vier neue Node-Fälle prüfen Paket-/Molekülzählung, 3D-Inspektion und Filtergrenzen.
 Live-Anzeigebilder können ausgelassen werden; die fachliche Historie führt der Kern.
 Remote-WebSocket-Abonnements und RabbitMQ bleiben weiterer Ausbau.

@@ -18,6 +18,11 @@ Das baut den Kern und öffnet die lokale Oberfläche unter `http://127.0.0.1:808
 
 Oben stehen drei **Beispielmodelle** zur Auswahl: einfach (3 Kompartimente), mittel (8) und komplex (16). Ein Klick auf ein Kompartiment in der Grafik oder Liste öffnet einen Dialog und pausiert den Kern. Aktuelle Mengen lassen sich ohne Neustart ändern; Anfangsmengen, Reaktionszeiten, Hemmschwellen, Positionen und Transportparameter setzen beim Übernehmen den Lauf zurück. [Beispiele, Bedienung und gemessene Grenzen](docs/EXPERIMENTS.md).
 
+**Was passiert in dieser Simulation?** erklärt die Darstellung und zeigt Mengen,
+Reaktionsstarts und Transportarten. Ein Klick auf einen Punkt zeigt seinen Stoff,
+seine Menge, Herkunft/Ziel und 3D-Position. So lassen sich auch frei wandernde
+Diffusionsmoleküle untersuchen. Die Info verändert den Kernzustand nicht.
+
 Unter **Simulation bearbeiten** bleibt der JSON-Editor für zusätzliche Stoffe, Reaktionen und Kanten verfügbar. Die native Validierung prüft jede Modelländerung. [Steuerung, Zurückspulen und Komponenten bearbeiten](docs/LIVE_CONTROL.md) beschreibt auch neue Hemmkanten und Stoffe.
 
 ![Komplexes Beispielmodell in der nativen Live-Anzeige](docs/images/examples-complex-desktop.png)
@@ -52,6 +57,7 @@ Die Wahl von Sprache und externen Engines ist ein begründeter Vorschlag. Eine b
 | [Nativer Kern v1](docs/NATIVE_KERNEL.md) | Implementierte Zeitsemantik, Build, API, Modellformat und Checkpoints |
 | [Live-Steuerung und Bearbeiten](docs/LIVE_CONTROL.md) | Kontinuierlicher C++-Prozess, echte Rückspulung, Mengenänderungen und Modell-Editor |
 | [Beispielmodelle und Experimente](docs/EXPERIMENTS.md) | Drei Modellgrößen, Kompartiment-Dialog, Messwerte und konkrete Anzeigegrenzen |
+| [Konzentrationen und Membranen](docs/SPATIAL_CONCENTRATIONS.md) | Recherche und Ausbauvorschlag: gemeinsame Stoffräume, Sensoren, Export und räumliche Felder |
 | [Ticketabdeckung](docs/KERNEL_TICKET_COVERAGE.md) | Tests, gelieferte Teilumfänge und offene Erweiterungen |
 | [Architektur](docs/ARCHITECTURE.md) | Komponenten, Prozessgrenzen und Ausbau |
 | [Semantik und Wechselwirkung](docs/COUPLING.md) | Zeit, Zustände, Stoffbilanz und L-System-Regeln |
