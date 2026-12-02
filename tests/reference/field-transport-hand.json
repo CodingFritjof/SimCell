@@ -1,0 +1,400 @@
+{
+  "format": "simcell.run.v1",
+  "provenance": "Complete states calculated by hand: c_in=1, c_out=0, P*A=.25, dt=1, V_in=V_out=1; transfer .25 molecule. Native CLI independently checked both states. T13/T14 #32/#33.",
+  "model": {
+    "compartments": [
+      {
+        "domain": "inside",
+        "id": "A",
+        "position": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "volume_um3": 1
+      }
+    ],
+    "domains": [
+      {
+        "id": "inside",
+        "initial": [
+          {
+            "amount": 1,
+            "species": "x"
+          }
+        ],
+        "max": [
+          1,
+          1,
+          1
+        ],
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "mode": "mixed",
+        "parent": "outside"
+      },
+      {
+        "id": "outside",
+        "initial": [],
+        "max": [
+          2,
+          1,
+          1
+        ],
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "mode": "mixed"
+      }
+    ],
+    "field_grid": {
+      "shape": [
+        2,
+        1,
+        1
+      ]
+    },
+    "field_seeds": [],
+    "fields": [
+      {
+        "diffusion_um2_s": 0,
+        "display_max": 1,
+        "species": "x"
+      },
+      {
+        "diffusion_um2_s": 0,
+        "display_max": 1,
+        "species": "y"
+      }
+    ],
+    "membranes": [
+      {
+        "id": "surface",
+        "inside": "inside",
+        "outside": "outside",
+        "permeability": [
+          {
+            "species": "x",
+            "um_s": 0.25
+          },
+          {
+            "species": "y",
+            "um_s": 0
+          }
+        ]
+      }
+    ],
+    "modules": [],
+    "name": "Hand reference: one membrane exchange",
+    "places": [],
+    "rewrite_interval": 1,
+    "routes": [],
+    "rules": [],
+    "schema": "simcell.model.v2",
+    "space": {
+      "max": [
+        2,
+        1,
+        1
+      ],
+      "min": [
+        0,
+        0,
+        0
+      ]
+    },
+    "species": [
+      "x",
+      "y"
+    ],
+    "symbols": [],
+    "tick_seconds": 1,
+    "transitions": [],
+    "units": {
+      "amount": "molecule",
+      "concentration": "molecule/um3",
+      "length": "um",
+      "time": "s"
+    }
+  },
+  "manifest": {
+    "engine": {
+      "architecture": "x86_64",
+      "build": "release",
+      "compiler": "14.2.0",
+      "math_runtime": "glibc-2.41",
+      "platform": "linux",
+      "pointer_bits": 64,
+      "revision": "concentration-development",
+      "version": "simcell-native-0.2.0"
+    },
+    "equality": "exact quanta and saved flux residuals within recorded serial engine profile",
+    "field_layout": {
+      "concentration_factor": 1.0,
+      "domains": [
+        {
+          "id": "inside",
+          "max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mode": "mixed",
+          "nodes": [
+            0
+          ],
+          "parent": 1,
+          "volume_um3": 1.0
+        },
+        {
+          "id": "outside",
+          "max": [
+            2.0,
+            1.0,
+            1.0
+          ],
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mode": "mixed",
+          "nodes": [
+            1
+          ],
+          "parent": null,
+          "volume_um3": 1.0
+        }
+      ],
+      "edge_count": 1,
+      "fields": [
+        {
+          "diffusion_um2_s": 0.0,
+          "display_max": 1.0,
+          "species": 0
+        },
+        {
+          "diffusion_um2_s": 0.0,
+          "display_max": 1.0,
+          "species": 1
+        }
+      ],
+      "initial_species_quanta": [
+        1000000,
+        0
+      ],
+      "max": [
+        2.0,
+        1.0,
+        1.0
+      ],
+      "membranes": [
+        {
+          "id": "surface",
+          "inside": 0,
+          "outside": 1,
+          "permeability": [
+            0.25,
+            0.0
+          ]
+        }
+      ],
+      "min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "node_domain": [
+        0,
+        1
+      ],
+      "node_volume_um3": [
+        1.0,
+        1.0
+      ],
+      "quanta_per_molecule": 1000000,
+      "shape": [
+        2,
+        1,
+        1
+      ],
+      "spacing": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "substeps": 1,
+      "voxel_domain": [
+        0,
+        1
+      ],
+      "voxel_node": [
+        0,
+        1
+      ]
+    },
+    "mode": "indexed",
+    "model_hash": "fnv1a64:ae019c5e051ab67b",
+    "profile": "conservative-fields-quanta-v1",
+    "rng": "unused",
+    "seed": 42,
+    "tick_seconds": 1.0,
+    "transition_ids": [],
+    "units": {
+      "amount": "molecule",
+      "concentration": "molecule/um3",
+      "length": "um",
+      "time": "s"
+    }
+  },
+  "frames": [
+    {
+      "tick": 0,
+      "next_module": 1,
+      "next_particle": 1,
+      "next_event": 1,
+      "marking": [],
+      "next_ready": [],
+      "firing_counts": [],
+      "ledger": {
+        "reacting": [
+          0,
+          0
+        ],
+        "produced": [
+          0,
+          0
+        ],
+        "consumed": [
+          0,
+          0
+        ],
+        "external_in": [
+          0,
+          0
+        ],
+        "external_out": [
+          0,
+          0
+        ]
+      },
+      "modules": [],
+      "particles": [],
+      "events": [],
+      "field_state": {
+        "amounts": [
+          [
+            1000000,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "residuals": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "membrane_net": [
+          [
+            0,
+            0
+          ]
+        ],
+        "external_in": [
+          0,
+          0
+        ],
+        "external_out": [
+          0,
+          0
+        ]
+      },
+      "sensors": []
+    },
+    {
+      "tick": 1,
+      "next_module": 1,
+      "next_particle": 1,
+      "next_event": 1,
+      "marking": [],
+      "next_ready": [],
+      "firing_counts": [],
+      "ledger": {
+        "reacting": [
+          0,
+          0
+        ],
+        "produced": [
+          0,
+          0
+        ],
+        "consumed": [
+          0,
+          0
+        ],
+        "external_in": [
+          0,
+          0
+        ],
+        "external_out": [
+          0,
+          0
+        ]
+      },
+      "modules": [],
+      "particles": [],
+      "events": [],
+      "field_state": {
+        "amounts": [
+          [
+            750000,
+            250000
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "residuals": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "membrane_net": [
+          [
+            250000,
+            0
+          ]
+        ],
+        "external_in": [
+          0,
+          0
+        ],
+        "external_out": [
+          0,
+          0
+        ]
+      },
+      "sensors": []
+    }
+  ]
+}

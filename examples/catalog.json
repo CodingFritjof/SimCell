@@ -18,6 +18,24 @@
       "name": "Komplex · Belastungsnetz",
       "file": "complex.json",
       "description": "16 Kompartimente mit Diffusion, Protein-/Energiezyklus und L-Modul-Geburt/Löschung."
+    },
+    {
+      "id": "shared",
+      "name": "Konzentration · gemeinsamer Raum",
+      "file": "shared.json",
+      "description": "Zwei Produzenten, unabhängiger Sensor und aktiver Membranexport in gemeinsamen Stoffräumen."
+    },
+    {
+      "id": "spatial",
+      "name": "Konzentration · räumlicher Gradient",
+      "file": "spatial.json",
+      "description": "Lokale Konzentrationssensoren, Felddiffusion und selektive Membran; ein Marker bleibt innen."
+    },
+    {
+      "id": "secretory",
+      "name": "Konzentration · ER / Golgi / Sekretion",
+      "file": "secretory.json",
+      "description": "Vereinfachtes Funktionsmodell: Glukosereiz, ER, Golgi, Granula und Exocytose; biologisch nicht kalibriert."
     }
   ]
 }

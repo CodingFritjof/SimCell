@@ -330,6 +330,13 @@ std::shared_ptr<const Model> Model::compile(Json doc) {
         list.erase(std::unique(list.begin(), list.end()), list.end());
     }
     for (std::size_t i = 0; i < m->rules.size(); ++i) m->rules_by_symbol[m->rules[i].symbol].push_back(i);
+    if (spatial) {
+        Count total=0;
+        for(auto q:m->field_layout.initial_species) { require(total<=static_cast<Count>(max_integer)-q,"initial field quantity budget exceeded"); total+=q; }
+        for(const auto&p:m->places) { require(p.initial<=static_cast<Count>(max_integer)/field_quantum,"initial place exceeds v2 quantum range"); const auto q=p.initial*field_quantum; require(total<=static_cast<Count>(max_integer)-q,"combined v2 initial budget exceeded"); total+=q; }
+        for(const auto&t:m->transitions) for(const auto*list:{&t.inputs,&t.outputs}) for(const auto&a:*list)
+            require(a.weight<=static_cast<Count>(max_integer)/field_quantum,"arc exceeds v2 quantum range");
+    }
     m->document = std::move(doc);
     m->hash = fingerprint(m->document);
     return m;

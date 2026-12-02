@@ -85,6 +85,10 @@ def generated_files():
         {"id": "simple", "name": "Einfach · Regelkreis", "file": "feedback.json", "description": "Drei Kompartimente mit gerichteter negativer Rückkopplung."},
         {"id": "medium", "name": "Mittel · Signalnetz", "file": "medium.json", "description": "Acht gekoppelte Kompartimente, endliche Ressourcen und gemischter Transport."},
         {"id": "complex", "name": "Komplex · Belastungsnetz", "file": "complex.json", "description": "16 Kompartimente mit Diffusion, Protein-/Energiezyklus und L-Modul-Geburt/Löschung."}]}
+    catalog["examples"] += [
+        {"id":"shared", "name":"Konzentration · gemeinsamer Raum", "file":"shared.json", "description":"Zwei Produzenten, unabhängiger Sensor und aktiver Membranexport in gemeinsamen Stoffräumen."},
+        {"id":"spatial", "name":"Konzentration · räumlicher Gradient", "file":"spatial.json", "description":"Lokale Konzentrationssensoren, Felddiffusion und selektive Membran; ein Marker bleibt innen."},
+        {"id":"secretory", "name":"Konzentration · ER / Golgi / Sekretion", "file":"secretory.json", "description":"Vereinfachtes Funktionsmodell: Glukosereiz, ER, Golgi, Granula und Exocytose; biologisch nicht kalibriert."}]
     return {"catalog.json": catalog, "medium.json": network(), "complex.json": network(True)}
 
 
