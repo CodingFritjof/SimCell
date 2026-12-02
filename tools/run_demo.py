@@ -29,7 +29,7 @@ def main():
     parser.add_argument("--configuration", choices=["Debug", "Release"], default="Release")
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--model", type=Path)
-    source.add_argument("--example", choices=["simple", "medium", "complex"], help="Initial example model (default: simple)")
+    source.add_argument("--example", choices=list(ExampleCatalog().entries), help="Initial example model (default: simple)")
     parser.add_argument("--ticks", type=int, help="Offline export tick count (default: 240)")
     parser.add_argument("--sample-every", type=int, help="Offline export sample interval (default: 1)")
     parser.add_argument("--seed", type=int, default=42)
@@ -59,7 +59,7 @@ def main():
         parser.error("Keine native simcell-Executable im Build-Verzeichnis gefunden.")
     destination = ROOT / "build/demo"
     destination.mkdir(parents=True, exist_ok=True)
-    for name in ["index.html", "styles.css", "viewer.mjs", "run-data.mjs", "model-editor.mjs", "simulation-info.mjs"]:
+    for name in ["index.html", "styles.css", "viewer.mjs", "run-data.mjs", "model-editor.mjs", "simulation-info.mjs", "field-data.mjs"]:
         shutil.copy2(ROOT / "src/viewer" / name, destination / name)
     if args.offline or args.export_only:
         subprocess.run([str(engine), "--model", str(args.model.resolve()), "--ticks", str(args.ticks if args.ticks is not None else 240),

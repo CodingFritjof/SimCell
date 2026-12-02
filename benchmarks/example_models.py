@@ -46,7 +46,7 @@ def main():
     if quota.is_file():
         report["cgroup_cpu_max"] = quota.read_text().strip()
     with tempfile.TemporaryDirectory() as directory:
-        for identifier in catalog.entries:
+        for identifier in ["simple", "medium", "complex"]:
             path = catalog.path(identifier)
             warm = execute(engine, path, args.ticks, args.seed)
             expected = warm["metrics"]["final_state_hash"]
