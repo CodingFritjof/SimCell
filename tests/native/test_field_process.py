@@ -39,7 +39,7 @@ class FieldProcesses(unittest.TestCase):
     def test_repeat_reference_sampling_and_every_species_balance(self):
         for model in ['shared','spatial','secretory']:
             with self.subTest(model=model):
-                values=[self.execute(model,f'{model}-{i}',extra=extra) for i,extra in enumerate([[],[],['--mode','reference'],['--sample-every','20']][:3])]
+                values=[self.execute(model,f'{model}-{i}',extra=extra) for i,extra in enumerate([[],[],['--mode','reference']])]
                 self.assertEqual(values[0][1]['frames'],values[1][1]['frames'])
                 self.assertEqual(values[0][1]['frames'],values[2][1]['frames'])
                 self.assertEqual(len({v[0]['metrics']['final_state_hash'] for v in values}),1)
