@@ -14,9 +14,10 @@ export function validateFieldLayout(run) {
   demand(l && Array.isArray(l.shape) && l.shape.length === 3 && l.shape.every(n => count(n) && n >= 1 && n <= 128), 'Ungültiges Feldgitter.');
   const cells = l.shape.reduce((a,b) => a*b, 1);
   demand(cells <= 65536 && vector(l.min) && vector(l.max) && l.min.every((v,i) => v < l.max[i]), 'Ungültiger Feldraum.');
+  demand(vector(l.spacing) && l.spacing.every((v,i)=>v>0&&Math.abs(v-(l.max[i]-l.min[i])/l.shape[i])<=Math.max(1,v)*1e-9) && count(l.substeps) && l.substeps>=1 && l.substeps<=4096, 'Ungültige Feldauflösung.');
   demand(Array.isArray(l.domains) && l.domains.length > 0 && l.domains.length <= 128 && Array.isArray(l.fields) && l.fields.length > 0 && l.fields.length <= 16, 'Ungültige Stoffräume.');
   demand(Array.isArray(l.node_volume_um3) && l.node_volume_um3.length > 0 && l.node_volume_um3.every(v => Number.isFinite(v) && v > 0), 'Ungültige Knoten-Volumina.');
-  const nodes = l.node_volume_um3.length;
+  const nodes = l.node_volume_um3.length;demand(nodes<=cells,'Zu viele Feldknoten.');
   demand(nodes*l.fields.length <= 524288 && Array.isArray(l.voxel_node) && l.voxel_node.length === cells && l.voxel_node.every(n => count(n) && n < nodes), 'Ungültige Feldzuordnung.');
   demand(Array.isArray(l.voxel_domain) && l.voxel_domain.length === cells && l.voxel_domain.every(n => count(n) && n < l.domains.length), 'Ungültige Raumzuordnung.');
   demand(Array.isArray(l.node_domain) && l.node_domain.length === nodes && l.node_domain.every(n => count(n) && n < l.domains.length), 'Ungültige Knotenräume.');
@@ -24,15 +25,28 @@ export function validateFieldLayout(run) {
   demand(['molecule/um3','uM'].includes(run.model.units?.concentration) && l.concentration_factor === (run.model.units.concentration === 'uM' ? 602.214076 : 1), 'Inkonsistente Konzentrationseinheit.');
   demand(Array.isArray(l.initial_species_quanta) && l.initial_species_quanta.length === run.model.species.length && l.initial_species_quanta.every(count), 'Ungültige Anfangsbilanz.');
   demand(Array.isArray(l.membranes) && l.membranes.length <= 128, 'Ungültige Membranen.');
+  demand(new Set(l.domains.map(d=>d.id)).size===l.domains.length,'Doppelte Stoffraum-ID.');
   for (const [d,domain] of l.domains.entries()) {
     demand(typeof domain.id === 'string' && vector(domain.min) && vector(domain.max) && ['mixed','spatial'].includes(domain.mode) && Number.isFinite(domain.volume_um3) && domain.volume_um3 > 0, 'Ungültige Domain.');
     demand(Array.isArray(domain.nodes) && domain.nodes.length > 0 && domain.nodes.every(n => count(n) && n < nodes && l.node_domain[n] === d), 'Ungültige Domain-Knoten.');
+    demand(domain.min.every((v,i)=>v>=l.min[i]&&v<domain.max[i]&&domain.max[i]<=l.max[i]) && (domain.parent===null||count(domain.parent)&&domain.parent<l.domains.length&&domain.parent!==d), 'Ungültige Raumgrenzen.');
+    demand(domain.mode!=='mixed'||domain.nodes.length===1,'Gemischter Raum hat mehrere Knoten.');
     demand(Math.abs(domain.nodes.reduce((v,n) => v + l.node_volume_um3[n], 0) - domain.volume_um3) <= Math.max(1,domain.volume_um3)*1e-9, 'Inkonsistentes Domainvolumen.');
   }
   demand(new Set(l.domains.flatMap(d => d.nodes)).size === nodes && l.domains.reduce((n,d) => n+d.nodes.length,0) === nodes, 'Doppelte oder fehlende Domain-Knoten.');
   demand(l.voxel_node.every((n,v) => l.node_domain[n] === l.voxel_domain[v]), 'Widersprüchliche Feldzuordnung.');
-  for (const f of l.fields) demand(count(f.species) && f.species < run.model.species.length && Number.isFinite(f.display_max) && f.display_max > 0, 'Ungültiger Feldstoff.');
-  for (const m of l.membranes) demand(typeof m.id === 'string' && count(m.inside) && count(m.outside) && m.inside < l.domains.length && m.outside < l.domains.length, 'Ungültige Membranreferenz.');
+  demand(new Set(l.fields.map(f=>f.species)).size===l.fields.length,'Doppelter Feldstoff.');
+  for (const f of l.fields) demand(count(f.species) && f.species < run.model.species.length && Number.isFinite(f.display_max) && f.display_max > 0 && Number.isFinite(f.diffusion_um2_s)&&f.diffusion_um2_s>=0, 'Ungültiger Feldstoff.');
+  for (const m of l.membranes) {
+    demand(typeof m.id === 'string' && count(m.inside) && count(m.outside) && m.inside!==m.outside && m.inside < l.domains.length && m.outside < l.domains.length, 'Ungültige Membranreferenz.');
+    demand(Array.isArray(m.permeability)&&m.permeability.length===l.fields.length&&m.permeability.every(v=>Number.isFinite(v)&&v>=0)&&vector(m.face_center)&&vector(m.face_normal)&&Math.abs(Math.hypot(...m.face_normal)-1)<1e-9,'Ungültige Membranparameter.');
+  }
+  for(const c of run.model.compartments){
+    const domain=l.domains.findIndex(d=>d.id===c.domain);
+    demand(domain>=0&&c.position.every((v,i)=>v>=l.min[i]&&v<l.max[i]),'Ungültiger Prozessort im Feld.');
+    const xyz=c.position.map((v,i)=>Math.min(l.shape[i]-1,Math.floor((v-l.min[i])/l.spacing[i])));
+    demand(l.voxel_domain[(xyz[2]*l.shape[1]+xyz[1])*l.shape[0]+xyz[0]]===domain,'Prozessort liegt im falschen Stoffraum.');
+  }
   return l;
 }
 export function validateFieldFrame(run, frame) {
@@ -43,7 +57,7 @@ export function validateFieldFrame(run, frame) {
   demand(matrix(s.membrane_net,l.membranes.length,l.fields.length,Number.isSafeInteger), 'Ungültige Membranflüsse.');
   for (const name of ['external_in','external_out']) demand(Array.isArray(s[name]) && s[name].length === run.model.species.length && s[name].every(count), 'Ungültige externe Feldbilanz.');
   demand(Array.isArray(frame.sensors) && frame.sensors.length <= 10000, 'Ungültige Sensorliste.');
-  for (const sensor of frame.sensors) demand(typeof sensor.id === 'string' && count(sensor.compartment) && sensor.compartment < run.model.compartments.length && count(sensor.field) && sensor.field < l.fields.length && Number.isFinite(sensor.value) && typeof sensor.passed === 'boolean', 'Ungültiger Sensorwert.');
+  for (const sensor of frame.sensors) demand(typeof sensor.id === 'string' && count(sensor.compartment) && sensor.compartment < run.model.compartments.length && count(sensor.field) && sensor.field < l.fields.length && Number.isFinite(sensor.value) && sensor.value>=0 && typeof sensor.passed === 'boolean' && count(sensor.domain)&&sensor.domain<l.domains.length && ['local','mean'].includes(sensor.sample)&&['transition','rule'].includes(sensor.kind)&&Number.isFinite(sensor.min)&&sensor.min>=0&&(sensor.max===null||Number.isFinite(sensor.max)&&sensor.max>sensor.min), 'Ungültiger Sensorwert.');
 }
 export function fieldTotals(run, frame) {
   const totals = run.model.species.map(() => 0n), l = run.manifest.field_layout;

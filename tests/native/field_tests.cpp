@@ -230,6 +230,41 @@ int main() {
         CHECK(errors[2] < errors[1]);
         std::cout << "  time errors " << errors[0] << ' ' << errors[1] << ' ' << errors[2] << '\n';
     });
+    test("cosine time refinement converges to the exact fixed-grid diffusion mode", [] {
+        const std::size_t n = 16;
+        const double scale = 10000;
+        const double discrete_rate = 4 * .1 * n * n * std::pow(std::sin(std::numbers::pi / (2 * n)), 2);
+        std::vector<double> errors;
+        for (auto ticks : {50U, 100U, 200U}) {
+            auto d = basic(n, false, 1);
+            d["tick_seconds"] = .1 / ticks;
+            d["domains"][0]["initial"] = Json::array();
+            d["field_seeds"] = Json::array();
+            for (std::size_t i = 0; i < n; ++i) {
+                const double x = (static_cast<double>(i) + .5) / n;
+                d["field_seeds"].push_back({{"domain", "world"},
+                                            {"species", "x"},
+                                            {"position", {x, .5, .5}},
+                                            {"amount", scale * (1 + .25 * std::cos(std::numbers::pi * x)) / n}});
+            }
+            Runtime r(Model::compile(d));
+            CHECK(r.model().field_layout.substeps == 1);
+            r.advance(ticks);
+            const auto amounts = r.state()["field_state"]["amounts"][0];
+            double error = 0;
+            for (std::size_t i = 0; i < n; ++i) {
+                const double x = (static_cast<double>(i) + .5) / n;
+                const double expected = 1 + .25 * std::cos(std::numbers::pi * x) * std::exp(-discrete_rate * .1);
+                const double c = amounts[i].get<double>() / field_quantum * n / scale;
+                error += (c - expected) * (c - expected);
+            }
+            errors.push_back(std::sqrt(error / n));
+        }
+        CHECK(errors[1] < errors[0]);
+        CHECK(errors[2] < errors[1]);
+        CHECK(errors[2] < .02);
+        std::cout << "  cosine time normalized L2 errors " << errors[0] << ' ' << errors[1] << ' ' << errors[2] << '\n';
+    });
     test("subquantum membrane flux accumulates and resumes without losing residuals", [] {
         auto d = two_rooms();
         d["membranes"][0]["permeability"][0]["um_s"] = 1e-7;
@@ -269,6 +304,34 @@ int main() {
         r.advance(100);
         CHECK(r.fields().state()["amounts"] == before);
         r.check_invariants();
+    });
+    test("L concentration hysteresis holds state between separate thresholds", [] {
+        auto d = basic(1, true, 1);
+        d["domains"][0]["initial"][0]["amount"] = 1.2;
+        d["modules"] = Json::array({{{"id", 1}, {"compartment", "A"}, {"symbol", "off"}}});
+        d["rules"] =
+            Json::array({{{"id", "close"},
+                          {"compartment", "A"},
+                          {"symbol", "off"},
+                          {"concentrations", Json::array({{{"domain", "world"}, {"species", "x"}, {"min", 1.2}}})},
+                          {"successors", Json::array({{{"symbol", "on"}}})}},
+                         {{"id", "open"},
+                          {"compartment", "A"},
+                          {"symbol", "on"},
+                          {"concentrations", Json::array({{{"domain", "world"}, {"species", "x"}, {"max", .6}}})},
+                          {"successors", Json::array({{{"symbol", "off"}}})}}});
+        Runtime r(Model::compile(d));
+        auto symbol = [&] { return r.model().symbols[r.modules()[0].symbol]; };
+        r.advance(1);
+        CHECK(symbol() == "on");
+        for (auto amount : {-.3, -.3}) {
+            r.apply_inputs({parse_input({{"domain", "world"}, {"species", "x"}, {"delta", amount}})});
+            r.advance(1);
+            CHECK(symbol() == "on");
+        }
+        r.apply_inputs({parse_input({{"domain", "world"}, {"species", "x"}, {"delta", -.000001}})});
+        r.advance(1);
+        CHECK(symbol() == "off");
     });
     test("active membrane export preserves inside plus outside and records flux", [] {
         auto d = two_rooms(false);
@@ -350,6 +413,55 @@ int main() {
         d = basic();
         d["compartments"][0]["domain"] = "missing";
         rejects([&] { Model::compile(d); });
+        d = two_rooms();
+        auto overlapping = d["domains"][1];
+        overlapping["id"] = "overlap";
+        d["domains"].push_back(overlapping);
+        rejects([&] { Model::compile(d); });
+        d = two_rooms();
+        d["domains"][1]["min"] = d["space"]["min"];
+        d["domains"][1]["max"] = d["space"]["max"];
+        rejects([&] { Model::compile(d); }); // Parent loses all accessible volume.
+        d = two_rooms();
+        d["membranes"][0]["inside"] = "missing";
+        rejects([&] { Model::compile(d); });
+        d = basic();
+        d["field_grid"]["shape"] = {128, 128, 8};
+        rejects([&] { Model::compile(d); });
+        d = basic();
+        d["field_grid"]["shape"] = {128, 64, 8};
+        d["fields"] = Json::array();
+        d["species"] = Json::array();
+        d["domains"][0]["initial"] = Json::array();
+        for (int i = 0; i < 9; ++i) {
+            auto name = "s" + std::to_string(i);
+            d["species"].push_back(name);
+            d["fields"].push_back({{"species", name}, {"diffusion_um2_s", 0}});
+        }
+        rejects([&] { Model::compile(d); }); // 589824 amount entries exceed the budget.
+    });
+    test("cross-domain vesicles require a complete ordered membrane chain", [] {
+        auto d = two_rooms(false);
+        d["compartments"].push_back({{"id", "B"}, {"domain", "world"}, {"position", {3.5, .5, .5}}, {"volume_um3", 1}});
+        d["places"] = Json::array({{{"id", "A.x"}, {"compartment", "A"}, {"species", "x"}, {"initial", 1}},
+                                   {{"id", "B.x"}, {"compartment", "B"}, {"species", "x"}, {"initial", 0}}});
+        d["routes"] = Json::array(
+            {{{"id", "export"}, {"kind", "directed"}, {"source", "A"}, {"target", "B"}, {"speed_um_s", 100}}});
+        rejects([&] { Model::compile(d); });
+        d["routes"][0]["membranes"] = {"surface", "surface"};
+        rejects([&] { Model::compile(d); });
+        d["routes"][0]["membranes"] = {"surface"};
+        d["transitions"] =
+            Json::array({{{"id", "ship"},
+                          {"compartment", "A"},
+                          {"delay_ticks", 1},
+                          {"inputs", Json::array({{{"place", "A.x"}, {"weight", 1}}})},
+                          {"outputs", Json::array({{{"place", "B.x"}, {"weight", 1}, {"route", "export"}}})}}});
+        Runtime r(Model::compile(d));
+        r.advance(3);
+        CHECK(r.state()["field_state"]["membrane_net"][0][0] == field_quantum);
+        CHECK(r.state()["marking"][1] == 1);
+        r.check_invariants();
     });
     std::cout << passed << " field groups passed, " << failures << " failed\n";
     return failures ? 1 : 0;

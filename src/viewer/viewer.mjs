@@ -368,7 +368,7 @@ function render() {
   $('previous').disabled = frameIndex === 0; $('next').disabled = frameIndex === run.frames.length - 1;
   updateLiveControls();
   fieldView.refresh(run,frame,run.frames[frameIndex-1]);
-  if(fields){const d=run.manifest.field_layout.domains[fieldView.domain];$('history-title').textContent=`Konzentration · ${d.id}`;$('history-note').textContent=`Domainmittel in ${fieldUnit(run)} · ${d.mode==='mixed'?'gut durchmischt':'räumlich; lokale Sensorwerte können abweichen'}${liveActive?' · Lücken sind fehlende Anzeigebilder':''}.`;}
+  if(fields){const l=run.manifest.field_layout,d=l.domains[fieldView.domain];if(fieldView.historyMode==='export'){$('history-title').textContent=`Nettoexport · ${l.membranes[fieldView.membrane].id}`;$('history-note').textContent='Kumulierte Moleküle je Stoff seit Start. Positiv: innen → außen; negativ: außen → innen. Live-Lücken sind fehlende Anzeigebilder.';}else{$('history-title').textContent=`Konzentration · ${d.id}`;$('history-note').textContent=`Domainmittel in ${fieldUnit(run)} · ${d.mode==='mixed'?'gut durchmischt':'räumlich; lokale Sensorwerte können abweichen'}${liveActive?' · Lücken sind fehlende Anzeigebilder':''}.`;}}
   else $('history-title').textContent='Ankunft, Verarbeitung, Rückkopplung.';
   drawScene(); drawHistory(); updateSimulationInfo();
 }
@@ -495,24 +495,26 @@ function drawHistory() {
   const left = 27, right = width - 8, top = 8, bottom = height - 24;
   const first = run.frames[0].tick, last = run.frames.at(-1).tick;
   const fields=hasFields(run);
-  const values=summary=>fields?summary.domains[fieldView.domain]:summary.totals.map(t=>t.free);
-  const max = Math.max(fields?1e-12:2,series.reduce((limit, s) => values(s).reduce((a,b)=>Math.max(a,b),limit), 0)*(fields?1.05:1));
-  const x = tick => left + (tick - first) / Math.max(1, last - first) * (right - left), y = value => bottom - value / max * (bottom - top);
+  const exportHistory=fields&&fieldView.historyMode==='export';
+  const values=series.map((summary,i)=>exportHistory?run.frames[i].field_state.membrane_net[fieldView.membrane].map(q=>q/run.manifest.field_layout.quanta_per_molecule):fields?summary.domains[fieldView.domain]:summary.totals.map(t=>t.free));
+  const max = Math.max(fields?1e-12:2,values.reduce((limit, s) => s.reduce((a,b)=>Math.max(a,b),limit), 0)*(fields?1.05:1));
+  const min=exportHistory?Math.min(0,...values.map(s=>Math.min(...s)))*1.05:0;
+  const x = tick => left + (tick - first) / Math.max(1, last - first) * (right - left), y = value => bottom - (value-min) / (max-min) * (bottom - top);
   ctx.font = '8px "Segoe UI", Arial'; ctx.textAlign = 'right';
   for (let i = 0; i <= 2; i++) {
-    const value = max * i / 2; ctx.strokeStyle = '#edf1f2'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(left, y(value)); ctx.lineTo(right, y(value)); ctx.stroke();
+    const value = min+(max-min) * i / 2; ctx.strokeStyle = '#edf1f2'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(left, y(value)); ctx.lineTo(right, y(value)); ctx.stroke();
     ctx.fillStyle = '#a0afb4'; ctx.fillText(fields?detailFormat(value):String(Math.round(value)), left - 10, y(value) + 3);
   }
   (fields?run.manifest.field_layout.fields.map(f=>run.model.species[f.species]):run.model.species).forEach((name, species) => {
     ctx.strokeStyle = speciesColor(name, species, plotPalette); ctx.lineWidth = 1.6; ctx.beginPath();
     run.frames.forEach((frame, i) => {
-      const px = x(frame.tick), py = y(values(series[i])[species]);
+      const px = x(frame.tick), py = y(values[i][species]);
       if (i === 0 || (liveActive && frame.tick > run.frames[i - 1].tick + 1)) ctx.moveTo(px, py);
-      else { ctx.lineTo(px, y(values(series[i - 1])[species])); ctx.lineTo(px, py); }
+      else { ctx.lineTo(px, y(values[i-1][species])); ctx.lineTo(px, py); }
     }); ctx.stroke();
     if (liveActive) {
       ctx.fillStyle = speciesColor(name, species, plotPalette);
-      run.frames.forEach((frame, i) => { ctx.beginPath(); ctx.arc(x(frame.tick), y(values(series[i])[species]), 1.5, 0, 2 * Math.PI); ctx.fill(); });
+      run.frames.forEach((frame, i) => { ctx.beginPath(); ctx.arc(x(frame.tick), y(values[i][species]), 1.5, 0, 2 * Math.PI); ctx.fill(); });
     }
   });
   ctx.strokeStyle = '#356a6960'; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x(run.frames[frameIndex].tick), top); ctx.lineTo(x(run.frames[frameIndex].tick), bottom); ctx.stroke(); ctx.setLineDash([]);

@@ -84,7 +84,9 @@
     <details id="field-panel" class="simulation-info" hidden>
       <summary><strong>Stoffräume, Sensoren &amp; Membranen</strong><span id="field-panel-summary"></span><span class="info-toggle" aria-hidden="true">+</span></summary>
       <div class="simulation-info-content">
+        <label class="field-domain-label">Verlauf <select id="field-history"><option value="concentration">Konzentration im Stoffraum</option><option value="export">Kumulierter Membranexport</option></select></label>
         <label class="field-domain-label">Raum für den Konzentrationsverlauf <select id="field-domain"></select></label>
+        <label class="field-domain-label">Membran für den Exportverlauf <select id="field-membrane"></select></label>
         <p>Produzenten und Sensoren im selben Raum teilen sich die Stoffe. „Gemischt“ bedeutet überall gleiche Konzentration; „räumlich“ zeigt lokale Werte. Die zugänglichen Volumina kommen aus dem Kern und zählen Organellen nicht doppelt.</p>
         <div class="info-table-wrap"><table class="info-table"><thead><tr><th>Stoffraum</th><th>Volumen (µm³)</th><th id="field-amount-heading">Freie Moleküle</th><th id="field-concentration-heading">Konzentration</th></tr></thead><tbody id="field-domain-values"></tbody></table></div>
         <h3>Konzentrationssensoren für den gewählten Stoff</h3><div id="field-sensors" class="field-sensors"></div>

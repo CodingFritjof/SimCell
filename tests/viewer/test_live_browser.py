@@ -93,6 +93,12 @@ class LiveBrowser(unittest.TestCase):
             self.assertAlmostEqual(float(actual.replace('.','').replace(',','.')),expected,delta=1e-4)
         self.assertEqual(self.page.locator("#balance-status").inner_text(),"Ausgeglichen")
         self.assertIn("Konzentration",self.page.locator("#history-title").inner_text())
+        self.page.locator("#field-history").select_option("export")
+        self.assertIn("Nettoexport",self.page.locator("#history-title").inner_text())
+        net=before["state"]["field_state"]["membrane_net"][0][0]/1e6
+        actual=self.page.locator("#field-membranes tr").first.locator("td").nth(1).inner_text()
+        self.assertEqual(float(actual.replace('.','').replace(',','.')),net)
+        self.page.locator("#field-history").select_option("concentration")
         self.page.locator("#field-auto").check();self.page.locator("#field-visible").uncheck();self.page.locator("#field-visible").check()
         self.assertIn("automatische",self.page.locator("#field-scale-label").inner_text())
         self.assertEqual(self.bridge.request({"op":"status"})["state"],before["state"])

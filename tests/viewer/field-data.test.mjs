@@ -17,7 +17,7 @@ test('complete hand-calculated membrane states decode with exact quantum balance
 });
 
 test('mixed domains render uniformly across their native voxels and slices are bounded', () => {
-  const run=structuredClone(hand),l=run.manifest.field_layout;l.shape=[4,1,1];l.voxel_node=[0,0,1,1];l.voxel_domain=[0,0,1,1];
+  const run=structuredClone(hand),l=run.manifest.field_layout;l.shape=[4,1,1];l.spacing[0]=.5;l.voxel_node=[0,0,1,1];l.voxel_domain=[0,0,1,1];
   validateRun(run);assert.deepEqual(fieldSlice(run,run.frames[1],0,0).values,[.75,.75,.25,.25]);
   assert.throws(()=>fieldSlice(run,run.frames[1],0,1));
   assert.throws(()=>fieldSlice(run,run.frames[1],2,0));
@@ -34,7 +34,10 @@ test('malformed field state and geometry are rejected while a one-quantum imbala
   for(const mutate of [r=>r.frames[1].field_state.amounts[0][0]=-.1,r=>r.frames[1].field_state.residuals[0][0]=1,
     r=>r.manifest.field_layout.voxel_node[0]=99,r=>r.manifest.field_layout.node_volume_um3[0]=0,
     r=>r.frames[1].field_state.amounts[0][0]=.5,r=>r.manifest.field_layout.quanta_per_molecule=1,
-    r=>r.manifest.field_layout.domains[0].nodes.push(1),r=>r.manifest.field_layout.concentration_factor=602.214076]) {
+    r=>r.manifest.field_layout.domains[0].nodes.push(1),r=>r.manifest.field_layout.concentration_factor=602.214076,
+    r=>delete r.manifest.field_layout.spacing,r=>r.manifest.field_layout.membranes[0].permeability=null,
+    r=>r.manifest.field_layout.membranes[0].face_normal=null,r=>r.model.compartments[0].domain='missing',
+    r=>r.frames[0].sensors.push({id:'broken',compartment:0,field:0,value:1,passed:true})]) {
     const r=structuredClone(hand);mutate(r);assert.throws(()=>validateRun(r));
   }
   const r=structuredClone(hand);r.frames[1].field_state.amounts[0][0]++;

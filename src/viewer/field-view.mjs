@@ -4,11 +4,12 @@ const $=id=>document.getElementById(id);
 const pretty=n=>n.toLocaleString('de-DE',{maximumSignificantDigits:5});
 function node(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;}
 export function createFieldView({onChange,translate,color}) {
-  let run,frame,previous,slice,field=0,domain=0,z=0,max=1,automatic=false,visible=true;
-  const controls=['field-species','field-domain','field-z','field-visible','field-max','field-auto'];
+  let run,frame,previous,slice,field=0,domain=0,z=0,max=1,automatic=false,visible=true,historyMode='concentration',membrane=0;
+  const controls=['field-species','field-domain','field-z','field-visible','field-max','field-auto','field-history','field-membrane'];
   for(const id of controls) $(id).addEventListener('change',()=>{
     const oldField=field;field=Number($('field-species').value);domain=Number($('field-domain').value);z=Number($('field-z').value);
     visible=$('field-visible').checked;automatic=$('field-auto').checked;
+    historyMode=$('field-history').value;membrane=Number($('field-membrane').value);
     if(oldField!==field){max=run.manifest.field_layout.fields[field].display_max;$('field-max').value=String(max);}
     else if(!automatic){const value=Number($('field-max').value);if(Number.isFinite(value)&&value>0)max=value;else $('field-max').value=String(max);}
     onChange();
@@ -19,6 +20,8 @@ export function createFieldView({onChange,translate,color}) {
     document.querySelector('.simulation-grid').classList.toggle('field-model',active);
     if(!active)return;
     const l=run.manifest.field_layout;field=0;z=Math.floor(l.shape[2]/2);domain=l.domains.findIndex(d=>d.id==='cytosol');if(domain<0)domain=0;
+    historyMode='concentration';membrane=0;$('field-history').value=historyMode;$('field-history').options[1].disabled=!l.membranes.length;
+    $('field-membrane').replaceChildren();l.membranes.forEach((m,i)=>{const option=node('option',m.id);option.value=String(i);$('field-membrane').append(option);});$('field-membrane').disabled=!l.membranes.length;
     max=l.fields[0].display_max;automatic=false;visible=true;
     $('field-species').replaceChildren();l.fields.forEach((f,i)=>{const option=node('option',translate(run.model.species[f.species]));option.value=String(i);$('field-species').append(option);});
     $('field-domain').replaceChildren();l.domains.forEach((d,i)=>{const option=node('option',`${d.id} · ${d.mode==='mixed'?'gemischt':'räumlich'}`);option.value=String(i);$('field-domain').append(option);});
@@ -71,5 +74,5 @@ export function createFieldView({onChange,translate,color}) {
       const ux=(b[0]-a[0])/length,uy=(b[1]-a[1])/length,end=[a[0]+ux*17,a[1]+uy*17];ctx.strokeStyle='#e3f7d8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(a[0]-ux*8,a[1]-uy*8);ctx.lineTo(...end);ctx.stroke();ctx.beginPath();ctx.moveTo(end[0]-ux*6-uy*4,end[1]-uy*6+ux*4);ctx.lineTo(...end);ctx.lineTo(end[0]-ux*6+uy*4,end[1]-uy*6-ux*4);ctx.stroke();ctx.fillStyle='#e3f7d8';ctx.font='9px "Segoe UI", Arial';ctx.fillText(`${pretty(rate)} /s`,a[0]+8,a[1]-10);
     });
   }
-  return {load,refresh,draw,inSlice,get domain(){return domain;},get field(){return field;},get z(){return z;}};
+  return {load,refresh,draw,inSlice,get domain(){return domain;},get field(){return field;},get z(){return z;},get historyMode(){return historyMode;},get membrane(){return membrane;}};
 }
