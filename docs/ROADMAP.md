@@ -1,6 +1,15 @@
 # Umsetzungsfolge
 
-Stand: 26.11.2026 | Noch keine Umsetzungstermine zugesagt
+Stand: 02.12.2026. Der ursprüngliche Meilensteinplan folgt unten. Geliefert sind
+der eigenständige C++-Kern, Referenzmodelle, Checkpoints, Live-Steuerung/Zurückspulen
+und die 2D-Anzeige. [PR #45](https://github.com/CodingFritjof/SimCell/pull/45)
+ergänzt gemeinsame Pools, räumliche Felder, Membranen und das sekretorische
+Funktionsmodell. [Aktueller Vertrag](CONCENTRATION_KERNEL.md) und
+[Ticketnachweise](CONCENTRATION_BACKLOG.md).
+
+Externe Adaptervergleiche (#21), RabbitMQ-Worker (#22), freie 3D-Geometrie und
+größere Streaming-Ergebnisse bleiben weitere Arbeit. Die früher als spätere
+Erweiterungen genannten Checkpoints und die steuernde Oberfläche sind bereits da.
 
 ## Meilenstein 1: Semantik und Referenzmodell
 

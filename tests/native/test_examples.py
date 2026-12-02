@@ -103,7 +103,7 @@ class ExampleWorkloads(unittest.TestCase):
         run = json.loads((directory / "sample-run.json").read_text(encoding="utf-8"))
         self.assertEqual(len(run["model"]["compartments"]), 8)
         self.assertEqual([frame["tick"] for frame in run["frames"]], [0, 10, 20])
-        for module in ["viewer.mjs", "run-data.mjs", "model-editor.mjs", "simulation-info.mjs"]:
+        for module in ["viewer.mjs", "run-data.mjs", "model-editor.mjs", "simulation-info.mjs", "field-data.mjs", "field-view.mjs"]:
             self.assertEqual((directory / module).read_bytes(), (ROOT / "src/viewer" / module).read_bytes())
 
     def test_catalog_is_read_only_allowlisted_and_loaded_models_are_native_validated(self):
@@ -117,7 +117,7 @@ class ExampleWorkloads(unittest.TestCase):
                         listing = json.load(response)
                     self.assertEqual(listing["initial_example_id"], "medium")
                     self.assertEqual(listing["initial_model_hash"], before["manifest"]["model_hash"])
-                    self.assertEqual([x["id"] for x in listing["examples"]], ["simple", "medium", "complex"])
+                    self.assertEqual([x["id"] for x in listing["examples"]], ["simple", "medium", "complex", "shared", "spatial", "secretory"])
                     with urlopen(url + "/complex", timeout=5) as response:
                         model = json.load(response)
                     self.assertEqual(bridge.request({"op": "status"})["state"], before["state"])

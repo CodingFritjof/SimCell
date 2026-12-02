@@ -79,6 +79,92 @@ class LiveBrowser(unittest.TestCase):
         self.page.wait_for_selector("#compartment-dialog[open]")
         self.assertIn(self.bridge.request({"op": "status"})["session"]["status"], ["ready", "paused", "stopped"])
 
+    def test_v2_shared_rooms_match_native_concentrations_and_display_controls_are_read_only(self):
+        self.example("shared",5);self.step_native(200)
+        before=self.bridge.request({"op":"status"});commands=[]
+        self.page.on("request",lambda r:commands.append(r.url) if r.method=="POST" else None)
+        self.page.locator("#field-panel > summary").click()
+        self.page.wait_for_selector("#field-domain-values tr")
+        self.assertEqual(self.page.locator("#field-domain-values tr").count(),2)
+        layout=before["manifest"]["field_layout"]
+        for i,d in enumerate(layout["domains"]):
+            expected=sum(before["state"]["field_state"]["amounts"][0][n] for n in d["nodes"])/1e6/d["volume_um3"]
+            actual=self.page.locator("#field-domain-values tr").nth(i).locator("td").nth(2).inner_text()
+            self.assertAlmostEqual(float(actual.replace('.','').replace(',','.')),expected,delta=1e-4)
+        self.assertEqual(self.page.locator("#balance-status").inner_text(),"Ausgeglichen")
+        self.assertIn("Konzentration",self.page.locator("#history-title").inner_text())
+        self.page.locator("#field-history").select_option("export")
+        self.assertIn("Nettoexport",self.page.locator("#history-title").inner_text())
+        net=before["state"]["field_state"]["membrane_net"][0][0]/1e6
+        actual=self.page.locator("#field-membranes tr").first.locator("td").nth(1).inner_text()
+        self.assertEqual(float(actual.replace('.','').replace(',','.')),net)
+        self.page.locator("#field-history").select_option("concentration")
+        self.page.locator("#field-auto").check();self.page.locator("#field-visible").uncheck();self.page.locator("#field-visible").check()
+        self.assertIn("automatische",self.page.locator("#field-scale-label").inner_text())
+        self.assertEqual(self.bridge.request({"op":"status"})["state"],before["state"])
+        self.assertEqual(commands,[])
+        if OPTIONS.screenshots:self.page.screenshot(path=str(OPTIONS.screenshots/"fields-shared-desktop.png"),full_page=True)
+
+    def test_v2_field_dose_changes_shared_concentration_without_reset(self):
+        self.example("shared",5);self.step_native(20);self.open_compartment("P1")
+        self.page.locator('input[data-domain="cytosol"][data-field-species="protein"]').fill("2")
+        self.page.locator("#compartment-apply-dose").click()
+        self.page.wait_for_function("document.getElementById('compartment-dose-result').textContent.includes('übernommen')")
+        native=self.bridge.request({"op":"status"});l=native["manifest"]["field_layout"];d=next(d for d in l["domains"] if d["id"]=="cytosol")
+        actual=sum(native["state"]["field_state"]["amounts"][0][n] for n in d["nodes"])/1e6/d["volume_um3"]
+        self.assertEqual(actual,2);self.assertEqual(native["state"]["tick"],20)
+        self.assertGreater(native["state"]["field_state"]["external_in"][0],0)
+        self.page.locator("#done-compartment").click();self.page.locator("#next").click();self.wait_tick(21)
+        self.assertEqual(self.page.get_by_role("button",name="Kompartiment P1 bearbeiten",exact=True).locator(".module-status").inner_text(),"gehemmt")
+        self.assertEqual(self.page.locator("#example-model").input_value(),"shared")
+
+    def test_v2_domain_geometry_modes_initial_amounts_and_membrane_parameters_reach_native_model(self):
+        self.example("shared",5);self.step_native(30);self.open_compartment("P1")
+        def f(key):return self.page.locator(f'[data-field="{key}"]')
+        f("domains/0/initial/0/amount").fill("320")
+        self.page.get_by_text("Position und Volumen",exact=True).click()
+        for key,value in [("min/0","-12"),("max/0","8"),("min/1","-8"),("max/1","8")]:f("domains/0/"+key).fill(value)
+        f("domains/0/mode").select_option("spatial")
+        self.page.get_by_text("Aktivierung und Hemmung",exact=True).click();f("rules/0/concentrations/0/min").fill("1.5")
+        self.page.get_by_text("Ausgehender Transport",exact=True).click();f("fields/0/diffusion_um2_s").fill("2");f("membranes/0/permeability/0/um_s").fill("0.03")
+        self.page.locator("#compartment-apply-model").click()
+        self.page.wait_for_function("document.getElementById('compartment-note').textContent.startsWith('Modell übernommen')")
+        value=self.bridge.request({"op":"status"});layout=value["manifest"]["field_layout"];domain=layout["domains"][0]
+        self.assertEqual(value["state"]["tick"],0);self.assertEqual(domain["volume_um3"],640);self.assertEqual(domain["mode"],"spatial")
+        self.assertEqual(sum(value["state"]["field_state"]["amounts"][0][n] for n in domain["nodes"]),320000000)
+        self.assertEqual(value["model"]["rules"][0]["concentrations"][0]["min"],1.5)
+        self.assertEqual(value["model"]["membranes"][0]["permeability"][0]["um_s"],.03)
+        self.assertIn("640",self.page.locator("#compartment-domain-note").inner_text())
+        self.page.locator("#done-compartment").click();self.assertEqual(self.page.locator("#example-model").input_value(),"custom")
+
+    def test_v2_invalid_geometry_keeps_the_complete_paused_state(self):
+        self.example("shared",5);self.step_native(20);self.open_compartment("P1")
+        before=self.bridge.request({"op":"status"})
+        self.page.get_by_text("Position und Volumen",exact=True).click()
+        self.page.locator('[data-field="domains/0/min/0"]').fill("-7.5")
+        self.page.locator("#compartment-apply-model").click();self.page.wait_for_selector("#compartment-error:not([hidden])")
+        self.assertIn("Gitterkanten",self.page.locator("#compartment-error").inner_text())
+        self.assertEqual(self.bridge.request({"op":"status"})["state"],before["state"])
+
+    def test_v2_spatial_slice_changes_actual_pixels_and_mobile_fits(self):
+        self.example("spatial",5)
+        value=self.bridge.request({"op":"status"});model=value["model"];model["field_grid"]["shape"][2]=2
+        for seed in model["field_seeds"]:
+            if seed["species"]=="tracer":seed["position"]=[-6.5,1.5,.5]
+        self.assertTrue(self.bridge.request({"op":"model","model":model})["ok"])
+        self.page.wait_for_function("document.getElementById('field-z').max==='1'")
+        self.page.locator("#field-species").select_option("1")
+        def pixel():
+            return self.page.locator("#scene").evaluate("e=>{const b=e.getBoundingClientRect(),s=Math.min((b.width-70)/24,(b.height-70)/16);return e.getContext('2d').getImageData(Math.round(b.width/2-6.5*s),Math.round(b.height/2-1.5*s),1,1).data[0]}")
+        upper=pixel()
+        self.page.locator("#field-z").evaluate("e=>{e.value=0;e.dispatchEvent(new Event('change'))}")
+        self.assertGreater(upper,pixel()+40)
+        self.page.set_viewport_size({"width":390,"height":844})
+        self.page.locator("#field-panel > summary").click()
+        self.assertFalse(self.page.evaluate("document.documentElement.scrollWidth>innerWidth"))
+        self.assertEqual(self.bridge.request({"op":"status"})["state"]["tick"],0)
+        if OPTIONS.screenshots:self.page.screenshot(path=str(OPTIONS.screenshots/"fields-spatial-mobile.png"),full_page=True)
+
     def test_simulation_info_reports_native_balances_and_filters_diffusion_without_commands(self):
         self.example("medium", 8); self.step_native(120)
         before = self.bridge.request({"op": "status"})

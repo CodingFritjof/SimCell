@@ -132,8 +132,7 @@ Json LiveSession::command(const Json& command) {
         require(values.is_array() && !values.empty() && values.size() <= 256, "input batch must contain 1..256 deltas");
         std::vector<Input> inputs;
         for (const auto& value : values) {
-            fields(value, {"place", "delta"});
-            inputs.push_back({value.at("place").get<std::string>(), integer(value.at("delta"), "input delta")});
+            inputs.push_back(parse_input(value));
         }
         Runtime candidate = runtime_; candidate.apply_inputs(inputs); candidate.check_invariants();
         require(next_change_ < max_integer, "input journal ID budget exhausted");

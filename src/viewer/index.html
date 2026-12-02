@@ -38,13 +38,22 @@
 
     <section class="metrics" aria-label="Aktueller Simulationszustand">
       <div class="metric"><span class="metric-label">SIMULATIONSZEIT</span><div><strong id="sim-time">0,00</strong><span class="metric-unit">Sekunden</span></div><span class="metric-note" id="tick-label">Lauf wird geladen …</span></div>
-      <div class="metric"><span class="metric-label">MOLEKÜLE UNTERWEGS</span><div><strong id="transit-count">—</strong><span class="metric-unit">im Transport</span></div><span class="metric-note">Positionen aus dem Simulationskern</span></div>
+      <div class="metric"><span id="transport-metric-label" class="metric-label">MOLEKÜLE UNTERWEGS</span><div><strong id="transit-count">—</strong><span id="transport-unit" class="metric-unit">im Transport</span></div><span id="transport-note" class="metric-note">Positionen aus dem Simulationskern</span></div>
       <div class="metric"><span class="metric-label">STOFFBILANZ</span><div class="balance-value"><span id="balance-icon" aria-hidden="true">✓</span><strong id="balance-status">Wird geprüft</strong></div><span class="metric-note">Freie, reagierende und reisende Mengen</span></div>
     </section>
 
     <div class="simulation-grid">
       <section class="scene-panel" aria-labelledby="scene-title">
         <div class="scene-heading"><div><span class="scene-kicker">RÄUMLICHE ANSICHT</span><h2 id="scene-title">Drei Kompartimente</h2></div><span class="projection-badge">2D · x/y</span></div>
+        <div id="field-toolbar" class="field-toolbar" hidden>
+          <label>Stoff <select id="field-species"></select></label>
+          <label>Schnitt z <input id="field-z" type="range" min="0" max="0" value="0"><span id="field-z-value"></span></label>
+          <label class="field-check"><input id="field-visible" type="checkbox" checked> Farbkarte</label>
+          <label>Skalenmaximum <input id="field-max" type="number" min="0.000001" step="any" value="1"></label>
+          <label class="field-check"><input id="field-auto" type="checkbox"> Automatisch</label>
+          <div class="field-scale"><i id="field-gradient"></i><span id="field-scale-label"></span></div>
+          <p id="field-map-note"></p>
+        </div>
         <div class="canvas-wrap"><canvas id="scene" role="img" aria-label="Kompartimente, native Teilchenpositionen und gerichtete Transportwege. Die Mengen stehen in der Zustandsliste daneben."></canvas></div>
         <div class="scene-footer"><span><i class="record-dot"></i> <span id="record-label">Native Aufzeichnung</span></span><span id="particle-note">Punkte sind Transportpakete</span><button id="show-simulation-info" type="button">Was sind die Punkte?</button></div>
       </section>
@@ -72,13 +81,28 @@
       <p id="live-history-note" class="chart-note" hidden></p>
     </section>
 
+    <details id="field-panel" class="simulation-info" hidden>
+      <summary><strong>Stoffräume, Sensoren &amp; Membranen</strong><span id="field-panel-summary"></span><span class="info-toggle" aria-hidden="true">+</span></summary>
+      <div class="simulation-info-content">
+        <label class="field-domain-label">Verlauf <select id="field-history"><option value="concentration">Konzentration im Stoffraum</option><option value="export">Kumulierter Membranexport</option></select></label>
+        <label class="field-domain-label">Raum für den Konzentrationsverlauf <select id="field-domain"></select></label>
+        <label class="field-domain-label">Membran für den Exportverlauf <select id="field-membrane"></select></label>
+        <p>Produzenten und Sensoren im selben Raum teilen sich die Stoffe. „Gemischt“ bedeutet überall gleiche Konzentration; „räumlich“ zeigt lokale Werte. Die zugänglichen Volumina kommen aus dem Kern und zählen Organellen nicht doppelt.</p>
+        <div class="info-table-wrap"><table class="info-table"><thead><tr><th>Stoffraum</th><th>Volumen (µm³)</th><th id="field-amount-heading">Freie Moleküle</th><th id="field-concentration-heading">Konzentration</th></tr></thead><tbody id="field-domain-values"></tbody></table></div>
+        <h3>Konzentrationssensoren für den gewählten Stoff</h3><div id="field-sensors" class="field-sensors"></div>
+        <p class="info-note">„Erfüllt“ bezeichnet diese einzelne Konzentrationsbedingung. Weitere PN-/L-Bedingungen können die Ausführung begrenzen.</p>
+        <h3>Membranen für den gewählten Stoff</h3><div class="info-table-wrap"><table class="info-table"><thead><tr><th>Membran</th><th>P (µm/s)</th><th>Netto seit Start (Moleküle)</th><th>Ø Moleküle/s*</th></tr></thead><tbody id="field-membranes"></tbody></table></div>
+        <p class="info-note">Positiv: innen → außen; negativ: außen → innen. *Mittel zwischen zwei empfangenen Zuständen, kein momentaner Einzel-Fluss. Die Pfeile markieren den Nettofluss symbolisch an einer repräsentativen Membranstelle. Explizite Vesikeltransporte werden bei Ankunft gebucht.</p>
+      </div>
+    </details>
+
     <details id="simulation-info" class="simulation-info">
       <summary><strong>Was passiert in dieser Simulation?</strong><span id="simulation-info-summary"></span><span class="info-toggle" aria-hidden="true">+</span></summary>
       <div class="simulation-info-content">
-        <p>Die Kreise sind Kompartimente mit eigenen Mengenpools. Petri-Netz-Reaktionen verarbeiten freie Moleküle; L-Module steuern ihre Freigabe und reagieren auf Mengen. Die Kreisgröße stellt kein physikalisches Volumen dar.</p>
-        <p><strong>Die Punkte sind unterwegs:</strong> Auf gerichteten Wegen trägt ein Punkt ein Paket mit einem oder mehreren Molekülen. Bei Diffusion steht jeder Punkt für ein Molekül, das zufällig im 3D-Modellraum wandert. Seine Farbe bezeichnet den Stoff. Punkt anklicken oder unten ein Paket auswählen, um Herkunft, Ziel und Position zu sehen.</p>
+        <p id="mechanism-note">Die Kreise sind Kompartimente mit eigenen Mengenpools. Petri-Netz-Reaktionen verarbeiten freie Moleküle; L-Module steuern ihre Freigabe und reagieren auf Mengen. Die Kreisgröße stellt kein physikalisches Volumen dar.</p>
+        <p id="point-explanation"><strong>Die Punkte sind unterwegs:</strong> Auf gerichteten Wegen trägt ein Punkt ein Paket mit einem oder mehreren Molekülen. Bei Diffusion steht jeder Punkt für ein Molekül, das zufällig im 3D-Modellraum wandert. Seine Farbe bezeichnet den Stoff. Punkt anklicken oder unten ein Paket auswählen, um Herkunft, Ziel und Position zu sehen.</p>
         <p id="diffusion-explanation"></p>
-        <p class="info-limit">Die Darstellung zeigt x/y; die Ankunft wird auch mit z geprüft. Bisher gibt es keine Zellmembran und kein gemeinsames Konzentrationsfeld. Schwellwerte lesen Molekülzahlen in einzelnen Pools; das Volumen ist ein Metadatum.</p>
+        <p id="model-limits-note" class="info-limit">Die Darstellung zeigt x/y; die Ankunft wird auch mit z geprüft. Bisher gibt es keine Zellmembran und kein gemeinsames Konzentrationsfeld. Schwellwerte lesen Molekülzahlen in einzelnen Pools; das Volumen ist ein Metadatum.</p>
         <div id="simulation-facts" class="simulation-facts"></div>
         <h3>Wo sind die Moleküle gerade?</h3>
         <div class="info-table-wrap"><table class="info-table"><thead><tr><th scope="col">Stoff</th><th scope="col">Frei</th><th scope="col">In Reaktion</th><th scope="col">Unterwegs</th><th scope="col">Gesamt</th></tr></thead><tbody id="simulation-amounts"></tbody></table></div>
@@ -110,10 +134,12 @@
   <dialog id="compartment-dialog" aria-labelledby="compartment-title" aria-describedby="compartment-note">
     <div class="dialog-header"><div><p class="eyebrow">KOMPARTIMENT BEARBEITEN</p><h2 id="compartment-title"></h2></div><button id="close-compartment" class="icon-button" aria-label="Dialog schließen">×</button></div>
     <p id="compartment-note" class="dialog-note">Der Kern ist pausiert. Änderungen gelten nur für diesen Lauf.</p>
+    <p id="compartment-domain-note" class="dialog-note" hidden></p>
     <p id="compartment-error" role="alert" hidden></p>
     <form id="compartment-dose-form">
-      <h3>Aktuelle freie Mengen</h3><p class="dialog-note">Absolute Molekülzahlen. Reagierende und reisende Mengen bleiben erhalten.</p>
+      <h3>Aktuelle freie Mengen</h3><p id="compartment-dose-note" class="dialog-note">Absolute Molekülzahlen. Reagierende und reisende Mengen bleiben erhalten.</p>
       <div id="compartment-pools" class="field-grid"></div>
+      <div id="compartment-field-pools" class="field-grid" hidden></div>
       <button id="compartment-apply-dose" class="edit-button" type="submit">Aktuelle Mengen übernehmen</button>
       <p id="compartment-dose-result" role="status" class="dialog-note"></p>
     </form>
@@ -122,7 +148,7 @@
       <details class="parameter-section" open><summary>Anfangsmengen</summary><div id="fields-initial" class="field-grid"></div></details>
       <details class="parameter-section"><summary>Reaktionszeiten</summary><div id="fields-reactions" class="field-grid"></div></details>
       <details class="parameter-section"><summary>Aktivierung und Hemmung</summary><p class="dialog-note">„Mindestens“ aktiviert ab der Schwelle; „unter“ sperrt ab der Schwelle. Vorhandene Kanten und Regeln.</p><div id="fields-guards" class="field-grid"></div></details>
-      <details class="parameter-section"><summary>Position und Volumen</summary><p class="dialog-note">Die Ansicht zeigt x/y. Der Transport nutzt auch z. Volumen ist derzeit ein Metadatum und ändert keine Reaktionsraten.</p><div id="fields-space" class="field-grid"></div></details>
+      <details class="parameter-section"><summary>Position und Volumen</summary><p id="compartment-space-note" class="dialog-note">Die Ansicht zeigt x/y. Der Transport nutzt auch z. Volumen ist derzeit ein Metadatum und ändert keine Reaktionsraten.</p><div id="fields-space" class="field-grid"></div></details>
       <details class="parameter-section"><summary>Ausgehender Transport</summary><div id="fields-transport" class="field-grid"></div></details>
       <button id="compartment-apply-model" class="edit-button" type="submit">Parameter übernehmen · Lauf zurücksetzen</button>
     </form>

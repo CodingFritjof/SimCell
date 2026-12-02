@@ -87,6 +87,21 @@ class ViewerBrowser(unittest.TestCase):
         self.assertFalse(self.page.evaluate("document.documentElement.scrollWidth > innerWidth"))
         self.assertEqual(len(self.requests), requests)
 
+    def test_native_field_hand_reference_imports_and_only_changes_the_observer(self):
+        self.page.locator("#import-file").set_input_files(str(ROOT/"tests/reference/field-transport-hand.json"))
+        self.page.wait_for_selector("#field-toolbar:not([hidden])")
+        self.page.locator("#next").click()
+        self.page.locator("#field-panel > summary").click()
+        self.page.wait_for_selector("#field-domain-values tr")
+        self.assertEqual(self.page.locator("#balance-status").inner_text(),"Ausgeglichen")
+        self.assertIn("0,75",self.page.locator("#field-domain-values").inner_text())
+        self.assertIn("0,25",self.page.locator("#field-domain-values").inner_text())
+        requests=len(self.requests)
+        self.page.locator("#field-species").select_option("1");self.page.locator("#field-auto").check()
+        self.page.set_viewport_size({"width":390,"height":844})
+        self.assertFalse(self.page.evaluate("document.documentElement.scrollWidth>innerWidth"))
+        self.assertEqual(len(self.requests),requests)
+
     def test_play_pause_step_and_seek_only_read_the_export(self):
         request_count = len(self.requests)
         self.page.locator("#next").click()

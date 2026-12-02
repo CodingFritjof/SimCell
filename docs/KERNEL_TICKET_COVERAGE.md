@@ -62,7 +62,7 @@ Es gibt keine grünen Platzhalter für noch nicht gelieferte Worker-/Solverfunkt
 | [T11 #12](https://github.com/CodingFritjof/SimCell/issues/12) | Headless/fein/grob aufgezeichnete Läufe haben denselben vollständigen Endzustand; Observer verändert Zustände nicht; Abspielen/Tempo erzeugen keine weiteren Netzwerkanfragen | RabbitMQ-Redelivery, Replay, Idempotenz/Fencing, langsame Live-Abonnenten |
 | [T12 #13](https://github.com/CodingFritjof/SimCell/issues/13) | Manifest mit Modell/Revision/Compiler/System/Build/Zeit/Seed, überprüfte Handzustände mit Herkunft, Linux Debug/Release und Windows Release in CI | Freigabe weiterer Plattformen, kryptografische Artefaktnachweise und ggf. erweiterte Float-Profile |
 
-## Ausführbare Prüfpfade
+## Ausführbare Prüfpfade der v1-Erstlieferung
 
 | Pfad | Umfang |
 | --- | --- |
@@ -83,3 +83,13 @@ vergleichen Wiederholungs-/Fortsetzungstests innerhalb derselben Engineumgebung 
 statistische Tests verwenden feste, vorab angegebene Grenzen: 5 % für 8192 freie
 Teilchen gegen 6Dt, 7 % für je 4096 Teilchen bei dt und dt/2. Die Box-Muller-Math-
 Funktionen begründen kein universelles Bitgleichheitsversprechen über fremde Math-Runtimes.
+
+## Konzentrationsausbau vom 02.12.2026
+
+[Epic #31](https://github.com/CodingFritjof/SimCell/issues/31) ergänzt vier zuerst
+angelegte Testtickets und neun Implementierungstickets. [PR #45](https://github.com/CodingFritjof/SimCell/pull/45)
+liefert gemeinsame Stoffräume, Feldsolver, Membranen, PN-/L-Kopplung, Feld-Replay,
+Bearbeitung und drei weitere Modelle. Die vollständige aktuelle Zuordnung von
+#32–#44 zu Quellcode, Tests und Messungen steht in [CONCENTRATION_BACKLOG.md](CONCENTRATION_BACKLOG.md).
+V1 und die Basic-Baseline bleiben erhalten. Externe Adapter aus #21 und der weitere
+Umfang der ursprünglichen Tickets werden dadurch nicht pauschal geschlossen.

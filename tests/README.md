@@ -1,5 +1,16 @@
 # Tests für SimCell
 
+## Konzentrationskern v2 seit 02.12.2026
+
+Die [zuerst angelegten Testtickets T13–T16](../docs/CONCENTRATION_BACKLOG.md) werden
+durch 18 native Feldgruppen, 6 Feldprozessfälle und die erweiterten Node-/Browser-
+verträge geprüft. `ctest --test-dir build/native --output-on-failure` enthält alle
+nativen Gruppen und Prozesse. `node --test tests/viewer/*.test.mjs` prüft 19 Verträge;
+die Browserprüfung enthält 19 Live- und 8 Offline-Fälle. Numerische Toleranzen,
+vollständige Handreferenz, Quantenauflösung und gemessene Fehler stehen im
+[v2-Vertrag](../docs/CONCENTRATION_KERNEL.md). Die nachfolgenden Abschnitte halten
+die bisherige v1-/Basic-Abdeckung fest; diese Tests bleiben erhalten.
+
 ## Live-Steuerung seit 01.12.2026
 
 CTest führt zusätzlich 16 echte native Prozess-/Gatewayfälle aus (`native_live`).

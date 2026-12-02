@@ -1,0 +1,343 @@
+{
+  "schema": "simcell.model.v2",
+  "name": "Feld · gemeinsamer Produktions-/Exportregler",
+  "units": {
+    "time": "s",
+    "length": "um",
+    "amount": "molecule",
+    "concentration": "molecule/um3"
+  },
+  "tick_seconds": 0.1,
+  "rewrite_interval": 1,
+  "space": {
+    "min": [
+      -12,
+      -8,
+      -1
+    ],
+    "max": [
+      12,
+      8,
+      1
+    ]
+  },
+  "limits": {
+    "modules": 1000,
+    "particles": 10000
+  },
+  "field_grid": {
+    "shape": [
+      24,
+      16,
+      1
+    ]
+  },
+  "species": [
+    "protein"
+  ],
+  "symbols": [
+    "open",
+    "closed"
+  ],
+  "fields": [
+    {
+      "species": "protein",
+      "diffusion_um2_s": 4,
+      "display_max": 2
+    }
+  ],
+  "domains": [
+    {
+      "id": "outside",
+      "mode": "mixed",
+      "min": [
+        -12,
+        -8,
+        -1
+      ],
+      "max": [
+        12,
+        8,
+        1
+      ],
+      "initial": [
+        {
+          "species": "protein",
+          "amount": 0
+        }
+      ]
+    },
+    {
+      "id": "cytosol",
+      "parent": "outside",
+      "mode": "mixed",
+      "min": [
+        -8,
+        -5,
+        -1
+      ],
+      "max": [
+        8,
+        5,
+        1
+      ],
+      "initial": [
+        {
+          "species": "protein",
+          "amount": 0
+        }
+      ]
+    }
+  ],
+  "membranes": [
+    {
+      "id": "cell_surface",
+      "inside": "cytosol",
+      "outside": "outside",
+      "permeability": [
+        {
+          "species": "protein",
+          "um_s": 0
+        }
+      ]
+    }
+  ],
+  "compartments": [
+    {
+      "id": "P1",
+      "domain": "cytosol",
+      "position": [
+        -5.5,
+        0.5,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "P2",
+      "domain": "cytosol",
+      "position": [
+        -2.5,
+        2.5,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "S",
+      "domain": "cytosol",
+      "position": [
+        3.5,
+        0.5,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "E",
+      "domain": "cytosol",
+      "position": [
+        7.5,
+        0.5,
+        0
+      ],
+      "volume_um3": 1
+    },
+    {
+      "id": "O",
+      "domain": "outside",
+      "position": [
+        10.5,
+        0.5,
+        0
+      ],
+      "volume_um3": 1
+    }
+  ],
+  "places": [],
+  "routes": [],
+  "modules": [
+    {
+      "id": 1,
+      "compartment": "P1",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 2,
+      "compartment": "P2",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    },
+    {
+      "id": 3,
+      "compartment": "S",
+      "symbol": "open",
+      "value": 0,
+      "age": 0
+    }
+  ],
+  "rules": [
+    {
+      "id": "P1.close",
+      "compartment": "P1",
+      "symbol": "open",
+      "concentrations": [
+        {
+          "domain": "cytosol",
+          "species": "protein",
+          "min": 1.2
+        }
+      ],
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ]
+    },
+    {
+      "id": "P1.open",
+      "compartment": "P1",
+      "symbol": "closed",
+      "concentrations": [
+        {
+          "domain": "cytosol",
+          "species": "protein",
+          "max": 0.6
+        }
+      ],
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ]
+    },
+    {
+      "id": "P2.close",
+      "compartment": "P2",
+      "symbol": "open",
+      "concentrations": [
+        {
+          "domain": "cytosol",
+          "species": "protein",
+          "min": 1.2
+        }
+      ],
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ]
+    },
+    {
+      "id": "P2.open",
+      "compartment": "P2",
+      "symbol": "closed",
+      "concentrations": [
+        {
+          "domain": "cytosol",
+          "species": "protein",
+          "max": 0.6
+        }
+      ],
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ]
+    },
+    {
+      "id": "S.close",
+      "compartment": "S",
+      "symbol": "open",
+      "concentrations": [
+        {
+          "domain": "cytosol",
+          "species": "protein",
+          "min": 1.2
+        }
+      ],
+      "successors": [
+        {
+          "symbol": "closed",
+          "age": 0
+        }
+      ]
+    },
+    {
+      "id": "S.open",
+      "compartment": "S",
+      "symbol": "closed",
+      "concentrations": [
+        {
+          "domain": "cytosol",
+          "species": "protein",
+          "max": 0.6
+        }
+      ],
+      "successors": [
+        {
+          "symbol": "open",
+          "age": 0
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "P1.produce",
+      "compartment": "P1",
+      "delay_ticks": 1,
+      "period_ticks": 2,
+      "requires_symbol": "open",
+      "field_outputs": [
+        {
+          "domain": "cytosol",
+          "species": "protein",
+          "weight": 12
+        }
+      ]
+    },
+    {
+      "id": "P2.produce",
+      "compartment": "P2",
+      "delay_ticks": 1,
+      "period_ticks": 2,
+      "requires_symbol": "open",
+      "field_outputs": [
+        {
+          "domain": "cytosol",
+          "species": "protein",
+          "weight": 12
+        }
+      ]
+    },
+    {
+      "id": "E.export",
+      "compartment": "E",
+      "delay_ticks": 1,
+      "period_ticks": 2,
+      "field_inputs": [
+        {
+          "domain": "cytosol",
+          "species": "protein",
+          "weight": 8
+        }
+      ],
+      "field_outputs": [
+        {
+          "domain": "outside",
+          "species": "protein",
+          "weight": 8,
+          "membrane": "cell_surface"
+        }
+      ]
+    }
+  ]
+}

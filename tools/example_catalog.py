@@ -8,7 +8,8 @@ DIRECTORY = Path(__file__).resolve().parents[1] / "examples"
 
 def model_counts(model):
     return {**{key: len(model.get(key, [])) for key in ["compartments", "places", "transitions", "routes", "modules", "rules"]},
-        "initial_molecules": sum(place.get("initial", 0) for place in model["places"]),
+        "initial_molecules": None if model.get("schema") == "simcell.model.v2" else sum(place.get("initial", 0) for place in model["places"]),
+        "domains": len(model.get("domains", [])), "fields": len(model.get("fields", [])),
         "diffusion_routes": sum(route.get("kind") == "diffusion" for route in model.get("routes", []))}
 
 

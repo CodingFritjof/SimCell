@@ -86,8 +86,7 @@ int main(int argc, char** argv) {
             simcell::require(document.is_array(), "input batch must be an array");
             std::vector<simcell::Input> batch;
             for (const auto& input : document) {
-                simcell::require(input.is_object() && input.size() == 2 && input.contains("place") && input.contains("delta"), "invalid input item");
-                batch.push_back({input.at("place").get<std::string>(), simcell::integer(input.at("delta"), "input delta")});
+                batch.push_back(simcell::parse_input(input));
             }
             run.apply_inputs(batch);
         }
@@ -114,6 +113,7 @@ int main(int argc, char** argv) {
         simcell::Json metrics{{"start_tick", start_tick}, {"end_tick", run.tick()}, {"core_seconds", elapsed},
             {"guard_evaluations", stats.guard_evaluations}, {"firings", stats.firings}, {"particle_steps", stats.particle_steps},
             {"final_state_hash", simcell::fingerprint(run.state())}};
+        if(model->spatial) metrics["field_flux_updates"]=stats.field_flux_updates;
         if (record) write_file(options.at("--output"), {{"format", "simcell.run.v1"}, {"manifest", run.manifest()},
             {"model", model->document}, {"frames", frames}, {"metrics", metrics}});
         if (options.contains("--checkpoint")) write_file(options.at("--checkpoint"), run.checkpoint());

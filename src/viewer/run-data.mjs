@@ -1,4 +1,5 @@
 // Observer data contract only. No transition firing, rewriting, RNG or transport solver.
+import {hasFields, validateFieldLayout, validateFieldFrame, summarizeFields, fieldEntries} from './field-data.mjs';
 const demand = (condition, message) => { if (!condition) throw new Error(message); };
 const count = value => Number.isSafeInteger(value) && value >= 0;
 const vector = value => Array.isArray(value) && value.length === 3 && value.every(Number.isFinite);
@@ -9,12 +10,13 @@ const uniqueIds = entries => new Set(entries.map(item => item.id)).size === entr
 export function validateRun(run) {
   demand(run?.format === 'simcell.run.v1', 'Keine SimCell-Aufzeichnung im Format v1.');
   const model = run.model, manifest = run.manifest;
-  demand(model?.schema === 'simcell.model.v1' && typeof model.name === 'string', 'Das Modell fehlt.');
+  demand(['simcell.model.v1', 'simcell.model.v2'].includes(model?.schema) && typeof model.name === 'string', 'Das Modell fehlt.');
   demand(manifest && typeof manifest.engine?.version === 'string' && typeof manifest.model_hash === 'string', 'Das Laufmanifest fehlt.');
   demand(Number.isFinite(manifest.tick_seconds) && manifest.tick_seconds > 0, 'Ungültige Tickdauer.');
-  demand(['discrete-ticks-v1', 'brownian-pcg32-v1'].includes(manifest.profile), 'Unbekanntes Ausführungsprofil.');
+  demand(['discrete-ticks-v1', 'brownian-pcg32-v1', 'conservative-fields-quanta-v1'].includes(manifest.profile), 'Unbekanntes Ausführungsprofil.');
+  demand(hasFields(run) === (manifest.profile === 'conservative-fields-quanta-v1'), 'Modell und Feldprofil passen nicht zusammen.');
   for (const [name, max] of [['compartments', 16], ['places', 256], ['species', 16], ['symbols', 128], ['routes', 128], ['transitions', 512]]) array(model[name], name, max);
-  demand(model.compartments.length > 0 && model.places.length > 0 && model.species.length > 0, 'Leeres Modell.');
+  demand(model.compartments.length > 0 && (hasFields(run) || model.places.length > 0) && model.species.length > 0, 'Leeres Modell.');
   for (const entries of [model.compartments, model.places, model.routes, model.transitions]) {
     demand(uniqueIds(entries) && entries.every(item => typeof item.id === 'string' && item.id.length <= 120), 'Ungültige oder doppelte IDs.');
   }
@@ -30,7 +32,8 @@ export function validateRun(run) {
   demand(Array.isArray(manifest.transition_ids) && manifest.transition_ids.length === model.transitions.length && new Set(manifest.transition_ids).size === model.transitions.length && manifest.transition_ids.every(id => model.transitions.some(t => t.id === id)), 'Ungültige Übergangszuordnung.');
   array(run.frames, 'Zustandsbilder', 5000);
   demand(run.frames.length > 0, 'Die Aufzeichnung enthält keine Zustände.');
-  let previousTick = -1, totalParticles = 0, totalModules = 0;
+  if (hasFields(run)) validateFieldLayout(run);
+  let previousTick = -1, totalParticles = 0, totalModules = 0, totalFields = 0;
   for (const frame of run.frames) {
     demand(count(frame.tick) && frame.tick > previousTick, 'Zeitgrenzen sind nicht streng aufsteigend.');
     previousTick = frame.tick;
@@ -44,6 +47,7 @@ export function validateRun(run) {
     demand(uniqueIds(frame.particles) && uniqueIds(frame.modules), 'Doppelte Entitäts-ID.');
     for (const p of frame.particles) demand(count(p.id) && p.id > 0 && count(p.amount) && p.amount > 0 && index(p.route, model.routes.length) && index(p.place, model.places.length) && vector(p.position), 'Ungültiges Teilchen.');
     for (const m of frame.modules) demand(count(m.id) && m.id > 0 && index(m.compartment, model.compartments.length) && index(m.symbol, model.symbols.length) && Number.isSafeInteger(m.value) && count(m.age), 'Ungültiges L-Modul.');
+    if (hasFields(run)) { validateFieldFrame(run, frame); totalFields += fieldEntries(frame); demand(totalFields <= 2000000, 'Zu viele Feldwerte. Bitte seltener abtasten.'); }
     summarizeFrame(run, frame); // Also verifies representable aggregate counts.
   }
   return run;
@@ -57,6 +61,7 @@ export function summarizeFrame(run, frame) {
     free[species] += frame.marking[i]; initial[species] += place.initial ?? 0;
   }
   for (const p of frame.particles) transit[model.species.indexOf(model.places[p.place].species)] += p.amount;
+  if (hasFields(run)) return summarizeFields(run, frame, free, transit, initial);
   const totals = model.species.map((species, i) => {
     const actual = free[i] + frame.ledger.reacting[i] + transit[i];
     const expected = initial[i] + frame.ledger.produced[i] + frame.ledger.external_in[i] - frame.ledger.consumed[i] - frame.ledger.external_out[i];

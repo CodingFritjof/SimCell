@@ -1,12 +1,14 @@
 import { validateRun, summarizeFrame, playbackIndex } from './run-data.mjs';
 import { compartmentFields, applyCompartmentEdits, modelSummary } from './model-editor.mjs';
 import {simulationFacts, particleList, inspectParticle} from './simulation-info.mjs';
+import {hasFields,fieldUnit,domainConcentration,siteField,fieldEntries,fieldTotals} from './field-data.mjs';
+import {createFieldView} from './field-view.mjs';
 
 const $ = id => document.getElementById(id);
-const palette = ['#6ce3bd', '#f6bf6b', '#bdadff', '#7dc8ed', '#eaa4b3', '#bfdc78'];
-const plotPalette = ['#3aa588', '#d59a40', '#9c86d2', '#579ac0', '#ce8291', '#91ae55'];
-const speciesColor = (species, i, colors = palette) => colors[({ signal:0, protein:1, inhibitor:2, precursor:3, waste:4, energy:5 })[species] ?? i % colors.length];
-const translate = word => ({ open:'offen', closed:'gehemmt', resting:'inaktiv', active:'aktiv', responding:'antwortet', signal:'Signal', protein:'Protein', inhibitor:'Inhibitor', precursor:'Vorstufe', waste:'Reststoff', energy:'Energie' })[word] ?? word;
+const palette = ['#6ce3bd', '#f6bf6b', '#bdadff', '#7dc8ed', '#eaa4b3', '#bfdc78', '#ed9981', '#e399db'];
+const plotPalette = ['#3aa588', '#d59a40', '#9c86d2', '#579ac0', '#ce8291', '#91ae55', '#d37156', '#b96bae'];
+const speciesColor = (species, i, colors = palette) => colors[({ signal:0, protein:1, inhibitor:2, precursor:3, waste:4, energy:5, glucose:5, proinsulin:3, insulin:6, tracer:4 })[species] ?? i % colors.length];
+const translate = word => ({ open:'offen', closed:'gehemmt', resting:'inaktiv', active:'aktiv', responding:'antwortet', signal:'Signal', protein:'Protein', inhibitor:'Inhibitor', precursor:'Vorstufe', waste:'Reststoff', energy:'Energie', glucose:'Glukose', proinsulin:'Proinsulin', insulin:'Insulin', tracer:'Marker' })[word] ?? word;
 const format = number => number.toLocaleString('de-DE', { maximumFractionDigits:2, minimumFractionDigits:2 });
 const detailFormat = number => Math.abs(number) > 0 && Math.abs(number) < .01 ? number.toLocaleString('de-DE', {notation:'scientific', maximumSignificantDigits:4}) : format(number);
 let run, frameIndex = 0, playing = false, playhead = 0, lastTime = 0, series = [], world;
@@ -19,6 +21,16 @@ const presetHashes = new Map();
 let particleTargets = [], selectedParticleId = null;
 const scene = $('scene'), history = $('history');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const classicCopy = Object.fromEntries(['mechanism-note','point-explanation','model-limits-note'].map(id=>[id,$(id).textContent]));
+let displayCache = new WeakMap();
+const fieldView = createFieldView({onChange:()=>render(),translate,color:speciesColor});
+const frameCost = frame => frame.particles.length+frame.modules.length+fieldEntries(frame);
+function displaySummary(frame) {
+  if(displayCache.has(frame))return displayCache.get(frame);
+  const value=summarizeFrame(run,frame);
+  if(hasFields(run))value.domains=run.manifest.field_layout.domains.map((_,d)=>run.manifest.field_layout.fields.map((_,f)=>domainConcentration(run,frame,d,f)));
+  displayCache.set(frame,value);return value;
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -27,6 +39,11 @@ function element(tag, className, text) {
   return node;
 }
 function error(message) { $('error').textContent = message; $('error').hidden = !message; }
+function nativeError(message){
+  if(message.includes('domain boundary must align'))return 'Die Raumgrenzen müssen auf Gitterkanten liegen. Zur Verfeinerung eignet sich beispielsweise die doppelte Gitterauflösung.';
+  if(message.includes('process location outside'))return 'Der Prozessort liegt nach der Änderung außerhalb seines Stoffraums.';
+  return message;
+}
 function dialogError(message) { $('compartment-error').textContent = message; $('compartment-error').hidden = !message; }
 function moduleStatus(modules) {
   const names = modules.map(m => run.model.symbols[m.symbol]);
@@ -49,15 +66,22 @@ function fit(canvas) {
 function loadRun(recording) {
   const candidate = validateRun(recording);
   pause(); run = candidate; frameIndex = 0; playhead = run.frames[0].tick;
+  displayCache = new WeakMap();fieldView.load(run);
+  if(hasFields(run)){
+    $('mechanism-note').textContent='Die Kreise sind Prozessorte in gemeinsamen physikalischen Stoffräumen. Produzenten geben Stoff in den Raum ab; Konzentrationssensoren lesen die lokale oder ausdrücklich gemittelte Konzentration. Membranen begrenzen den passiven Austausch. Die Kreisgröße bleibt grafisch.';
+    $('point-explanation').textContent='Die Farbkarte zeigt native Konzentrationen in einer echten z-Schicht. Einzelne Punkte sind explizite gerichtete Mengenpakete, etwa Vesikel; sie können angeklickt werden. Der Feldsolver bewegt keine gezeichneten Einzelmoleküle.';
+    $('model-limits-note').textContent='Gemischte Räume sind überall gleich konzentriert; räumliche Räume besitzen lokale Feldwerte. Freie Feldmengen, reagierende Stoffe und Transportpakete werden getrennt bilanziert. Die Mengenauflösung beträgt 10⁻⁶ Moleküle; sie ist keine Zusage biologischer Genauigkeit.';
+  }else for(const[id,text]of Object.entries(classicCopy))$(id).textContent=text;
   selectedParticleId = null;
   $('info-species').replaceChildren(element('option', '', 'Alle Stoffe')); $('info-species').firstChild.value = '';
   for (const species of run.model.species) { const option = element('option', '', translate(species)); option.value = species; $('info-species').append(option); }
   $('info-transport').value = '';
   const diffusionRoutes = run.model.routes.filter(route => route.kind === 'diffusion').length;
-  $('diffusion-explanation').textContent = diffusionRoutes ?
+  $('diffusion-explanation').textContent = hasFields(run) ? 'Felddiffusion tauscht Mengen zwischen benachbarten Volumina aus. Ohne konfigurierte Permeabilität bleibt eine Membran für diesen Stoff geschlossen. Aktiver Export und expliziter Vesikeltransport sind getrennte Prozesse.' : diffusionRoutes ?
     `Dieses Modell hat ${diffusionRoutes} Diffusionswege. Ein Molekül kann weit von den Kreisen entfernt sein: Es bleibt seinem vorgegebenen Ziel zugeordnet und wird erst innerhalb dessen 3D-Zielradius aufgenommen. Am äußeren Modellquader wird es reflektiert. Die gestrichelte Verbindung ist keine Führungsschiene.` :
     'Dieses Modell verwendet gerichteten Transport. Die Pakete bewegen sich entlang ihrer definierten Wege und kommen nach der im Kern berechneten Reisezeit an.';
-  $('scene-title').textContent = run.model.compartments.length === 3 ? 'Drei Kompartimente' : `${run.model.compartments.length} Kompartimente`;
+  $('scene-title').textContent = hasFields(run)?'Stoffräume & Prozessorte':run.model.compartments.length === 3 ? 'Drei Kompartimente' : `${run.model.compartments.length} Kompartimente`;
+  $('state-title').textContent=hasFields(run)?'Prozessorte':'Kompartimente';
   $('timeline').max = String(run.frames.length - 1);
   $('timeline').disabled = false;
   for (const id of ['play', 'restart', 'previous', 'next']) $(id).disabled = false;
@@ -72,13 +96,13 @@ function loadRun(recording) {
     row.append(element('span', 'compartment-token', compartment.id));
     const text = element('span');
     const description = run.model.places.filter(p => p.compartment === compartment.id).map(p => translate(p.species)).join(', ');
-    text.append(element('span', 'compartment-name', `Kompartiment ${compartment.id}`));
+    text.append(element('span', 'compartment-name', hasFields(run)?`Ort ${compartment.id} · ${compartment.domain}`:`Kompartiment ${compartment.id}`));
     const amount = element('span', 'compartment-amount', description); text.append(amount); row.append(text);
     const status = element('span', 'module-status', '—'); row.append(status); $('compartments').append(row);
     rows.push({ amount, status, node:row });
   });
   $('legend').replaceChildren();
-  run.model.species.forEach((species, i) => {
+  (hasFields(run)?run.manifest.field_layout.fields.map(f=>run.model.species[f.species]):run.model.species).forEach((species, i) => {
     const item = element('span', '', translate(species)), dot = element('i');
     dot.style.setProperty('--color', speciesColor(species, i, plotPalette)); item.prepend(dot); $('legend').append(item);
   });
@@ -92,12 +116,13 @@ function loadRun(recording) {
     const dd = element('dd', '', String(value ?? 'nicht angegeben')); if (label === 'Zustandsbilder') dd.id = 'frame-count';
     $('manifest').append(element('dt', '', label), dd);
   }
-  series = run.frames.map(frame => summarizeFrame(run, frame));
+  series = run.frames.map(displaySummary);
   const positions = run.model.compartments.map(c => c.position);
   // Fixed projection for the entire recording. Position data are supplied by the native core.
   world = { minX:Infinity, maxX:-Infinity, minY:Infinity, maxY:-Infinity };
   const include = p => { world.minX = Math.min(world.minX, p[0]); world.maxX = Math.max(world.maxX, p[0]); world.minY = Math.min(world.minY, p[1]); world.maxY = Math.max(world.maxY, p[1]); };
   positions.forEach(include);
+  if(hasFields(run)){include(run.manifest.field_layout.min);include(run.manifest.field_layout.max);}
   run.frames.forEach(frame => frame.particles.slice(0, 2000).forEach(p => include(p.position)));
   error(''); render();
 }
@@ -138,7 +163,7 @@ function updateLiveControls() {
   $('end-time').textContent = `${format(session.frontier_tick * run.manifest.tick_seconds)} s`;
   $('live-history-note').textContent = `Echte Kernhistorie ab ${format(session.earliest_tick * run.manifest.tick_seconds)} s · Zurückspulen pausiert. Fortsetzen ohne Änderung wiederholt auch die damaligen Eingaben.`;
   $('playback-caption').textContent = liveConnected ? 'Steuerung des C++-Kerns' : 'Verbindung unterbrochen';
-  $('history-note').textContent = 'Freie Moleküle an empfangenen Zeitgrenzen. Lücken bedeuten übersprungene Anzeigebilder.';
+  $('history-note').textContent = hasFields(run)?`Konzentration im Domainmittel (${fieldUnit(run)}). Lücken bedeuten fehlende Anzeigebilder.`:'Freie Moleküle an empfangenen Zeitgrenzen. Lücken bedeuten übersprungene Anzeigebilder.';
   const label = {ready:'Kern bereit', running:'Simulation läuft', paused:'Simulation pausiert', stopped:'Simulation gestoppt', error:'Fehler im Kern'}[session.status];
   $('record-label').textContent = liveConnected ? label : 'Kern nicht erreichbar';
   $('mode-description').textContent = 'Start, Pause, Stop, Einzelschritt und Zurückspulen steuern den eigenständigen C++-Prozess. Python transportiert Befehle und Zustände; die Simulationsuhr und Berechnung bleiben im Kern. Der Kern läuft auch ohne offenen Browser weiter.';
@@ -165,21 +190,22 @@ function receiveLive(event, force = false) {
     $('dose-place').replaceChildren();
     for (const place of candidate.model.places) $('dose-place').append(element('option', '', place.id));
     for (const option of $('dose-place').options) option.value = option.textContent;
-    $('dose-place').value = candidate.model.places.find(p => p.id.includes('inhibitor'))?.id ?? candidate.model.places[0].id;
+    $('dose-place').value = candidate.model.places.find(p => p.id.includes('inhibitor'))?.id ?? candidate.model.places[0]?.id ?? '';
+    $('dose-form').hidden = !candidate.model.places.length;
   } else {
     if (liveGeneration !== event.session.generation) run.frames = run.frames.filter(f => f.tick <= event.state.tick);
     run.frames = run.frames.filter(f => f.tick >= event.session.earliest_tick && f.tick <= event.session.frontier_tick && f.tick !== event.state.tick);
     run.frames.push(event.state); run.frames.sort((a, b) => a.tick - b.tick);
-    let entries = run.frames.reduce((sum, f) => sum + f.particles.length + f.modules.length, 0);
+    let entries = run.frames.reduce((sum, f) => sum + frameCost(f), 0);
     while (run.frames.length > 1201 || (run.frames.length > 1 && entries > 200000)) {
       const current = run.frames.findIndex(f => f.tick === event.state.tick);
       const removed = current < run.frames.length / 2 ? run.frames.pop() : run.frames.shift();
-      entries -= removed.particles.length + removed.modules.length;
+      entries -= frameCost(removed);
     }
     frameIndex = run.frames.findIndex(f => f.tick === event.state.tick);
-    series = run.frames.map(frame => summarizeFrame(run, frame));
+    series = run.frames.map(displaySummary);
     // Expand only from native coordinates; no spatial calculation is performed here.
-    event.state.particles.slice(0, 2000).forEach(p => {
+    if(!hasFields(run))event.state.particles.slice(0, 2000).forEach(p => {
       world.minX = Math.min(world.minX, p.position[0]); world.maxX = Math.max(world.maxX, p.position[0]);
       world.minY = Math.min(world.minY, p.position[1]); world.maxY = Math.max(world.maxY, p.position[1]);
     });
@@ -199,7 +225,7 @@ async function sendLive(op, options = {}) {
     if (event.state) receiveLive(event);
     if (!response.ok || !event.ok) throw new Error(event.error ?? 'Der Kern hat den Befehl abgelehnt.');
     return event;
-  } catch (failure) { error(failure.message); return null; }
+  } catch (failure) { error(nativeError(failure.message)); return null; }
   finally { liveBusy = false; updateLiveControls(); }
 }
 async function pollLive() {
@@ -222,7 +248,7 @@ function updateExampleInfo() {
   const current = exampleCatalog.find(item => presetHashes.get(item.id) === liveEvent.manifest.model_hash);
   if (!exampleLoading) $('example-model').value = current?.id ?? 'custom';
   const count = modelSummary(run.model);
-  $('example-counts').textContent = `${count.compartments} Kompartimente · ${count.places} Mengenpools · ${count.transitions} Reaktionen · ${count.routes} Wege`;
+  $('example-counts').textContent = hasFields(run)?`${count.compartments} Prozessorte · ${run.manifest.field_layout.domains.length} Räume · ${run.manifest.field_layout.voxel_node.length} Voxel · ${count.transitions} Reaktionen`:`${count.compartments} Kompartimente · ${count.places} Mengenpools · ${count.transitions} Reaktionen · ${count.routes} Wege`;
   $('example-description').textContent = current?.description ?? 'Eigene Modellparameter. Aktives Modell im JSON-Editor herunterladen, um es zu behalten.';
 }
 async function loadExamples() {
@@ -269,11 +295,20 @@ function populateCompartment() {
   const model = liveEvent.model;
   if (!model.compartments.some(c => c.id === selectedCompartmentId)) { $('compartment-dialog').close(); return; }
   editorContext = {hash:liveEvent.manifest.model_hash, generation:liveEvent.session.generation,
-    tick:liveEvent.state.tick, instance:liveInstance, state:JSON.stringify(liveEvent.state), model:structuredClone(model), doses:[], fields:[]};
+    tick:liveEvent.state.tick, instance:liveInstance, state:JSON.stringify(liveEvent.state), model:structuredClone(model), doses:[], fieldDoses:[], fields:[]};
   $('compartment-title').textContent = `Kompartiment ${selectedCompartmentId}`;
   $('compartment-note').textContent = `Kern pausiert bei Tick ${editorContext.tick}. Schließen lässt ihn pausiert; mit Start/Fortsetzen läuft er weiter.`;
   dialogError(''); $('compartment-dose-result').textContent = '';
   $('compartment-pools').replaceChildren();
+  $('compartment-field-pools').replaceChildren();$('compartment-field-pools').hidden=!hasFields(run);$('compartment-domain-note').hidden=!hasFields(run);
+  $('compartment-dose-note').textContent=hasFields(run)?'Stofffelder als Konzentration, separate Mengenpools als Molekülzahlen. Der Kern bucht die Änderung als äußere Zugabe oder Entnahme.':'Absolute Molekülzahlen. Reagierende und reisende Mengen bleiben erhalten.';
+  $('compartment-space-note').textContent=hasFields(run)?'Raumgrenzen müssen auf Gitterkanten liegen. Das zugängliche Volumen folgt aus der Geometrie abzüglich der Innenräume und bestimmt die Konzentration. Räumliche Exportorte müssen an ihrer Membran liegen.':'Die Ansicht zeigt x/y. Der Transport nutzt auch z. Volumen ist derzeit ein Metadatum und ändert keine Reaktionsraten.';
+  if(hasFields(run)){
+    const i=model.compartments.findIndex(c=>c.id===selectedCompartmentId),layout=run.manifest.field_layout,comp=model.compartments[i];
+    const domain=layout.domains.find(d=>d.id===comp.domain);
+    $('compartment-domain-note').textContent=`Stoffraum ${comp.domain} · zugängliches Volumen ${detailFormat(domain.volume_um3)} µm³ · ${domain.mode==='mixed'?'gut durchmischt: Änderungen wirken im gemeinsamen Raum':'räumlich: aktuelle Mengenänderungen gelten an diesem Prozessort'}. Die Anfangsmengen und Raumparameter unten gelten nach einem Neustart.`;
+    layout.fields.forEach((f,index)=>{const value=siteField(run,liveEvent.state,i,index);const input=numericField($('compartment-field-pools'),`${translate(model.species[f.species])} · aktuelle Konzentration (${fieldUnit(run)})`,value.concentration,{min:0,step:'any','data-domain':comp.domain,'data-field-species':model.species[f.species]});editorContext.fieldDoses.push({input,field:index,compartment:i,domain:comp.domain,species:model.species[f.species],position:comp.position});});
+  }
   model.places.forEach((place, i) => {
     if (place.compartment !== selectedCompartmentId) return;
     const input = numericField($('compartment-pools'), `${translate(place.species)} · ${place.id}`, liveEvent.state.marking[i], {min:0, max:Number.MAX_SAFE_INTEGER, step:1, 'data-place':place.id});
@@ -284,7 +319,9 @@ function populateCompartment() {
     const attributes = {step:field.integer ? 1 : 'any', 'data-field':field.key};
     if (field.min !== undefined) attributes.min = field.min;
     if (field.max !== undefined) attributes.max = field.max;
-    const input = numericField($('fields-' + field.group), field.label, field.value, attributes);
+    let input;
+    if(field.choices){const label=element('label','number-field',field.label);input=element('select');input.setAttribute('data-field',field.key);field.choices.forEach((v,i)=>{const option=element('option','',field.choiceLabels?.[i]??v);option.value=v;input.append(option);});input.value=field.value;label.append(input);$('fields-'+field.group).append(label);}
+    else input = numericField($('fields-' + field.group), field.label, field.value, attributes);
     editorContext.fields.push({input, key:field.key, value:field.value});
   }
   for (const group of ['initial', 'reactions', 'guards', 'space', 'transport']) {
@@ -307,7 +344,12 @@ function render() {
   const frame = run.frames[frameIndex], summary = series[frameIndex], time = frame.tick * run.manifest.tick_seconds;
   if ($('frame-count')) $('frame-count').textContent = String(run.frames.length);
   $('sim-time').textContent = format(time); $('tick-label').textContent = `Tick ${frame.tick} von ${run.frames.at(-1).tick}`;
-  $('current-time').textContent = `${format(time)} s`; $('transit-count').textContent = summary.transit.toLocaleString('de-DE');
+  $('current-time').textContent = `${format(time)} s`;
+  const fields=hasFields(run);
+  $('transport-metric-label').textContent=fields?'STOFFE IN GEMEINSAMEN RÄUMEN':'MOLEKÜLE UNTERWEGS';
+  $('transport-unit').textContent=fields?'freie Feldmoleküle':'im Transport';
+  $('transport-note').textContent=fields?`${summary.transit.toLocaleString('de-DE')} Moleküle in expliziten Transportpaketen`:'Positionen aus dem Simulationskern';
+  $('transit-count').textContent=(fields?Number(fieldTotals(run,frame).reduce((a,b)=>a+b,0n))/run.manifest.field_layout.quanta_per_molecule:summary.transit).toLocaleString('de-DE',{maximumFractionDigits:4});
   $('timeline').value = String(frameIndex); $('timeline').setAttribute('aria-valuetext', `Tick ${frame.tick}, ${format(time)} Sekunden`);
   $('balance-status').textContent = summary.balanced ? 'Ausgeglichen' : 'Abweichung';
   $('balance-icon').textContent = summary.balanced ? '✓' : '!';
@@ -315,6 +357,7 @@ function render() {
   rows.forEach((row, i) => {
     const compartment = run.model.compartments[i], modules = frame.modules.filter(m => m.compartment === i);
     const pools = run.model.places.flatMap((p, place) => p.compartment === compartment.id ? [`${frame.marking[place]} ${translate(p.species)}`] : []);
+    if(fields)run.manifest.field_layout.fields.forEach((f,index)=>{const value=siteField(run,frame,i,index);pools.push(`${translate(run.model.species[f.species])}: ${detailFormat(value.concentration)} ${fieldUnit(run)}`);});
     row.amount.textContent = pools.join(' · ') || 'Keine freien Mengenpools';
     const status = moduleStatus(modules);
     row.status.textContent = status ? translate(status) : 'kein Modul';
@@ -324,6 +367,9 @@ function render() {
   });
   $('previous').disabled = frameIndex === 0; $('next').disabled = frameIndex === run.frames.length - 1;
   updateLiveControls();
+  fieldView.refresh(run,frame,run.frames[frameIndex-1]);
+  if(fields){const l=run.manifest.field_layout,d=l.domains[fieldView.domain];if(fieldView.historyMode==='export'){$('history-title').textContent=`Nettoexport · ${l.membranes[fieldView.membrane].id}`;$('history-note').textContent='Kumulierte Moleküle je Stoff seit Start. Positiv: innen → außen; negativ: außen → innen. Live-Lücken sind fehlende Anzeigebilder.';}else{$('history-title').textContent=`Konzentration · ${d.id}`;$('history-note').textContent=`Domainmittel in ${fieldUnit(run)} · ${d.mode==='mixed'?'gut durchmischt':'räumlich; lokale Sensorwerte können abweichen'}${liveActive?' · Lücken sind fehlende Anzeigebilder':''}.`;}}
+  else $('history-title').textContent='Ankunft, Verarbeitung, Rückkopplung.';
   drawScene(); drawHistory(); updateSimulationInfo();
 }
 function updateSimulationInfo() {
@@ -374,6 +420,10 @@ function selectParticle(identifier) {
   selectedParticleId = identifier; $('simulation-info').open = true; updateSimulationInfo(); drawScene();
 }
 function project(position) {
+  if(hasFields(run)){
+    const sx=Math.max(1e-12,world.maxX-world.minX),sy=Math.max(1e-12,world.maxY-world.minY),scale=Math.min((canvasWidth-70)/sx,(canvasHeight-70)/sy);
+    return [canvasWidth/2+(position[0]-(world.minX+world.maxX)/2)*scale,canvasHeight/2-(position[1]-(world.minY+world.maxY)/2)*scale];
+  }
   const dense = run.model.compartments.length > 6;
   const paddingX = dense ? Math.min(65, canvasWidth * .14) : Math.min(115, canvasWidth * .20), paddingY = dense ? 52 : 75;
   const spanX = Math.max(1, world.maxX - world.minX), spanY = Math.max(1, world.maxY - world.minY);
@@ -387,12 +437,14 @@ function drawScene() {
   for (let x = 18; x < width; x += 24) for (let y = 12; y < height; y += 24) {
     ctx.fillStyle = '#1c3840'; ctx.beginPath(); ctx.arc(x, y, .7, 0, Math.PI * 2); ctx.fill();
   }
+  fieldView.draw(ctx,project);
   const frame = run.frames[frameIndex], points = run.model.compartments.map(c => project(c.position));
-  const dense = points.length > 6;
+  const dense = points.length > 6 || hasFields(run);
   const distances = points.flatMap((p, i) => points.slice(i + 1).map(q => Math.hypot(p[0] - q[0], p[1] - q[1]))).filter(d => d > 0);
   const radius = dense ? Math.max(14, Math.min(32, Math.min(...distances) * .30)) : Math.max(26, Math.min(44, width / 13));
-  nodeTargets = points.map((point, i) => ({point, radius:Math.max(radius + 8, 22), id:run.model.compartments[i].id}));
+  nodeTargets = points.flatMap((point, i) => fieldView.inSlice(run.model.compartments[i].position)?[{point, radius:Math.max(radius + 8, 22), id:run.model.compartments[i].id}]:[]);
   run.model.routes.forEach((route, i) => {
+    if(!fieldView.inSlice(run.model.compartments.find(c=>c.id===route.source).position)||!fieldView.inSlice(run.model.compartments.find(c=>c.id===route.target).position))return;
     const start = points[run.model.compartments.findIndex(c => c.id === route.source)], end = points[run.model.compartments.findIndex(c => c.id === route.target)];
     const dx = end[0] - start[0], dy = end[1] - start[1], length = Math.hypot(dx, dy);
     if (length < 1) return;
@@ -410,7 +462,8 @@ function drawScene() {
   });
   const next = run.frames[frameIndex + 1], byId = new Map((next?.particles ?? []).map(p => [p.id, p]));
   const alpha = playing && next && !reducedMotion.matches ? Math.min(1, (playhead - frame.tick) / (next.tick - frame.tick)) : 0;
-  const visible = frame.particles.slice(0, 2000);
+  const inSlice=frame.particles.filter(p=>fieldView.inSlice(p.position));
+  const visible = inSlice.slice(0, 2000);
   particleTargets = [];
   for (const particle of visible) {
     const following = byId.get(particle.id);
@@ -421,6 +474,7 @@ function drawScene() {
     if (particle.id === selectedParticleId) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 7, 0, 2 * Math.PI); ctx.stroke(); }
   }
   run.model.compartments.forEach((compartment, i) => {
+    if(!fieldView.inSlice(compartment.position))return;
     const [x, y] = points[i], color = palette[i % palette.length], modules = frame.modules.filter(m => m.compartment === i);
     const status = moduleStatus(modules), active = ['open', 'active', 'responding'].includes(status);
     const selected = compartment.id === selectedCompartmentId;
@@ -432,30 +486,35 @@ function drawScene() {
     if (!dense || radius >= 23) ctx.fillText(status ? translate(status) : 'Kompartiment', x, y + (dense ? 13 : 18));
     if (!dense) { ctx.fillStyle = '#b8cbcc'; ctx.font = '8px "Segoe UI", Arial'; ctx.fillText(`KOMPARTIMENT ${compartment.id}`, x, y < height / 2 ? y - radius - 15 : y + radius + 26); }
   });
-  $('particle-note').textContent = frame.particles.length > 2000 ? `${visible.length} von ${frame.particles.length} Paketen dargestellt` : 'Punkte anklicken für Stoff, Herkunft und Ziel';
+  $('particle-note').textContent = inSlice.length > 2000 ? `${visible.length} von ${inSlice.length} Paketen dargestellt` : hasFields(run)?`${visible.length} Pakete im Schnitt · native Konzentrationsfelder`:'Punkte anklicken für Stoff, Herkunft und Ziel';
+  $('show-simulation-info').textContent=hasFields(run)?'Simulation erklären':'Was sind die Punkte?';
 }
 function drawHistory() {
   if (!run) return;
   const [ctx, width, height] = fit(history); ctx.clearRect(0, 0, width, height);
   const left = 27, right = width - 8, top = 8, bottom = height - 24;
   const first = run.frames[0].tick, last = run.frames.at(-1).tick;
-  const max = series.reduce((limit, s) => s.totals.reduce((value, t) => Math.max(value, t.free), limit), 2);
-  const x = tick => left + (tick - first) / Math.max(1, last - first) * (right - left), y = value => bottom - value / max * (bottom - top);
+  const fields=hasFields(run);
+  const exportHistory=fields&&fieldView.historyMode==='export';
+  const values=series.map((summary,i)=>exportHistory?run.frames[i].field_state.membrane_net[fieldView.membrane].map(q=>q/run.manifest.field_layout.quanta_per_molecule):fields?summary.domains[fieldView.domain]:summary.totals.map(t=>t.free));
+  const max = Math.max(fields?1e-12:2,values.reduce((limit, s) => s.reduce((a,b)=>Math.max(a,b),limit), 0)*(fields?1.05:1));
+  const min=exportHistory?Math.min(0,...values.map(s=>Math.min(...s)))*1.05:0;
+  const x = tick => left + (tick - first) / Math.max(1, last - first) * (right - left), y = value => bottom - (value-min) / (max-min) * (bottom - top);
   ctx.font = '8px "Segoe UI", Arial'; ctx.textAlign = 'right';
   for (let i = 0; i <= 2; i++) {
-    const value = max * i / 2; ctx.strokeStyle = '#edf1f2'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(left, y(value)); ctx.lineTo(right, y(value)); ctx.stroke();
-    ctx.fillStyle = '#a0afb4'; ctx.fillText(String(Math.round(value)), left - 10, y(value) + 3);
+    const value = min+(max-min) * i / 2; ctx.strokeStyle = '#edf1f2'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(left, y(value)); ctx.lineTo(right, y(value)); ctx.stroke();
+    ctx.fillStyle = '#a0afb4'; ctx.fillText(fields?detailFormat(value):String(Math.round(value)), left - 10, y(value) + 3);
   }
-  run.model.species.forEach((name, species) => {
+  (fields?run.manifest.field_layout.fields.map(f=>run.model.species[f.species]):run.model.species).forEach((name, species) => {
     ctx.strokeStyle = speciesColor(name, species, plotPalette); ctx.lineWidth = 1.6; ctx.beginPath();
     run.frames.forEach((frame, i) => {
-      const px = x(frame.tick), py = y(series[i].totals[species].free);
+      const px = x(frame.tick), py = y(values[i][species]);
       if (i === 0 || (liveActive && frame.tick > run.frames[i - 1].tick + 1)) ctx.moveTo(px, py);
-      else { ctx.lineTo(px, y(series[i - 1].totals[species].free)); ctx.lineTo(px, py); }
+      else { ctx.lineTo(px, y(values[i-1][species])); ctx.lineTo(px, py); }
     }); ctx.stroke();
     if (liveActive) {
       ctx.fillStyle = speciesColor(name, species, plotPalette);
-      run.frames.forEach((frame, i) => { ctx.beginPath(); ctx.arc(x(frame.tick), y(series[i].totals[species].free), 1.5, 0, 2 * Math.PI); ctx.fill(); });
+      run.frames.forEach((frame, i) => { ctx.beginPath(); ctx.arc(x(frame.tick), y(values[i][species]), 1.5, 0, 2 * Math.PI); ctx.fill(); });
     }
   });
   ctx.strokeStyle = '#356a6960'; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x(run.frames[frameIndex].tick), top); ctx.lineTo(x(run.frames[frameIndex].tick), bottom); ctx.stroke(); ctx.setLineDash([]);
@@ -512,6 +571,7 @@ $('compartment-dose-form').addEventListener('submit', async event => {
     const delta = target - liveEvent.state.marking[index];
     if (delta) inputs.push({place, delta});
   }
+  for(const entry of editorContext.fieldDoses){const target=Number(entry.input.value);if(!entry.input.value.trim()||!Number.isFinite(target)||target<0){dialogError('Bitte eine nichtnegative Konzentration eingeben.');return;}const actual=siteField(run,liveEvent.state,entry.compartment,entry.field);const delta=(target-actual.concentration)*actual.volume*run.manifest.field_layout.concentration_factor;if(Math.abs(delta)>=.0000005)inputs.push({domain:entry.domain,species:entry.species,position:entry.position,delta});}
   if (!inputs.length) { $('compartment-dose-result').textContent = 'Mengen unverändert.'; return; }
   const result = await sendLive('inputs', {inputs});
   if (!result) { dialogError($('error').textContent); return; }
@@ -521,7 +581,7 @@ $('compartment-model-form').addEventListener('submit', async event => {
   event.preventDefault(); dialogError('');
   if (!await sendLive('status') || !editorCurrent()) return;
   try {
-    const values = Object.fromEntries(editorContext.fields.filter(f => Number(f.input.value) !== f.value || !f.input.value.trim()).map(f => [f.key, f.input.value]));
+    const values = Object.fromEntries(editorContext.fields.filter(f => (f.input.tagName==='SELECT'?f.input.value:Number(f.input.value)) !== f.value || !f.input.value.trim()).map(f => [f.key, f.input.value]));
     if (!Object.keys(values).length) { dialogError('Keine Modellparameter geändert.'); return; }
     const model = applyCompartmentEdits(editorContext.model, selectedCompartmentId, values);
     const result = await sendLive('model', {model});
@@ -544,7 +604,7 @@ $('import-file').addEventListener('change', async event => {
     if (file.size > 20000000) throw new Error('Datei größer als 20 MB. Bitte weniger Zustände exportieren.');
     const value = validateRun(JSON.parse(await file.text())); liveActive = false; loadRun(value);
     $('timeline').min = '0'; $('speed').disabled = false; $('playback-caption').textContent = 'Wiedergabe aufgezeichneter Zustände'; updateLiveControls();
-    $('history-note').textContent = 'Freie Moleküle je Spezies · Die senkrechte Linie markiert den angezeigten Zustand.';
+    if(!hasFields(run))$('history-note').textContent = 'Freie Moleküle je Spezies · Die senkrechte Linie markiert den angezeigten Zustand.';
   }
   catch (failure) { error(`Import fehlgeschlagen: ${failure.message}`); }
   event.target.value = '';

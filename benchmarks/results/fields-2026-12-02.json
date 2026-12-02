@@ -1,0 +1,1043 @@
+{
+  "format": "simcell.field-benchmark.v1",
+  "measured_at_utc": "2026-12-02T01:49:18.173309+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "logical_cpus": 9,
+  "python": "3.12.16",
+  "ticks": 1000,
+  "repetitions": 5,
+  "seed": 42,
+  "benchmark_source_sha256": "69efe63683904b0ed8108ae6f43dcaca13e76d49877a67542a4c7ff0958bf632",
+  "engine_binary_sha256": "7494a3e6ce2fe8e28c581c6192d04c180174cf1d80f3953c48adc6ba0b6a4c2b",
+  "scope": "serial indexed Release core, one warmup and repeated headless runs. core_seconds measures advance only; process_seconds includes startup, compilation, invariant checks, final hashing and summary JSON. One sampled export measured separately. No affinity/frequency control. Scaling uses fixed voxel spacing and different physical sizes, not an accuracy study. Numeric bytes exclude allocator, compiled geometry, PN/events, history, process RSS and browser.",
+  "cases": {
+    "shared": {
+      "model_file_sha256": "cf129370118e4fb27e0e101dc0403453a6e0c061c026f64b63e6cb246302b575",
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "6e127b0141e3b879e53ebef36e54ec7befe2b4d9",
+          "version": "simcell-native-0.2.0"
+        },
+        "equality": "exact quanta and saved flux residuals within recorded serial engine profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:af0a2038ed42dcd6",
+        "profile": "conservative-fields-quanta-v1",
+        "rng": "unused",
+        "seed": 42,
+        "tick_seconds": 0.1,
+        "transition_ids": [
+          "E.export",
+          "P1.produce",
+          "P2.produce"
+        ],
+        "units": {
+          "amount": "molecule",
+          "concentration": "molecule/um3",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "shape": [
+        24,
+        16,
+        1
+      ],
+      "voxels": 384,
+      "nodes": 2,
+      "edges": 1,
+      "fields": 1,
+      "domains": 2,
+      "substeps": 1,
+      "field_causal_numeric_bytes": 48,
+      "field_solver_scratch_numeric_bytes": 32,
+      "median_core_seconds": 5.8687e-05,
+      "median_ticks_per_second": 17039548.792747967,
+      "median_process_seconds": 0.0019243979995735572,
+      "all_hashes_identical": true,
+      "exact_balances": true,
+      "measurements": [
+        {
+          "core_seconds": 5.8687e-05,
+          "end_tick": 1000,
+          "field_flux_updates": 0,
+          "final_state_hash": "fnv1a64:32f571c62038bd46",
+          "firings": 860,
+          "guard_evaluations": 1052,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.0015889859996605082
+        },
+        {
+          "core_seconds": 5.8438e-05,
+          "end_tick": 1000,
+          "field_flux_updates": 0,
+          "final_state_hash": "fnv1a64:32f571c62038bd46",
+          "firings": 860,
+          "guard_evaluations": 1052,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.0019789690004472504
+        },
+        {
+          "core_seconds": 5.9118e-05,
+          "end_tick": 1000,
+          "field_flux_updates": 0,
+          "final_state_hash": "fnv1a64:32f571c62038bd46",
+          "firings": 860,
+          "guard_evaluations": 1052,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.0019243979995735572
+        },
+        {
+          "core_seconds": 7.9269e-05,
+          "end_tick": 1000,
+          "field_flux_updates": 0,
+          "final_state_hash": "fnv1a64:32f571c62038bd46",
+          "firings": 860,
+          "guard_evaluations": 1052,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.0015461519997188589
+        },
+        {
+          "core_seconds": 5.8608e-05,
+          "end_tick": 1000,
+          "field_flux_updates": 0,
+          "final_state_hash": "fnv1a64:32f571c62038bd46",
+          "firings": 860,
+          "guard_evaluations": 1052,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.0024220619998231996
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 5,
+        "process_seconds": 0.0017928010001924122,
+        "core_seconds": 5.962e-05,
+        "file_bytes": 32923,
+        "checkpoint_json_bytes": 9559
+      }
+    },
+    "spatial": {
+      "model_file_sha256": "b3cbef4128f861bbb64228d4cb927a691eedb39c79e07291918f1aec08489816",
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "6e127b0141e3b879e53ebef36e54ec7befe2b4d9",
+          "version": "simcell-native-0.2.0"
+        },
+        "equality": "exact quanta and saved flux residuals within recorded serial engine profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:8f29b2c71ca0f498",
+        "profile": "conservative-fields-quanta-v1",
+        "rng": "unused",
+        "seed": 42,
+        "tick_seconds": 0.1,
+        "transition_ids": [
+          "E.export",
+          "P1.produce",
+          "P2.produce"
+        ],
+        "units": {
+          "amount": "molecule",
+          "concentration": "molecule/um3",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "shape": [
+        24,
+        16,
+        1
+      ],
+      "voxels": 384,
+      "nodes": 161,
+      "edges": 342,
+      "fields": 2,
+      "domains": 2,
+      "substeps": 4,
+      "field_causal_numeric_bytes": 8096,
+      "field_solver_scratch_numeric_bytes": 2576,
+      "median_core_seconds": 0.014165672,
+      "median_ticks_per_second": 70593.1917666878,
+      "median_process_seconds": 0.015762099000312446,
+      "all_hashes_identical": true,
+      "exact_balances": true,
+      "measurements": [
+        {
+          "core_seconds": 0.013824652,
+          "end_tick": 1000,
+          "field_flux_updates": 2544000,
+          "final_state_hash": "fnv1a64:a69f89be4d198a3d",
+          "firings": 109,
+          "guard_evaluations": 1184,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.015421418999721936
+        },
+        {
+          "core_seconds": 0.013922349,
+          "end_tick": 1000,
+          "field_flux_updates": 2544000,
+          "final_state_hash": "fnv1a64:a69f89be4d198a3d",
+          "firings": 109,
+          "guard_evaluations": 1184,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.015505775999372418
+        },
+        {
+          "core_seconds": 0.014165672,
+          "end_tick": 1000,
+          "field_flux_updates": 2544000,
+          "final_state_hash": "fnv1a64:a69f89be4d198a3d",
+          "firings": 109,
+          "guard_evaluations": 1184,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.015762099000312446
+        },
+        {
+          "core_seconds": 0.015098607,
+          "end_tick": 1000,
+          "field_flux_updates": 2544000,
+          "final_state_hash": "fnv1a64:a69f89be4d198a3d",
+          "firings": 109,
+          "guard_evaluations": 1184,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.016756826000346337
+        },
+        {
+          "core_seconds": 0.017573738,
+          "end_tick": 1000,
+          "field_flux_updates": 2544000,
+          "final_state_hash": "fnv1a64:a69f89be4d198a3d",
+          "firings": 109,
+          "guard_evaluations": 1184,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.01940307400036545
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 5,
+        "process_seconds": 0.018470659000740852,
+        "core_seconds": 0.01511983,
+        "file_bytes": 170706,
+        "checkpoint_json_bytes": 36697
+      }
+    },
+    "secretory": {
+      "model_file_sha256": "69848c66e52389929b703dda359a9945a7b5329ec21cdb9bc9c36d4e2c37bd08",
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "6e127b0141e3b879e53ebef36e54ec7befe2b4d9",
+          "version": "simcell-native-0.2.0"
+        },
+        "equality": "exact quanta and saved flux residuals within recorded serial engine profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:46ceb9552f3e0a91",
+        "profile": "conservative-fields-quanta-v1",
+        "rng": "unused",
+        "seed": 42,
+        "tick_seconds": 0.1,
+        "transition_ids": [
+          "ER.ship",
+          "ER.synthesis",
+          "G.mature",
+          "G.ship",
+          "O.clearance",
+          "O.receive",
+          "S.trigger",
+          "V.release",
+          "V.signal_decay",
+          "V.store"
+        ],
+        "units": {
+          "amount": "molecule",
+          "concentration": "molecule/um3",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "shape": [
+        24,
+        16,
+        1
+      ],
+      "voxels": 384,
+      "nodes": 5,
+      "edges": 4,
+      "fields": 3,
+      "domains": 5,
+      "substeps": 1,
+      "field_causal_numeric_bytes": 376,
+      "field_solver_scratch_numeric_bytes": 80,
+      "median_core_seconds": 0.000371525,
+      "median_ticks_per_second": 2691608.9092254895,
+      "median_process_seconds": 0.002211056000305689,
+      "all_hashes_identical": true,
+      "exact_balances": true,
+      "measurements": [
+        {
+          "core_seconds": 0.000356964,
+          "end_tick": 1000,
+          "field_flux_updates": 1000,
+          "final_state_hash": "fnv1a64:c8e3af7c91894602",
+          "firings": 5346,
+          "guard_evaluations": 8274,
+          "particle_steps": 10987,
+          "start_tick": 0,
+          "process_seconds": 0.002211056000305689
+        },
+        {
+          "core_seconds": 0.000383954,
+          "end_tick": 1000,
+          "field_flux_updates": 1000,
+          "final_state_hash": "fnv1a64:c8e3af7c91894602",
+          "firings": 5346,
+          "guard_evaluations": 8274,
+          "particle_steps": 10987,
+          "start_tick": 0,
+          "process_seconds": 0.002240449999590055
+        },
+        {
+          "core_seconds": 0.000391805,
+          "end_tick": 1000,
+          "field_flux_updates": 1000,
+          "final_state_hash": "fnv1a64:c8e3af7c91894602",
+          "firings": 5346,
+          "guard_evaluations": 8274,
+          "particle_steps": 10987,
+          "start_tick": 0,
+          "process_seconds": 0.0021634550003000186
+        },
+        {
+          "core_seconds": 0.000358155,
+          "end_tick": 1000,
+          "field_flux_updates": 1000,
+          "final_state_hash": "fnv1a64:c8e3af7c91894602",
+          "firings": 5346,
+          "guard_evaluations": 8274,
+          "particle_steps": 10987,
+          "start_tick": 0,
+          "process_seconds": 0.002130195000063395
+        },
+        {
+          "core_seconds": 0.000371525,
+          "end_tick": 1000,
+          "field_flux_updates": 1000,
+          "final_state_hash": "fnv1a64:c8e3af7c91894602",
+          "firings": 5346,
+          "guard_evaluations": 8274,
+          "particle_steps": 10987,
+          "start_tick": 0,
+          "process_seconds": 0.002576602999397437
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 5,
+        "process_seconds": 0.00364878599975782,
+        "core_seconds": 0.00035740500000000004,
+        "file_bytes": 59974,
+        "checkpoint_json_bytes": 19404
+      }
+    },
+    "mixed-64x64x1": {
+      "model_file_sha256": "dbbc122941dd84a22aff0c85e853555b665ccbe4d1f1747909a126477b29167d",
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "6e127b0141e3b879e53ebef36e54ec7befe2b4d9",
+          "version": "simcell-native-0.2.0"
+        },
+        "equality": "exact quanta and saved flux residuals within recorded serial engine profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:c01f07d2170c1539",
+        "profile": "conservative-fields-quanta-v1",
+        "rng": "unused",
+        "seed": 42,
+        "tick_seconds": 0.02,
+        "transition_ids": [],
+        "units": {
+          "amount": "molecule",
+          "concentration": "molecule/um3",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "shape": [
+        64,
+        64,
+        1
+      ],
+      "voxels": 4096,
+      "nodes": 1,
+      "edges": 0,
+      "fields": 2,
+      "domains": 1,
+      "substeps": 1,
+      "field_causal_numeric_bytes": 48,
+      "field_solver_scratch_numeric_bytes": 16,
+      "median_core_seconds": 1.6365e-05,
+      "median_ticks_per_second": 61106018.94286587,
+      "median_process_seconds": 0.0021182270002100267,
+      "all_hashes_identical": true,
+      "exact_balances": true,
+      "measurements": [
+        {
+          "core_seconds": 1.6585e-05,
+          "end_tick": 1000,
+          "field_flux_updates": 0,
+          "final_state_hash": "fnv1a64:d3b3f3738025f581",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.003126814999632188
+        },
+        {
+          "core_seconds": 1.6404e-05,
+          "end_tick": 1000,
+          "field_flux_updates": 0,
+          "final_state_hash": "fnv1a64:d3b3f3738025f581",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.0018847880000976147
+        },
+        {
+          "core_seconds": 1.6295e-05,
+          "end_tick": 1000,
+          "field_flux_updates": 0,
+          "final_state_hash": "fnv1a64:d3b3f3738025f581",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.002074502000141365
+        },
+        {
+          "core_seconds": 1.6314e-05,
+          "end_tick": 1000,
+          "field_flux_updates": 0,
+          "final_state_hash": "fnv1a64:d3b3f3738025f581",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.0021182270002100267
+        },
+        {
+          "core_seconds": 1.6365e-05,
+          "end_tick": 1000,
+          "field_flux_updates": 0,
+          "final_state_hash": "fnv1a64:d3b3f3738025f581",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.002744734000771132
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 5,
+        "process_seconds": 0.002257525999993959,
+        "core_seconds": 1.6285e-05,
+        "file_bytes": 98835,
+        "checkpoint_json_bytes": 2951
+      }
+    },
+    "spatial-16x16x1": {
+      "model_file_sha256": "ad381be9c4a8df0348daa01213577111b07fd9237db4a92ba1963f7716a6134c",
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "6e127b0141e3b879e53ebef36e54ec7befe2b4d9",
+          "version": "simcell-native-0.2.0"
+        },
+        "equality": "exact quanta and saved flux residuals within recorded serial engine profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:d3b525be6e1fe3f9",
+        "profile": "conservative-fields-quanta-v1",
+        "rng": "unused",
+        "seed": 42,
+        "tick_seconds": 0.02,
+        "transition_ids": [],
+        "units": {
+          "amount": "molecule",
+          "concentration": "molecule/um3",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "shape": [
+        16,
+        16,
+        1
+      ],
+      "voxels": 256,
+      "nodes": 256,
+      "edges": 480,
+      "fields": 2,
+      "domains": 1,
+      "substeps": 1,
+      "field_causal_numeric_bytes": 11808,
+      "field_solver_scratch_numeric_bytes": 4096,
+      "median_core_seconds": 0.00422653,
+      "median_ticks_per_second": 236600.71027533224,
+      "median_process_seconds": 0.005743007000091893,
+      "all_hashes_identical": true,
+      "exact_balances": true,
+      "measurements": [
+        {
+          "core_seconds": 0.00422653,
+          "end_tick": 1000,
+          "field_flux_updates": 960000,
+          "final_state_hash": "fnv1a64:8d4004dd3c22c18d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.005908293999709713
+        },
+        {
+          "core_seconds": 0.00423991,
+          "end_tick": 1000,
+          "field_flux_updates": 960000,
+          "final_state_hash": "fnv1a64:8d4004dd3c22c18d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.005743007000091893
+        },
+        {
+          "core_seconds": 0.00419261,
+          "end_tick": 1000,
+          "field_flux_updates": 960000,
+          "final_state_hash": "fnv1a64:8d4004dd3c22c18d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.005592772999989393
+        },
+        {
+          "core_seconds": 0.004130996,
+          "end_tick": 1000,
+          "field_flux_updates": 960000,
+          "final_state_hash": "fnv1a64:8d4004dd3c22c18d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.005593232999672182
+        },
+        {
+          "core_seconds": 0.004851104,
+          "end_tick": 1000,
+          "field_flux_updates": 960000,
+          "final_state_hash": "fnv1a64:8d4004dd3c22c18d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.006251768999391061
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 5,
+        "process_seconds": 0.006894308999108034,
+        "core_seconds": 0.004221613,
+        "file_bytes": 170107,
+        "checkpoint_json_bytes": 30565
+      }
+    },
+    "spatial-32x32x1": {
+      "model_file_sha256": "62fd77b0be392e2794ecdac2dd3e7da9389915af270fc53afd3cdf2269dc3fb3",
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "6e127b0141e3b879e53ebef36e54ec7befe2b4d9",
+          "version": "simcell-native-0.2.0"
+        },
+        "equality": "exact quanta and saved flux residuals within recorded serial engine profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:853c34e6d8e1b325",
+        "profile": "conservative-fields-quanta-v1",
+        "rng": "unused",
+        "seed": 42,
+        "tick_seconds": 0.02,
+        "transition_ids": [],
+        "units": {
+          "amount": "molecule",
+          "concentration": "molecule/um3",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "shape": [
+        32,
+        32,
+        1
+      ],
+      "voxels": 1024,
+      "nodes": 1024,
+      "edges": 1984,
+      "fields": 2,
+      "domains": 1,
+      "substeps": 1,
+      "field_causal_numeric_bytes": 48160,
+      "field_solver_scratch_numeric_bytes": 16384,
+      "median_core_seconds": 0.017385737,
+      "median_ticks_per_second": 57518.4129381458,
+      "median_process_seconds": 0.019470393999654334,
+      "all_hashes_identical": true,
+      "exact_balances": true,
+      "measurements": [
+        {
+          "core_seconds": 0.01704034,
+          "end_tick": 1000,
+          "field_flux_updates": 3968000,
+          "final_state_hash": "fnv1a64:ed1d1345a9c4b48d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.019183174000318104
+        },
+        {
+          "core_seconds": 0.017473979,
+          "end_tick": 1000,
+          "field_flux_updates": 3968000,
+          "final_state_hash": "fnv1a64:ed1d1345a9c4b48d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.020052283999575593
+        },
+        {
+          "core_seconds": 0.017096775,
+          "end_tick": 1000,
+          "field_flux_updates": 3968000,
+          "final_state_hash": "fnv1a64:ed1d1345a9c4b48d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.019132364000142843
+        },
+        {
+          "core_seconds": 0.017385737,
+          "end_tick": 1000,
+          "field_flux_updates": 3968000,
+          "final_state_hash": "fnv1a64:ed1d1345a9c4b48d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.019470393999654334
+        },
+        {
+          "core_seconds": 0.018009239,
+          "end_tick": 1000,
+          "field_flux_updates": 3968000,
+          "final_state_hash": "fnv1a64:ed1d1345a9c4b48d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.020315466999818454
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 5,
+        "process_seconds": 0.02749347100052546,
+        "core_seconds": 0.01831098,
+        "file_bytes": 637039,
+        "checkpoint_json_bytes": 104869
+      }
+    },
+    "spatial-64x64x1": {
+      "model_file_sha256": "c1cffcf15cb809e0d13ad0c8ab5a9f26b69fa8537413fa13902696507a3d2a5b",
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "6e127b0141e3b879e53ebef36e54ec7befe2b4d9",
+          "version": "simcell-native-0.2.0"
+        },
+        "equality": "exact quanta and saved flux residuals within recorded serial engine profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:625f2dc2bace8c7f",
+        "profile": "conservative-fields-quanta-v1",
+        "rng": "unused",
+        "seed": 42,
+        "tick_seconds": 0.02,
+        "transition_ids": [],
+        "units": {
+          "amount": "molecule",
+          "concentration": "molecule/um3",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "shape": [
+        64,
+        64,
+        1
+      ],
+      "voxels": 4096,
+      "nodes": 4096,
+      "edges": 8064,
+      "fields": 2,
+      "domains": 1,
+      "substeps": 1,
+      "field_causal_numeric_bytes": 194592,
+      "field_solver_scratch_numeric_bytes": 65536,
+      "median_core_seconds": 0.074756984,
+      "median_ticks_per_second": 13376.676619270784,
+      "median_process_seconds": 0.08067276000019774,
+      "all_hashes_identical": true,
+      "exact_balances": true,
+      "measurements": [
+        {
+          "core_seconds": 0.074756984,
+          "end_tick": 1000,
+          "field_flux_updates": 16128000,
+          "final_state_hash": "fnv1a64:0484b43a987f228d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.08361424799932138
+        },
+        {
+          "core_seconds": 0.071495937,
+          "end_tick": 1000,
+          "field_flux_updates": 16128000,
+          "final_state_hash": "fnv1a64:0484b43a987f228d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.07758849799938616
+        },
+        {
+          "core_seconds": 0.074142275,
+          "end_tick": 1000,
+          "field_flux_updates": 16128000,
+          "final_state_hash": "fnv1a64:0484b43a987f228d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.07929549100026634
+        },
+        {
+          "core_seconds": 0.075313926,
+          "end_tick": 1000,
+          "field_flux_updates": 16128000,
+          "final_state_hash": "fnv1a64:0484b43a987f228d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.08067276000019774
+        },
+        {
+          "core_seconds": 0.075271774,
+          "end_tick": 1000,
+          "field_flux_updates": 16128000,
+          "final_state_hash": "fnv1a64:0484b43a987f228d",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.08095276899985038
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 5,
+        "process_seconds": 0.09936277800079552,
+        "core_seconds": 0.073676828,
+        "file_bytes": 2521585,
+        "checkpoint_json_bytes": 404005
+      }
+    },
+    "spatial-16x16x16": {
+      "model_file_sha256": "8e8a63d07e5f4474d9558974214f1b62b89c74fe8fcdbc1a7959d11314af9dcd",
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "6e127b0141e3b879e53ebef36e54ec7befe2b4d9",
+          "version": "simcell-native-0.2.0"
+        },
+        "equality": "exact quanta and saved flux residuals within recorded serial engine profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:9a484f305e611f8b",
+        "profile": "conservative-fields-quanta-v1",
+        "rng": "unused",
+        "seed": 42,
+        "tick_seconds": 0.02,
+        "transition_ids": [],
+        "units": {
+          "amount": "molecule",
+          "concentration": "molecule/um3",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "shape": [
+        16,
+        16,
+        16
+      ],
+      "voxels": 4096,
+      "nodes": 4096,
+      "edges": 11520,
+      "fields": 2,
+      "domains": 1,
+      "substeps": 1,
+      "field_causal_numeric_bytes": 249888,
+      "field_solver_scratch_numeric_bytes": 65536,
+      "median_core_seconds": 0.103763404,
+      "median_ticks_per_second": 9637.309122973644,
+      "median_process_seconds": 0.11248676800005342,
+      "all_hashes_identical": true,
+      "exact_balances": true,
+      "measurements": [
+        {
+          "core_seconds": 0.126993824,
+          "end_tick": 1000,
+          "field_flux_updates": 23040000,
+          "final_state_hash": "fnv1a64:6b346e433b64f153",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.13748467999994318
+        },
+        {
+          "core_seconds": 0.103763404,
+          "end_tick": 1000,
+          "field_flux_updates": 23040000,
+          "final_state_hash": "fnv1a64:6b346e433b64f153",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.11162747299931652
+        },
+        {
+          "core_seconds": 0.102734195,
+          "end_tick": 1000,
+          "field_flux_updates": 23040000,
+          "final_state_hash": "fnv1a64:6b346e433b64f153",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.10949793800045882
+        },
+        {
+          "core_seconds": 0.102330751,
+          "end_tick": 1000,
+          "field_flux_updates": 23040000,
+          "final_state_hash": "fnv1a64:6b346e433b64f153",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.11327310400065471
+        },
+        {
+          "core_seconds": 0.106343051,
+          "end_tick": 1000,
+          "field_flux_updates": 23040000,
+          "final_state_hash": "fnv1a64:6b346e433b64f153",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.11248676800005342
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 5,
+        "process_seconds": 0.13294767099978344,
+        "core_seconds": 0.104137334,
+        "file_bytes": 3182715,
+        "checkpoint_json_bytes": 538154
+      }
+    },
+    "spatial-32x32x32": {
+      "model_file_sha256": "433b989abf0a9e5914e8c9f0c119cb909d5912fa76c54114600a8c78070f1439",
+      "manifest": {
+        "engine": {
+          "architecture": "x86_64",
+          "build": "release",
+          "compiler": "14.2.0",
+          "math_runtime": "glibc-2.41",
+          "platform": "linux",
+          "pointer_bits": 64,
+          "revision": "6e127b0141e3b879e53ebef36e54ec7befe2b4d9",
+          "version": "simcell-native-0.2.0"
+        },
+        "equality": "exact quanta and saved flux residuals within recorded serial engine profile",
+        "mode": "indexed",
+        "model_hash": "fnv1a64:65d34cf04ae4130b",
+        "profile": "conservative-fields-quanta-v1",
+        "rng": "unused",
+        "seed": 42,
+        "tick_seconds": 0.02,
+        "transition_ids": [],
+        "units": {
+          "amount": "molecule",
+          "concentration": "molecule/um3",
+          "length": "um",
+          "time": "s"
+        }
+      },
+      "shape": [
+        32,
+        32,
+        32
+      ],
+      "voxels": 32768,
+      "nodes": 32768,
+      "edges": 95232,
+      "fields": 2,
+      "domains": 1,
+      "substeps": 1,
+      "field_causal_numeric_bytes": 2048032,
+      "field_solver_scratch_numeric_bytes": 524288,
+      "median_core_seconds": 0.884087589,
+      "median_ticks_per_second": 1131.1096461959269,
+      "median_process_seconds": 0.9366854649997549,
+      "all_hashes_identical": true,
+      "exact_balances": true,
+      "measurements": [
+        {
+          "core_seconds": 0.884087589,
+          "end_tick": 1000,
+          "field_flux_updates": 190464000,
+          "final_state_hash": "fnv1a64:35879b5ea6882393",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.9427324280004541
+        },
+        {
+          "core_seconds": 0.863243221,
+          "end_tick": 1000,
+          "field_flux_updates": 190464000,
+          "final_state_hash": "fnv1a64:35879b5ea6882393",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.9366854649997549
+        },
+        {
+          "core_seconds": 0.905266936,
+          "end_tick": 1000,
+          "field_flux_updates": 190464000,
+          "final_state_hash": "fnv1a64:35879b5ea6882393",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.9471207489996232
+        },
+        {
+          "core_seconds": 0.869368629,
+          "end_tick": 1000,
+          "field_flux_updates": 190464000,
+          "final_state_hash": "fnv1a64:35879b5ea6882393",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.910138860999723
+        },
+        {
+          "core_seconds": 0.891963308,
+          "end_tick": 1000,
+          "field_flux_updates": 190464000,
+          "final_state_hash": "fnv1a64:35879b5ea6882393",
+          "firings": 0,
+          "guard_evaluations": 0,
+          "particle_steps": 0,
+          "start_tick": 0,
+          "process_seconds": 0.935692519999975
+        }
+      ],
+      "sampled_export": {
+        "interval_ticks": 250,
+        "frames": 5,
+        "process_seconds": 1.1473451530000602,
+        "core_seconds": 0.860263885,
+        "file_bytes": 25401439,
+        "checkpoint_json_bytes": 4139050
+      }
+    }
+  },
+  "cpu": "AMD EPYC 9V45 96-Core Processor"
+}
