@@ -1,8 +1,8 @@
 {
   "format": "simcell.field-numerics.v1",
-  "test_source_revision": "cc8afccabd451093cb51ae099f341b8b28d20408",
-  "test_source_sha256": "e6131c5bbfdec95a5ba77c356faf6e22714c9a6c0b4e1c17ddb2421d71822424",
-  "engine_source_revision": "8f3a099e1eb89cc863660124ba69b79f1d459a0b",
+  "test_source_revision": "6e127b0141e3b879e53ebef36e54ec7befe2b4d9",
+  "test_source_sha256": "1c31dd81d91863c8d398dc5a3404fd5aab47f845428857cb8a43ad53057af7f8",
+  "engine_source_revision": "6e127b0141e3b879e53ebef36e54ec7befe2b4d9",
   "profile": "conservative-fields-quanta-v1",
   "compiler": "GCC 14.2.0 Release",
   "scope": "Rounded values printed by real native analytic acceptance cases. Grid and time errors are independent from exact quantum balance. See source for all definitions and tolerances.",

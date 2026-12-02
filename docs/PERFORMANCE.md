@@ -146,19 +146,19 @@ Ein Aufwärmlauf und fünf Messläufe je Modell, Seed 42, ein nativer Simulation
 GCC 14.2.0 Release (`-O3 -DNDEBUG`, `-ffp-contract=off`), x86_64/glibc 2.41 auf
 einem geteilten AMD-EPYC-9V45-Host. Kein CPU-Pinning oder Frequenzmanagement.
 Die Rohdaten dokumentieren die tatsächlich gebaute Revision
-`8f3a099e1eb89cc863660124ba69b79f1d459a0b` und Binary-/Modell-/Skripthashes.
+`6e127b0141e3b879e53ebef36e54ec7befe2b4d9` und Binary-/Modell-/Skripthashes.
 
 | Fall | Knoten / Stoffe | 1000 Ticks Kernzeit, Median | Prozesszeit, Median |
 | --- | --- | --- | --- |
-| Gemeinsamer Produktions-/Exportregler | 2 / 1 | 0,058 ms | 1,536 ms |
-| Räumliches Cytosol mit selektiver Membran | 161 / 2 | 14,418 ms | 17,351 ms |
-| Sekretorischer Weg mit Paketen | 5 / 3 | 0,360 ms | 2,300 ms |
-| Gemischter Pool, 64 × 64 × 1 Anzeigevoxel | 1 / 2 | 0,016 ms | 2,265 ms |
-| Räumlich 16 × 16 × 1 | 256 / 2 | 4,179 ms | 5,576 ms |
-| Räumlich 32 × 32 × 1 | 1024 / 2 | 17,010 ms | 19,407 ms |
-| Räumlich 64 × 64 × 1 | 4096 / 2 | 72,232 ms | 78,337 ms |
-| Räumlich 16 × 16 × 16 | 4096 / 2 | 104,540 ms | 110,628 ms |
-| Räumlich 32 × 32 × 32 | 32768 / 2 | 872,610 ms | 940,846 ms |
+| Gemeinsamer Produktions-/Exportregler | 2 / 1 | 0,059 ms | 1,924 ms |
+| Räumliches Cytosol mit selektiver Membran | 161 / 2 | 14,166 ms | 15,762 ms |
+| Sekretorischer Weg mit Paketen | 5 / 3 | 0,372 ms | 2,211 ms |
+| Gemischter Pool, 64 × 64 × 1 Anzeigevoxel | 1 / 2 | 0,016 ms | 2,118 ms |
+| Räumlich 16 × 16 × 1 | 256 / 2 | 4,227 ms | 5,743 ms |
+| Räumlich 32 × 32 × 1 | 1024 / 2 | 17,386 ms | 19,470 ms |
+| Räumlich 64 × 64 × 1 | 4096 / 2 | 74,757 ms | 80,673 ms |
+| Räumlich 16 × 16 × 16 | 4096 / 2 | 103,763 ms | 112,487 ms |
+| Räumlich 32 × 32 × 32 | 32768 / 2 | 884,088 ms | 936,685 ms |
 
 Die Skalierungsfälle halten Voxelabstand 1 µm und Tickdauer 0,02 s fest; sie
 vergrößern den physikalischen Raum. Sie sind **keine Gitterkonvergenzmessung bei
@@ -179,7 +179,7 @@ Der größte Fall führt 190464000 Flussupdates aus. Seine Zahlenarrays benötig
 Diese berechneten **Nutzdatenumfänge sind kein gemessenes RSS** und schließen Modell-
 geometrie, Container/Allocator, PN-Zustand, Historie und Browser aus. Ein vollständiger
 Checkpoint als JSON hat 4,139 MB. Ein separater Export mit fünf Bildern erzeugte
-25,401 MB und benötigte 1,195 s Prozesszeit. Er überschreitet damit bereits das
+25,401 MB und benötigte 1,147 s Prozesszeit. Er überschreitet damit bereits das
 20-MB-Importlimit des kleinen Viewers. Seltenere Ausgabe, kleinere Felder oder ein
 späteres binäres Streaming sind nötig, bevor große Ergebnisse komfortabel live werden.
 
