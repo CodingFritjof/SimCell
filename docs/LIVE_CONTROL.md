@@ -1,5 +1,9 @@
 # Kontinuierlicher nativer Lauf
 
+Ergänzung 02.12.2026: Die [v2-Anleitung](CONCENTRATION_KERNEL.md) beschreibt
+Felddosen (`domain`, `species`, `delta`, optionale Position), Feld-Checkpoints und
+Bearbeitung von Räumen/Membranen. Die nachfolgenden v1-Steueroperationen gelten weiter.
+
 Vertrag für den Ausbau von #15/#20/#23, 01.12.2026.
 
 Der C++-Prozess besitzt Runtime, Simulationsuhr und Laufzustand. Ein lokales Python-

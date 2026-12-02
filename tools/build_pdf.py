@@ -30,7 +30,8 @@ from reportlab.platypus.tableofcontents import TableOfContents
 ROOT = Path(__file__).resolve().parents[1]
 FILES = [
     "docs/ARCHITECTURE.md", "docs/COUPLING.md", "docs/LIBRARY_EVALUATION.md",
-    "docs/RABBITMQ.md", "docs/PERFORMANCE.md", "docs/ROADMAP.md",
+    "docs/RABBITMQ.md", "docs/CONCENTRATION_KERNEL.md", "docs/CONCENTRATION_BACKLOG.md",
+    "docs/PERFORMANCE.md", "docs/ROADMAP.md",
     "docs/adr/0001-kernel-and-distribution.md", "docs/SOURCES.md",
 ]
 INK = colors.HexColor("#172e3c")
@@ -182,7 +183,7 @@ class Report(BaseDocTemplate):
         canvas.drawString(19 * mm, A4[1] - 10.5 * mm, "SIMCELL")
         canvas.setFillColor(GRAY)
         canvas.setFont("DejaVu", 7)
-        canvas.drawRightString(A4[0] - 19 * mm, A4[1] - 10.5 * mm, "Architektur und Performance | 26.11.2026")
+        canvas.drawRightString(A4[0] - 19 * mm, A4[1] - 10.5 * mm, "Architektur und Performance | 02.12.2026")
         canvas.drawString(19 * mm, 10 * mm, "Version 1.0 | Entwurf und dokumentierte Orientierungswerte")
         canvas.drawRightString(A4[0] - 19 * mm, 10 * mm, str(doc.page))
         canvas.restoreState()
@@ -270,7 +271,7 @@ def build(output):
                                 ("LEFTPADDING", (0, 0), (-1, -1), 14), ("RIGHTPADDING", (0, 0), (-1, -1), 14),
                                 ("TOPPADDING", (0, 0), (-1, -1), 14), ("BOTTOMPADDING", (0, 0), (-1, -1), 10)]))
     story.extend([callout, Spacer(1, 13 * mm),
-                  Paragraph("Version 1.0 | 26. November 2026", st["body"]),
+                  Paragraph("Version 1.1 | 2. Dezember 2026", st["body"]),
                   Paragraph("Recherche in zwei Prüfrunden, Architekturvorschlag und ein lokaler Orientierungsbenchmark. Die externen Engines wurden nicht vergleichend gemessen.", st["small"]),
                   Paragraph('<link href="https://github.com/CodingFritjof/SimCell" color="#007b80">github.com/CodingFritjof/SimCell</link>', st["small"]),
                   PageBreak(), Paragraph("Inhalt", st["h1"])])

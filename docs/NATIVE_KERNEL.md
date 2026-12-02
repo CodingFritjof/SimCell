@@ -1,5 +1,8 @@
 # Nativer Simulationskern v1
 
+Seit 02.12.2026 ergänzt der [Konzentrationskern v2](CONCENTRATION_KERNEL.md)
+diese unverändert gültige v1-Semantik um gemeinsame Stoffräume und Membranen.
+
 Stand: 01.12.2026. Implementierungsstand und verbindliche Semantik für #14–#20;
 Anzeige zu #23. Konkrete Abdeckung und Lücken: [KERNEL_TICKET_COVERAGE.md](KERNEL_TICKET_COVERAGE.md).
 

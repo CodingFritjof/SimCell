@@ -1,8 +1,11 @@
 # Gemeinsame Stoffräume, Membranen und Konzentrationen
 
-Stand: 01.12.2026. **Ausbauvorschlag, noch kein implementiertes Solverprofil.**
-Die neue Simulationserklärung und der Transportinspektor sind umgesetzt; gemeinsame
-Konzentrationsfelder und Zellmembranen benötigen eigene Änderungen am nativen Kern.
+Recherche: 01.12.2026; Umsetzung: 02.12.2026 in [PR #45](https://github.com/CodingFritjof/SimCell/pull/45).
+**Gemeinsame Pools, räumliche Felder und das sekretorische Funktionsbeispiel sind
+im nativen v2-Kern implementiert.** [Vertrag und Bedienung](CONCENTRATION_KERNEL.md),
+[Tickets und Nachweise](CONCENTRATION_BACKLOG.md), [Messungen](PERFORMANCE.md).
+Die folgenden Abschnitte halten die fachliche Herleitung und externe Kandidaten
+fest. Teilchenadapter, freie Membranformen und biologische Kalibrierung bleiben offen.
 
 ## Was der frei wandernde Punkt heute bedeutet
 
@@ -11,14 +14,14 @@ bei Diffusion ein einzelnes Molekül. Im mittleren Beispiel sind grüne Punkte S
 Ein Bildschirmbild allein bestimmt seine ID und den Transporttyp nicht eindeutig.
 Der neue Klick-Inspektor zeigt diese Angaben aus dem tatsächlichen Kernzustand.
 
-Die aktuelle Diffusion verwendet 3D-Brownsche Bewegung im globalen reflektierenden
+Die weiterhin verfügbare v1-Diffusion verwendet 3D-Brownsche Bewegung im globalen reflektierenden
 Quader `space`. Jedes Molekül besitzt bereits einen festgelegten Empfänger. Aufnahme
 erfolgt nur an einer Tickgrenze innerhalb dessen 3D-Zielradius. Es kann lange und weit
 außerhalb des Kreises der Kompartimente wandern. Ein scheinbarer Kontakt in der
 x/y-Projektion muss in z kein Kontakt sein. Die gestrichelte Route führt ein
 diffundierendes Molekül nicht entlang der Linie.
 
-Dies ist Transport zwischen Mengenpools, noch keine Reaktions-Diffusionsumgebung
+Dies ist in v1 Transport zwischen Mengenpools, noch keine Reaktions-Diffusionsumgebung
 mit frei wählbarem Empfänger oder gemeinsamem Cytosol. Die gezeichneten Kreise sind
 Standorte, keine undurchlässigen Hüllen. `volume_um3` beeinflusst im v1-Kern keine
 Reaktionsrate. Der Compiler verlangt lokale Eingänge/Guards und explizite Routen für
@@ -63,8 +66,8 @@ Bei tierischen Zellen ist die äußere Grenze eine Zellmembran. Beim Insulinbeis
 ist Glukose ein zentraler Auslöser der Sekretion; es ist kein einfacher Regler für
 eine gewünschte Insulinkonzentration im Cytosol. Der sekretorische Weg umfasst ER,
 Golgi und sekretorische Granula; die Abgabe nach außen erfolgt durch Exocytose.
-Ein solcher Weg kann später als vereinfachtes, ausdrücklich nicht kalibriertes
-Modell dienen. Ein generischer Produktions-/Exportregler ist der bessere erste
+Ein solcher Weg dient in `secretory` als vereinfachtes, ausdrücklich nicht kalibriertes
+Modell. `shared` liefert den generischen Produktions-/Exportregler als ersten
 Funktionstest. [S5]
 
 ## Konzentrationen und Geschwindigkeit
@@ -75,16 +78,17 @@ Zur Umrechnung: `1 µM = 602,214076 Moleküle/µm³`; also
 müssen Teil des Modellvertrags sein. Freie, gebundene und transportierte Mengen
 dürfen nicht ungeprüft zu einer verfügbaren Konzentration addiert werden.
 
-Ein globaler Mittelwert enthält keine Gradienten. Für lokale Unterschiede wird
-später ein Stofffeld `c(x,y,z,t)` benötigt. Ein Finite-Volumen-Verfahren entwickelt
+Ein globaler Mittelwert enthält keine Gradienten. Für lokale Unterschiede verwendet
+v2 ein Stofffeld `c(x,y,z,t)`. Ein Finite-Volumen-Verfahren entwickelt
 Diffusion, Produktion, Verbrauch und Membranflüsse pro Gitterzelle. Stoffaustausch
 wird auf beiden Seiten einer Fläche mit entgegengesetztem Vorzeichen verbucht.
 An undurchlässigen Flächen gilt Nullfluss; aktive Ausfuhr ist ein eigener Prozess.
 
-**Vorschlag für Leistung:** zunächst wenige gut durchmischte Domains, dann ein
+**Umgesetzter Ansatz für Leistung:** zunächst wenige gut durchmischte Domains, dann ein
 regelmäßiges Feldgitter. Bei hohen Molekülzahlen ist die Arbeit eines Feldlösers an
 Gitterzellen/Stoffe statt an jedes Molekül gebunden. Das ist eine begründete
-Optimierungshypothese, kein gemessener Geschwindigkeitsnachweis. Seltene Moleküle,
+Optimierungsidee; die lokalen [Messungen](PERFORMANCE.md) vergleichen eigene Modelle,
+keine externen Engines. Seltene Moleküle,
 räumliche Fluktuationen und Kontaktreaktionen können eine Teilchenmethode erfordern.
 Ein späterer Hybrid muss Stoffbesitz und Übergaben ausdrücklich bilanzieren.
 
@@ -103,15 +107,16 @@ damit nicht automatisch abgedeckt. Das muss am konkreten Adapter geprüft werden
 Bei Smoldyn unterscheidet die Projektseite LGPL-Kern und GPL-Pythonbindungen;
 für eine Einbindung sind Version und tatsächlich verwendete Teile festzuhalten. [S4]
 
-Es wurde in dieser Runde **kein** externer Solver installiert oder vergleichend
+Es wurde auch für den v2-Ausbau **kein** externer Solver installiert oder vergleichend
 gemessen. Die bestehenden C++-Messwerte sind kein fairer Vergleich mit diesen
 Werkzeugen. Erst gleiche Geometrie, Randbedingungen, Reaktionen, Fehlergrenzen und
 Ausgaben machen Laufzeiten vergleichbar.
 
 ## Darstellung auf Basis der bestehenden Oberfläche
 
-Das aktuelle Layout mit dunkler Raumansicht, Zustandsliste, Steuerung und Verlauf
-kann bleiben. Für das räumliche Modell würde es folgende Ergänzungen erhalten:
+Das Layout mit dunkler Raumansicht, Zustandsliste, Steuerung und Verlauf bleibt.
+Der Ausbau liefert die ersten vier folgenden Ergänzungen. Eine frei aufgezeichnete
+Einzelteilchentrajektorie bleibt eine optionale spätere Ergänzung:
 
 1. Membranen als erkennbare Konturen; Organellen im Innenraum, Außenraum beschriftet.
 2. Stoffauswahl und halbtransparente Konzentrationskarte mit beschrifteter Farbskala
@@ -128,6 +133,9 @@ Für Vergleiche wird die Farbskala fixiert; eine automatische Skala muss sichtba
 gekennzeichnet sein. Eine 2D-Projektion ist von einer echten Schnittebene zu trennen.
 
 ## Kleine, überprüfbare Ausbaustufen
+
+Stufen A und B sowie das Feld-/Vesikelbeispiel aus C sind umgesetzt. Die optionale
+Einzelmolekül-/Hybridkopplung aus C bleibt ausdrücklich außerhalb von PR #45.
 
 | Stufe | Ergebnis | Wesentliche Abnahme |
 | --- | --- | --- |

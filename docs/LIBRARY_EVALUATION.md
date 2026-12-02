@@ -2,6 +2,13 @@
 
 Stand: 26.11.2026 | Zwei Recherche- und Prüfrunden
 
+Implementierungsnachtrag 02.12.2026: Der [v2-Kern](CONCENTRATION_KERNEL.md) benutzt
+für die festgelegte kleine PN-/L-/Feldsemantik eine eigene konservative C++-Implementierung.
+[Analytische Prüfungen und lokale Messwerte](PERFORMANCE.md) begründen deren
+prüfbaren Umfang, keine Überlegenheit gegenüber externen Engines. BioFVM und
+Smoldyn bleiben [recherchierte Adapterkandidaten](SPATIAL_CONCENTRATIONS.md);
+ein gleichwertiger externer Laufzeitvergleich gehört weiterhin zu #21.
+
 ## 1. Entscheidungsvorschlag
 
 Für SimCell empfiehlt sich ein schmaler eigener Ausführungskern für die benötigten Petri-Netz- und L-System-Regeln, mit gemeinsamem Scheduler und Zustand. Numerische Solver werden eingebunden. Vor einer größeren Eigenentwicklung wird lpfg als vorhandener nativer L-System-Kandidat gegen diesen Ansatz geprüft.

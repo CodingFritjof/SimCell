@@ -1,0 +1,26 @@
+{
+  "format": "simcell.field-numerics.v1",
+  "test_source_revision": "cc8afccabd451093cb51ae099f341b8b28d20408",
+  "test_source_sha256": "e6131c5bbfdec95a5ba77c356faf6e22714c9a6c0b4e1c17ddb2421d71822424",
+  "engine_source_revision": "8f3a099e1eb89cc863660124ba69b79f1d459a0b",
+  "profile": "conservative-fields-quanta-v1",
+  "compiler": "GCC 14.2.0 Release",
+  "scope": "Rounded values printed by real native analytic acceptance cases. Grid and time errors are independent from exact quantum balance. See source for all definitions and tolerances.",
+  "two_room_relative_error": 0.000673627,
+  "two_room_time_absolute_errors": {
+    "0.04": 0.00185472,
+    "0.02": 0.000923721,
+    "0.01": 0.000460721
+  },
+  "cosine_grid_l2_errors": {
+    "4": 0.000797169,
+    "8": 0.000203987,
+    "16": 5.17303e-05
+  },
+  "cosine_time_normalized_l2_errors": {
+    "0.002": 1.55256e-05,
+    "0.001": 7.75786e-06,
+    "0.0005": 3.87757e-06
+  },
+  "stdout": "PASS accessible volumes exclude children and mixed nodes share amounts\nPASS volume doubling halves concentration and uM conversion has exact boundary\nPASS two independent producers feed unaddressed sensor with old-state L barrier\nPASS field inputs reserve atomically and delayed conversion balances species\nPASS impermeable and species-selective membrane conserves exact quanta\n  two-room relative error 0.000673627\nPASS two-room exchange agrees with analytic exponential below one percent\n  cosine L2 errors 0.000797169 0.000203987 5.17303e-05\nPASS spatial Neumann diffusion converges for a cosine profile\n  time errors 0.00185472 0.000923721 0.000460721\nPASS time refinement reduces analytic two-room exchange error\n  cosine time normalized L2 errors 1.55256e-05 7.75786e-06 3.87757e-06\nPASS cosine time refinement converges to the exact fixed-grid diffusion mode\nPASS subquantum membrane flux accumulates and resumes without losing residuals\nPASS sensor minimum is inclusive and maximum exclusive at quantum precision\nPASS constant spatial concentration remains stationary and substeps prevent negative amounts\nPASS L concentration hysteresis holds state between separate thresholds\nPASS active membrane export preserves inside plus outside and records flux\nPASS repeat split reference canonical order and checkpoint retain complete field trajectory\nPASS fractional external doses are exact atomic and checkpointed\nPASS invalid geometry units stability references and quantities reject\nPASS cross-domain vesicles require a complete ordered membrane chain\n18 field groups passed, 0 failed\n"
+}
