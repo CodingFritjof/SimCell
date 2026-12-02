@@ -59,11 +59,30 @@ Json Runtime::state() const {
         events.push_back({{"due", e.due}, {"id", e.id}, {"transition", e.transition}});
         pending.pop();
     }
-    return {{"tick", tick_}, {"next_module", next_module_}, {"next_particle", next_particle_}, {"next_event", next_event_},
+    Json result{{"tick", tick_}, {"next_module", next_module_}, {"next_particle", next_particle_}, {"next_event", next_event_},
         {"marking", marking_}, {"next_ready", next_ready_}, {"firing_counts", firing_counts_},
         {"ledger", {{"reacting", reacting_}, {"produced", produced_}, {"consumed", consumed_},
                     {"external_in", external_in_}, {"external_out", external_out_}}},
         {"modules", modules}, {"particles", particles}, {"events", events}};
+    if (model_->spatial) {
+        result["field_state"] = fields_.state();
+        Json sensors=Json::array();
+        auto describe=[&](const auto& entry,const char*kind) {
+            for(const auto&g:entry.concentrations) {
+                const auto&l=model_->field_layout;
+                const double volume=g.node==no_index?l.domains[g.domain].volume:l.node_volume[g.node];
+                const double factor=static_cast<double>(field_quantum)*volume*l.concentration_factor;
+                sensors.push_back({{"id",entry.id},{"kind",kind},{"compartment",entry.compartment},{"field",g.field},
+                    {"domain",g.domain},{"sample",g.node==no_index?"mean":"local"},{"value",fields_.concentration(g)},
+                    {"min",static_cast<double>(g.minimum)/factor},{"max",g.has_maximum?Json(static_cast<double>(g.maximum)/factor):Json(nullptr)},
+                    {"passed",fields_.accepts(g)}});
+            }
+        };
+        for(const auto&t:model_->transitions) describe(t,"transition");
+        for(const auto&r:model_->rules) describe(r,"rule");
+        result["sensors"]=std::move(sensors);
+    }
+    return result;
 }
 Json Runtime::manifest() const {
 #ifdef _MSC_VER
@@ -99,15 +118,17 @@ Json Runtime::manifest() const {
 #endif
     Json transition_ids = Json::array();
     for (const auto& t : model_->transitions) transition_ids.push_back(t.id);
-    return {{"engine", {{"version", engine_version}, {"revision", SIMCELL_REVISION}, {"compiler", compiler},
+    Json result{{"engine", {{"version", model_->spatial ? "simcell-native-0.2.0" : engine_version}, {"revision", SIMCELL_REVISION}, {"compiler", compiler},
                         {"platform", platform}, {"architecture", architecture}, {"math_runtime", math_runtime},
                         {"build", build}, {"pointer_bits", sizeof(void*) * 8}}},
-        {"profile", model_->has_diffusion() ? "brownian-pcg32-v1" : "discrete-ticks-v1"},
+        {"profile", model_->spatial ? "conservative-fields-quanta-v1" : model_->has_diffusion() ? "brownian-pcg32-v1" : "discrete-ticks-v1"},
         {"model_hash", model_->hash}, {"tick_seconds", model_->tick_seconds}, {"seed", seed_},
         {"mode", mode_ == ExecutionMode::indexed ? "indexed" : "reference"},
         {"rng", model_->has_diffusion() ? "pcg-xsh-rr-64-32/box-muller-no-cache-v1" : "unused"},
         {"units", model_->document.at("units")}, {"transition_ids", transition_ids},
         {"equality", model_->has_diffusion() ? "exact within recorded engine profile" : "exact integer causal state; spatial doubles within recorded profile"}};
+    if(model_->spatial) { result["field_layout"]=model_->field_layout.metadata; result["equality"]="exact quanta and saved flux residuals within recorded serial engine profile"; }
+    return result;
 }
 Json Runtime::checkpoint() const {
     require(!failed_, "cannot checkpoint a failed run; reset or restore first");
@@ -135,7 +156,8 @@ void Runtime::restore(const Json& checkpoint) {
     *this = std::move(candidate);
 }
 void Runtime::load_state(const Json& state) {
-    exact_fields(state, {"tick", "next_module", "next_particle", "next_event", "marking", "next_ready", "firing_counts", "ledger", "modules", "particles", "events"});
+    if(model_->spatial) exact_fields(state, {"tick", "next_module", "next_particle", "next_event", "marking", "next_ready", "firing_counts", "ledger", "modules", "particles", "events", "field_state", "sensors"});
+    else exact_fields(state, {"tick", "next_module", "next_particle", "next_event", "marking", "next_ready", "firing_counts", "ledger", "modules", "particles", "events"});
     tick_ = natural(state.at("tick"), "tick");
     next_module_ = natural(state.at("next_module"), "next_module", true);
     next_particle_ = natural(state.at("next_particle"), "next_particle", true);
@@ -220,6 +242,7 @@ void Runtime::load_state(const Json& state) {
         else require(next_ready_[i] >= period && next_ready_[i] - period < tick_, "invalid transition cooldown");
     }
     require(next_event_ == firings + 1, "event allocator disagrees with firing counts");
+    if(model_->spatial) fields_.restore(state.at("field_state"));
     require(this->state() == state, "noncanonical checkpoint state");
 }
 } // namespace simcell

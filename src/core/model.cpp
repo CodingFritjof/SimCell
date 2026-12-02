@@ -132,11 +132,17 @@ std::vector<Arc> arcs(Json& object, const char* key, const Index& places, const 
 } // namespace
 
 std::shared_ptr<const Model> Model::compile(Json doc) {
-    keys(doc, {"schema", "name", "units", "tick_seconds", "rewrite_interval", "space", "limits", "species",
+    const bool spatial = doc.at("schema") == "simcell.model.v2";
+    require(spatial || doc.at("schema") == "simcell.model.v1", "unsupported model schema");
+    if (spatial) keys(doc, {"schema", "name", "units", "tick_seconds", "rewrite_interval", "space", "limits", "species",
+               "symbols", "compartments", "places", "routes", "transitions", "modules", "rules", "field_grid", "domains", "fields", "membranes", "field_seeds"});
+    else keys(doc, {"schema", "name", "units", "tick_seconds", "rewrite_interval", "space", "limits", "species",
                "symbols", "compartments", "places", "routes", "transitions", "modules", "rules"});
-    require(doc.at("schema") == "simcell.model.v1", "unsupported model schema");
-    require(doc.at("units") == Json{{"time", "s"}, {"length", "um"}, {"amount", "molecule"}}, "units must be s, um, molecule");
+    auto units = doc.at("units");
+    if (spatial) { require(units.contains("concentration") && (units["concentration"] == "molecule/um3" || units["concentration"] == "uM"), "unsupported concentration unit"); units.erase("concentration"); }
+    require(units == Json{{"time", "s"}, {"length", "um"}, {"amount", "molecule"}}, "units must be s, um, molecule");
     auto m = std::make_shared<Model>();
+    m->spatial = spatial;
     m->name = doc.at("name").get<std::string>();
     require(!m->name.empty() && m->name.size() <= 200, "invalid model name");
     m->tick_seconds = finite_number(doc.at("tick_seconds"), "tick_seconds");
@@ -158,11 +164,17 @@ std::shared_ptr<const Model> Model::compile(Json doc) {
     require(!m->species.empty(), "at least one species is required");
     for (auto key : {"compartments", "places", "routes", "transitions", "rules"}) canonical_array(doc, key);
     canonical_array(doc, "modules", true);
-    require(!doc["compartments"].empty() && !doc["places"].empty(), "compartments and places are required");
+    require(!doc["compartments"].empty() && (spatial || !doc["places"].empty()), "compartments and places are required");
+    if (spatial) compile_fields(*m, doc);
     for (const auto& c : doc["compartments"]) {
-        keys(c, {"id", "position", "volume_um3"});
+        if (spatial) keys(c, {"id", "position", "volume_um3", "domain"});
+        else keys(c, {"id", "position", "volume_um3"});
         Compartment entry{identifier(c.at("id")), vector3(c.at("position")), finite_number(c.at("volume_um3"), "volume_um3")};
         require(entry.volume > 0, "volume must be positive");
+        if (spatial) {
+            entry.domain = m->field_layout.domain_index(identifier(c.at("domain")));
+            require(m->field_layout.voxel_domain[m->field_layout.voxel(entry.position)] == entry.domain, "process location outside its accessible domain");
+        }
         for (std::size_t d = 0; d < 3; ++d)
             require(entry.position[d] >= m->space_min[d] && entry.position[d] <= m->space_max[d], "compartment outside space");
         compartment_index.emplace(entry.id, m->compartments.size());
@@ -179,12 +191,29 @@ std::shared_ptr<const Model> Model::compile(Json doc) {
         m->places.push_back(entry);
     }
     for (const auto& r : doc["routes"]) {
-        keys(r, {"id", "source", "target", "kind", "speed_um_s", "diffusion_um2_s", "capture_radius_um"});
+        if (spatial) keys(r, {"id", "source", "target", "kind", "speed_um_s", "membranes"});
+        else keys(r, {"id", "source", "target", "kind", "speed_um_s", "diffusion_um2_s", "capture_radius_um"});
         Route entry;
         entry.id = identifier(r.at("id"));
         entry.source = lookup(compartment_index, r.at("source"));
         entry.target = lookup(compartment_index, r.at("target"));
         require(entry.source != entry.target, "route must connect distinct compartments");
+        if (spatial) {
+            require(r.at("kind") == "directed", "v2 uses conservative field diffusion; unconfined particle diffusion belongs to v1");
+            auto domain = m->compartments[entry.source].domain;
+            if (r.contains("membranes")) {
+                require(r["membranes"].is_array() && r["membranes"].size() <= m->field_layout.membranes.size(), "invalid vesicular membrane chain");
+                std::set<std::size_t> seen;
+                for (const auto& name : r["membranes"]) {
+                    auto it = std::find_if(m->field_layout.membranes.begin(), m->field_layout.membranes.end(), [&](const Membrane& membrane) { return membrane.id == identifier(name); });
+                    require(it != m->field_layout.membranes.end(), "unknown vesicular membrane");
+                    const auto i = static_cast<std::size_t>(it - m->field_layout.membranes.begin());
+                    require(seen.insert(i).second && (domain == it->inside || domain == it->outside), "disconnected or repeated vesicular membrane");
+                    domain = domain == it->inside ? it->outside : it->inside; entry.membranes.push_back(i);
+                }
+            }
+            require(domain == m->compartments[entry.target].domain, "vesicular route must name each crossed membrane");
+        }
         double squared_distance = 0;
         for (std::size_t d = 0; d < 3; ++d) {
             double delta = m->compartments[entry.target].position[d] - m->compartments[entry.source].position[d];
@@ -214,7 +243,8 @@ std::shared_ptr<const Model> Model::compile(Json doc) {
         m->routes.push_back(entry);
     }
     for (auto& t : doc["transitions"]) {
-        keys(t, {"id", "compartment", "priority", "delay_ticks", "period_ticks", "inputs", "outputs", "reads", "inhibitors", "requires_symbol"});
+        if (spatial) keys(t, {"id", "compartment", "priority", "delay_ticks", "period_ticks", "inputs", "outputs", "reads", "inhibitors", "requires_symbol", "field_inputs", "field_outputs", "concentrations"});
+        else keys(t, {"id", "compartment", "priority", "delay_ticks", "period_ticks", "inputs", "outputs", "reads", "inhibitors", "requires_symbol"});
         Transition entry;
         entry.id = identifier(t.at("id"));
         entry.compartment = lookup(compartment_index, t.at("compartment"));
@@ -226,7 +256,10 @@ std::shared_ptr<const Model> Model::compile(Json doc) {
         entry.outputs = arcs(t, "outputs", place_index, route_index, true);
         entry.reads = arcs(t, "reads", place_index, route_index);
         entry.inhibitors = arcs(t, "inhibitors", place_index, route_index);
-        require(!entry.inputs.empty() || !entry.outputs.empty(), "empty transition");
+        entry.field_inputs = compile_field_arcs(*m, t, "field_inputs", entry.compartment, false);
+        entry.field_outputs = compile_field_arcs(*m, t, "field_outputs", entry.compartment, true);
+        entry.concentrations = compile_concentrations(*m, t, entry.compartment);
+        require(!entry.inputs.empty() || !entry.outputs.empty() || !entry.field_inputs.empty() || !entry.field_outputs.empty(), "empty transition");
         for (const auto* list : {&entry.inputs, &entry.reads, &entry.inhibitors})
             for (const auto& arc : *list) require(m->places[arc.place].compartment == entry.compartment, "nonlocal input/guard");
         for (const auto& arc : entry.outputs) {
@@ -249,7 +282,8 @@ std::shared_ptr<const Model> Model::compile(Json doc) {
     }
     require(m->initial_modules.size() <= m->max_modules, "initial modules exceed limit");
     for (auto& r : doc["rules"]) {
-        keys(r, {"id", "symbol", "compartment", "priority", "min_age", "max_age", "min_value", "max_value", "reads", "inhibitors", "successors"});
+        if (spatial) keys(r, {"id", "symbol", "compartment", "priority", "min_age", "max_age", "min_value", "max_value", "reads", "inhibitors", "successors", "concentrations"});
+        else keys(r, {"id", "symbol", "compartment", "priority", "min_age", "max_age", "min_value", "max_value", "reads", "inhibitors", "successors"});
         Rule entry;
         entry.id = identifier(r.at("id"));
         entry.symbol = lookup(symbol_index, r.at("symbol"));
@@ -262,6 +296,7 @@ std::shared_ptr<const Model> Model::compile(Json doc) {
         require(entry.min_age <= entry.max_age && entry.min_value <= entry.max_value, "empty rule guard interval");
         entry.reads = arcs(r, "reads", place_index, route_index);
         entry.inhibitors = arcs(r, "inhibitors", place_index, route_index);
+        entry.concentrations = compile_concentrations(*m, r, entry.compartment);
         require(r.at("successors").is_array(), "successors must be an array");
         for (const auto& s : r["successors"]) {
             keys(s, {"symbol", "value", "value_delta", "age", "age_delta"});
@@ -285,6 +320,7 @@ std::shared_ptr<const Model> Model::compile(Json doc) {
     m->rules_by_symbol.resize(m->symbols.size());
     for (std::size_t i = 0; i < m->transitions.size(); ++i) {
         const auto& t = m->transitions[i];
+        if (!t.concentrations.empty() || !t.field_inputs.empty()) m->field_dependencies.push_back(i);
         for (const auto* list : {&t.inputs, &t.reads, &t.inhibitors})
             for (const auto& arc : *list) m->place_dependencies[arc.place].push_back(i);
         if (t.required_symbol != no_index) m->module_dependencies[t.compartment].push_back(i);
