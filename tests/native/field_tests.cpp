@@ -439,6 +439,19 @@ int main() {
             d["fields"].push_back({{"species", name}, {"diffusion_um2_s", 0}});
         }
         rejects([&] { Model::compile(d); }); // 589824 amount entries exceed the budget.
+        d = two_rooms(false);
+        d["transitions"] = Json::array(
+            {{{"id", "large.source"},
+              {"compartment", "A"},
+              {"delay_ticks", 1},
+              {"field_outputs", Json::array({{{"domain", "cell"}, {"species", "x"}, {"weight", 4503599627LL}},
+                                             {{"domain", "cell"}, {"species", "y"}, {"weight", 4503599627LL}}})}}});
+        Runtime r(Model::compile(d));
+        rejects([&] { r.advance(1); }); // Each field fits, their combined amount exceeds 2^53-1 quanta.
+        CHECK(r.failed());
+        rejects([&] { r.checkpoint(); });
+        r.reset();
+        r.check_invariants();
     });
     test("cross-domain vesicles require a complete ordered membrane chain", [] {
         auto d = two_rooms(false);

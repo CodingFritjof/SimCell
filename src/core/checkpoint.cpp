@@ -243,6 +243,7 @@ void Runtime::load_state(const Json& state) {
     }
     require(next_event_ == firings + 1, "event allocator disagrees with firing counts");
     if(model_->spatial) fields_.restore(state.at("field_state"));
+    total_quanta_ = model_->spatial ? measure_total_quanta() : 0;
     require(this->state() == state, "noncanonical checkpoint state");
 }
 } // namespace simcell

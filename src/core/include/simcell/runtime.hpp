@@ -74,6 +74,7 @@ class Runtime {
     std::set<std::size_t> enabled_;
     Statistics statistics_;
     FieldRuntime fields_;
+    Count total_quanta_{}; // Derived budget cache, never an additional checkpoint authority.
 
     void step();
     bool guards(const std::vector<Arc> &reads, const std::vector<Arc> &inhibitors,
@@ -88,6 +89,7 @@ class Runtime {
     void launch(const Arc &arc, Tick departed);
     void move_particles(Tick end);
     void load_state(const Json &state);
+    Count measure_total_quanta() const;
 };
 
 // Fully specified PCG XSH-RR 64/32; also exposed to verify published reference words.

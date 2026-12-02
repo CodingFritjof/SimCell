@@ -257,7 +257,9 @@ Prozessfortsetzung, Live-Replay und abgelehnte Geometrie/Budgets.
 Budgets: maximal 128 Domains, 16 Felder, 128 Voxel je Achse, 65536 Voxel insgesamt,
 524288 Mengen-Knoten-Stoff-Einträge und 4096 Solver-Unterzeitschritte. Mengen/Zähler
 müssen im sicheren JSON-Integerbereich bleiben; v2 begrenzt kombinierte tatsächliche
-Mengen auf 2^53−1 Quanten. Diese Grenzen sind Validierungsbudgets, keine gemessenen
+Mengen auf 2^53−1 Quanten. Ein abgeleiteter nativer Gesamtzähler prüft dieses Budget
+auch unmittelbar vor Reaktionsabschlüssen über alle Stoffe/Poolarten; er wird beim
+Restore aus dem Zustand rekonstruiert. Diese Grenzen sind Validierungsbudgets, keine gemessenen
 Hardwaregrenzen. Die Flussrestmatrix wächst zusätzlich mit Kanten × Stoffen.
 
 Der kleine Browser begrenzt weiterhin u. a. 16 Prozessorte, 16 Spezies und 20 MB

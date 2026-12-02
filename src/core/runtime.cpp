@@ -95,6 +95,7 @@ void Runtime::reset() {
     events_ = {};
     statistics_ = {};
     fields_.reset(model_.get());
+    total_quanta_ = model_->spatial ? measure_total_quanta() : 0;
     if (model_->spatial) check_invariants();
     invalidate_cache();
 }
@@ -243,6 +244,19 @@ void Runtime::advance(Tick ticks) {
 }
 void Runtime::complete(const ReactionEvent& event) {
     const auto& transition = model_->transitions[event.transition];
+    auto next_total = total_quanta_;
+    if (model_->spatial) {
+        // Check the combined budget before any completion changes pools. Transfers
+        // and reservation conserve it; only actual reaction inputs/outputs change it.
+        auto consume = [&](Count amount) {
+            const auto q = amount * field_quantum;
+            require(next_total >= q, "invalid total reaction quantity"); next_total -= q;
+        };
+        for (const auto& a : transition.inputs) consume(a.weight);
+        for (const auto& a : transition.field_inputs) consume(a.weight);
+        for (const auto& a : transition.outputs) add(next_total, a.weight * field_quantum);
+        for (const auto& a : transition.field_outputs) add(next_total, a.weight * field_quantum);
+    }
     for (const auto& a : transition.inputs) {
         auto species = model_->places[a.place].species;
         reacting_[species] -= a.weight;
@@ -263,6 +277,7 @@ void Runtime::complete(const ReactionEvent& event) {
         fields_.produce(a, model_->compartments[transition.compartment].domain);
         add(produced_[model_->field_layout.fields[a.field].species], a.weight);
     }
+    total_quanta_ = next_total;
 }
 void Runtime::launch(const Arc& arc, Tick departed) {
     const auto& route = model_->routes[arc.route];
@@ -332,17 +347,32 @@ void Runtime::apply_inputs(const std::vector<Input>& batch) {
         if (delta[i] >= 0) add(next_in[model_->places[i].species], delta[i]);
         else add(next_out[model_->places[i].species], -delta[i]);
     }
+    auto next_total = total_quanta_;
     if (model_->spatial) {
         Count total=0; for(auto q:next_fields.totals()) add(total,q);
         for(auto q:next_marking) { require(q<=static_cast<Count>(max_integer)/field_quantum,"place exceeds v2 quantum range"); add(total,q*field_quantum); }
         for(auto q:reacting_) { require(q<=static_cast<Count>(max_integer)/field_quantum,"reaction exceeds v2 quantum range"); add(total,q*field_quantum); }
         for(const auto& p:particles_) { require(p.amount<=static_cast<Count>(max_integer)/field_quantum,"transport exceeds v2 quantum range"); add(total,p.amount*field_quantum); }
+        next_total = total;
     }
     marking_.swap(next_marking); fields_ = std::move(next_fields);
     external_in_.swap(next_in);
     external_out_.swap(next_out);
+    total_quanta_ = next_total;
     for (std::size_t i = 0; i < delta.size(); ++i) if (delta[i] != 0) dirty_place(i);
     for(auto i:model_->field_dependencies) dirty_transition(i);
+}
+Count Runtime::measure_total_quanta() const {
+    Count total = 0;
+    for (auto q : fields_.totals()) add(total, q);
+    auto include = [&](Count amount) {
+        require(amount >= 0 && amount <= static_cast<Count>(max_integer) / field_quantum, "v2 quantum range exceeded");
+        add(total, amount * field_quantum);
+    };
+    for (auto amount : marking_) include(amount);
+    for (auto amount : reacting_) include(amount);
+    for (const auto& p : particles_) include(p.amount);
+    return total;
 }
 void Runtime::check_invariants() const {
     std::vector<Count> initial(model_->species.size()), free(initial), transit(initial), pending(initial);
@@ -374,5 +404,6 @@ void Runtime::check_invariants() const {
             require(actual_q==expected_q,"field species balance violated: "+model_->species[i]);add(global_quanta,actual_q);
         }
     }
+    if (model_->spatial) require(global_quanta == total_quanta_, "derived total quantum cache mismatch");
 }
 } // namespace simcell
